@@ -686,6 +686,7 @@ export default function App() {
           <p className="mt-2 text-sm text-muted">Online payment coming soon. Choose Cash on Delivery to place this order.</p>
           <div className="mt-4 grid gap-2"><input placeholder="Customer name" value={customer.name} onChange={event => setCustomer({ ...customer, name: event.target.value })} className="min-h-11 rounded-md border border-[#c5d2c7] px-3"/><input placeholder="Mobile number" type="tel" value={customer.phone} onChange={event => setCustomer({ ...customer, phone: event.target.value })} className="min-h-11 rounded-md border border-[#c5d2c7] px-3"/><textarea placeholder="Delivery address" value={customer.address} onChange={event => setCustomer({ ...customer, address: event.target.value })} className="min-h-20 rounded-md border border-[#c5d2c7] px-3 py-2"/></div>
           <button disabled={placingOrder || !customer.name || !customer.phone || !customer.address} onClick={placeOrder} className={`${primary} mt-4 w-full`}>{placingOrder ? 'Placing order...' : 'Place order · Cash on Delivery'}</button>
+          <a href="https://wa.me/919416432714?text=Hello%20NrWholesale%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noreferrer" className={`${secondary} mt-2 w-full`}>Contact on WhatsApp</a>
         </>}
       </div>
     </dialog>
