@@ -481,7 +481,6 @@ export default function App() {
         </button>
         <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex">
           {navItems.map(item => <button key={item.page} aria-current={activeNav === item.page ? 'page' : undefined} onClick={() => item.page === 'catalogue' ? catalogue() : navigate(item.page)} className={`inline-flex min-h-11 items-center border-b px-2.5 text-sm font-semibold whitespace-nowrap lg:px-4 ${activeNav === item.page ? 'border-brass text-brass' : 'border-transparent text-stock hover:border-white/50'}`}>{item.label}</button>)}
-          <button onClick={() => navigate('admin')} className={`inline-flex min-h-11 items-center border-b px-2.5 text-sm font-semibold whitespace-nowrap lg:px-4 ${activeNav === 'admin' ? 'border-brass text-brass' : 'border-transparent text-stock hover:border-white/50'}`}>Admin</button>
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <button aria-label="Search products" className="grid size-11 place-items-center rounded-sm hover:bg-white/10" onClick={() => { if (page === 'catalogue') search.current?.focus(); else { focusSearch.current = true; catalogue() } }}><Icon name="search" size={21}/></button>
