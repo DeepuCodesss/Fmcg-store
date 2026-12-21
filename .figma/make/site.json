@@ -1,0 +1,11 @@
+{
+  "title": "Nanu Ram Anu Kumar",
+  "description": "Nanu Ram Anu Kumar — wholesale and retail store catalogue for Indian shopkeepers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

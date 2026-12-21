@@ -1,0 +1,615 @@
+import { useEffect, useRef, useState } from 'react'
+import storeCatalogue from './store-catalogue.json'
+
+type IconName = 'home' | 'grid' | 'bolt' | 'bag' | 'search' | 'arrow' | 'back' | 'plus' | 'minus' | 'close' | 'oil' | 'atta' | 'check' | 'chevron' | 'store' | 'filter' | 'pin' | 'photo' | 'dairy' | 'care'
+
+const paths: Record<IconName, React.ReactNode> = {
+  home: <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></>,
+  grid: <><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,
+  bolt: <path d="m13 2-9 12h7l-1 8 10-12h-7l1-8z"/>,
+  bag: <><path d="M5 7h14l2 14H3L5 7z"/><path d="M9 10V6a3 3 0 1 1 6 0v4"/></>,
+  search: <><circle cx="10.8" cy="10.8" r="6.2"/><path d="m16 16 4 4"/></>,
+  arrow: <path d="M4 12h15m-6-6 6 6-6 6"/>,
+  back: <path d="M20 12H5m6-6-6 6 6 6"/>,
+  plus: <path d="M12 5v14M5 12h14"/>,
+  minus: <path d="M5 12h14"/>,
+  close: <path d="m6 6 12 12M18 6 6 18"/>,
+  oil: <><path d="M10 3h4v4l3 3v9c0 1-1 2-2 2H9c-1 0-2-1-2-2v-9l3-3V3Z" fill="currentColor" fillOpacity=".15"/><path d="M10 5h4m-7 8h10m-7 4h4"/></>,
+  atta: <><path d="M12 21V7m0 8c-4 0-6-2-6-5 4 0 6 2 6 5Zm0 3c4 0 6-2 6-5-4 0-6 2-6 5Zm0-6c4 0 6-2 6-5-4 0-6 2-6 5Zm0-4c-2-3-2-4 0-6 2 2 2 3 0 6Z" fill="currentColor" fillOpacity=".16"/></>,
+  check: <path d="m5 12 4 4L19 6"/>,
+  chevron: <path d="m9 5 7 7-7 7"/>,
+  store: <><path d="M3 10 5 4h14l2 6M3 10v2a3 3 0 0 0 4.5 2.6A3 3 0 0 0 12 14a3 3 0 0 0 4.5.6A3 3 0 0 0 21 12v-2H3Zm2 5v6h14v-6m-9 6v-4h4v4"/><path d="M9 4l-1 6m7-6 1 6"/></>,
+  filter: <><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></>,
+  pin: <><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></>,
+  photo: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 4-5 5 5"/></>,
+  dairy: <><path d="M7 7l3-4h6l2 4v14H6V7h12m-5 0v14m0-14 3-4"/><path d="M8 12h3m-3 3h3"/></>,
+  care: <><rect x="7" y="10" width="10" height="11" rx="2"/><path d="M10 10V3h4v7m-4 5h4"/></>,
+}
+
+function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">{paths[name]}</svg>
+}
+
+const categories = [
+  { id: 'staples', icon: 'atta', name: 'Staples', tint: '#edf2e9', tone: '#315342' },
+  { id: 'oils', icon: 'oil', name: 'Cooking Oils', tint: '#f7f0df', tone: '#70551c' },
+  { id: 'dairy', icon: 'dairy', name: 'Dairy', tint: '#f5efe4', tone: '#745227' },
+  { id: 'care', icon: 'care', name: 'Personal Care', tint: '#f3ece9', tone: '#774f49' },
+  { id: 'snacks', icon: 'atta', name: 'Snacks & Sweets', tint: '#f7f0df', tone: '#70551c' },
+  { id: 'beverages', icon: 'dairy', name: 'Tea & Drinks', tint: '#edf2e9', tone: '#315342' },
+  { id: 'household', icon: 'care', name: 'Home Care', tint: '#edf2e9', tone: '#315342' },
+  { id: 'beauty', icon: 'care', name: 'Beauty', tint: '#f3ece9', tone: '#774f49' },
+  { id: 'pantry', icon: 'atta', name: 'Pantry', tint: '#f7f0df', tone: '#70551c' },
+  { id: 'wellness', icon: 'dairy', name: 'Wellness', tint: '#f5efe4', tone: '#745227' },
+] as const
+
+type Category = typeof categories[number]['id']
+type Unit = 'g' | 'kg' | 'ml' | 'L' | 'pieces'
+type Pack = { id: string; amount?: number; unit?: Unit; sizeLabel?: string; shade?: string; mrp: number | null; price: number | null; wholesale: number | null; image?: string; driveId?: string; referencePrice?: { label: string; amount: number } }
+type Product = { id: string; category: Category; name: string; brand: string; description: string; featured: string; packs: Pack[]; source?: 'drive' }
+
+function variant(id: string, amount: number, unit: Unit, mrp: number, price: number, wholesale: number, extras?: Pick<Pack, 'shade' | 'image'>): Pack {
+  return { id, amount, unit, mrp, price, wholesale, ...extras }
+}
+
+const demoProducts: Product[] = [
+  { id: 'aashirvaad-atta', category: 'staples', brand: 'Aashirvaad', name: 'Superior MP Whole Wheat Atta', description: 'Whole wheat flour for everyday rotis and chapatis.', featured: '5kg', packs: [
+    variant('1kg', 1, 'kg', 78, 68, 62), variant('5kg', 5, 'kg', 310, 278, 253, { image: 'aashirvaad-5kg' }),
+  ] },
+  { id: 'fortune-mustard', category: 'oils', brand: 'Fortune', name: 'Kachi Ghani Mustard Oil', description: 'Mustard oil for everyday cooking and pickles.', featured: '1l', packs: [
+    variant('500ml', 500, 'ml', 105, 94, 87), variant('1l', 1, 'L', 205, 183, 169, { image: 'fortune-1l' }), variant('5l', 5, 'L', 995, 895, 845),
+  ] },
+  { id: 'tata-salt', category: 'staples', brand: 'Tata Salt', name: 'Iodised Salt', description: 'Iodised salt for everyday cooking.', featured: '1kg', packs: [
+    variant('500g', 500, 'g', 17, 15, 13), variant('1kg', 1, 'kg', 30, 28, 25, { image: 'tata-1kg' }),
+  ] },
+  { id: 'amul-butter', category: 'dairy', brand: 'Amul', name: 'Pasteurised Butter', description: 'Salted butter for spreading, cooking and baking.', featured: '500g', packs: [
+    variant('100g', 100, 'g', 64, 61, 56), variant('500g', 500, 'g', 305, 288, 272, { image: 'amul-500g' }),
+  ] },
+  { id: 'lakme-colour', category: 'care', brand: 'Lakmé', name: 'Nail Colour', description: 'Sample nail colour variants. Choose the pack size and shade separately.', featured: '1-red', packs: [
+    variant('1-red', 1, 'pieces', 125, 110, 94, { shade: 'Classic Red' }),
+    variant('1-pink', 1, 'pieces', 129, 114, 97, { shade: 'Rose Pink' }),
+    variant('2-red', 2, 'pieces', 245, 212, 183, { shade: 'Classic Red' }),
+    variant('2-pink', 2, 'pieces', 249, 218, 188, { shade: 'Rose Pink' }),
+  ] },
+]
+
+const importedProducts = storeCatalogue as Product[]
+const products = [...importedProducts, ...demoProducts]
+const featuredProducts = importedProducts.filter(item => item.packs.some(pack => pack.image))
+const homeCategories = ['snacks', 'beverages', 'household', 'beauty'].flatMap(id => categories.filter(item => item.id === id))
+const brands = Array.from(new Set(products.map(item => item.brand))).sort()
+const companies = [{ id: 'hul', name: 'HUL' }, { id: 'pitaara', name: 'Pitaara' }] as const
+const pitaaraRanges = [
+  { id: 'namkeen', name: 'Namkeen' },
+  { id: 'chipseez', name: 'Chipseez' },
+  { id: 'mithaas', name: 'Mithaas' },
+  { id: 'masteez', name: 'Masteez' },
+  { id: 'other', name: 'Other Pitaara packs' },
+] as const
+type Company = typeof companies[number]['id']
+type PitaaraRange = typeof pitaaraRanges[number]['id']
+type BrandOption = { id: string; name: string; item: Product; pack: Pack }
+const units: { id: Unit; name: string }[] = [{ id: 'g', name: 'Grams (g)' }, { id: 'kg', name: 'Kilograms (kg)' }, { id: 'ml', name: 'Millilitres (ml)' }, { id: 'L', name: 'Litres (L)' }, { id: 'pieces', name: 'Pieces' }]
+type Filters = { category: Category | 'all'; company: Company | 'all'; brand: string; range: PitaaraRange | 'all'; unit: Unit | 'all' }
+const emptyFilters: Filters = { category: 'all', company: 'all', brand: 'all', range: 'all', unit: 'all' }
+const money = (value: number) => `₹${value.toLocaleString('en-IN')}`
+const priceLabel = (value: number | null) => value === null ? 'Unconfirmed' : money(value)
+const defaultPack = (product: Product) => product.packs.find(pack => pack.id === product.featured) ?? product.packs[0]
+const packSize = ({ amount, unit, sizeLabel }: Pack) => sizeLabel ?? `${amount} ${unit === 'pieces' && amount === 1 ? 'piece' : unit}`
+const packLabel = (pack: Pack) => pack.shade ? `${packSize(pack)} · ${pack.shade}` : packSize(pack)
+const fold = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const normalisePackSearch = (value: string) => fold(value).replace(/(\d)\s*(kg|ml|g|l)\b/g, '$1 $2')
+const companyOf = (item: Product): Company | undefined => item.source === 'drive' ? (item.brand === 'Pitaara' ? 'pitaara' : 'hul') : undefined
+
+function packSizes(item: Product) {
+  const order = { g: 0, kg: 0, ml: 1, L: 1, pieces: 2 }
+  const unique = new Map(item.packs.map(pack => [packSize(pack), pack]))
+  return [...unique.entries()].sort(([aSize, a], [bSize, b]) => {
+    const aGroup = a.unit ? order[a.unit] : 3
+    const bGroup = b.unit ? order[b.unit] : 3
+    const total = (size: string, pack: Pack) => {
+      const multiplier = Number(/^(\d+)\s*[×x]\s*/.exec(size)?.[1] ?? 1)
+      return (pack.amount ?? 0) * (pack.unit === 'kg' || pack.unit === 'L' ? 1000 : 1) * multiplier
+    }
+    return aGroup - bGroup || total(aSize, a) - total(bSize, b) || aSize.localeCompare(bSize, 'en-IN', { numeric: true })
+  }).map(([label, pack]) => ({ label, known: pack.unit !== undefined }))
+}
+
+const sizesByProduct = new Map(products.map(item => [item.id, packSizes(item)]))
+
+function pitaaraRangeOf(item: Product, pack: Pack): PitaaraRange {
+  if (/^Chipseez\b/i.test(item.name)) return 'chipseez'
+  if (/^Masteez\b/i.test(item.name)) return 'masteez'
+  // P0001–P0032 retain the Namkeen, Chipseez and Mithaas folders from the photo import.
+  const number = Number(/^P(\d+)$/.exec(pack.id)?.[1])
+  if (number <= 23) return 'namkeen'
+  if (number <= 26) return 'chipseez'
+  if (number <= 32) return 'mithaas'
+  return 'other'
+}
+
+const brandOptions: Record<Company, BrandOption[]> = (() => {
+  const hul = new Map<string, BrandOption>()
+  const pitaara = new Map<PitaaraRange, BrandOption>()
+  for (const item of importedProducts) {
+    for (const pack of item.packs) {
+      if (!pack.driveId) continue
+      if (companyOf(item) === 'hul') {
+        if (!hul.has(item.brand)) hul.set(item.brand, { id: item.brand, name: item.brand, item, pack })
+      } else {
+        const range = pitaaraRangeOf(item, pack)
+        const name = pitaaraRanges.find(option => option.id === range)?.name ?? 'Other Pitaara packs'
+        if (!pitaara.has(range)) pitaara.set(range, { id: range, name, item, pack })
+      }
+    }
+  }
+  return {
+    hul: [...hul.values()].sort((a, b) => a.name.localeCompare(b.name)),
+    pitaara: pitaaraRanges.flatMap(({ id }) => { const cover = pitaara.get(id); return cover ? [cover] : [] }),
+  }
+})()
+const companyCovers = {
+  hul: featuredProducts.find(item => companyOf(item) === 'hul'),
+  pitaara: featuredProducts.find(item => companyOf(item) === 'pitaara'),
+}
+const pageSize = 24
+const variants = products.flatMap(item => {
+  const first = defaultPack(item)
+  const company = companyOf(item)
+  return [first, ...item.packs.filter(pack => pack !== first)].map(pack => {
+    const range = company === 'pitaara' ? pitaaraRangeOf(item, pack) : undefined
+    const groupText = company === 'hul' ? 'HUL Hindustan Unilever' : pitaaraRanges.find(option => option.id === range)?.name ?? ''
+    return { item, pack, company, range, text: normalisePackSearch(`${item.brand} ${item.name} ${packLabel(pack)} ${pack.id} ${groupText} ${categories.find(c => c.id === item.category)?.name}`) }
+  })
+}).sort((a, b) => Number(Boolean(b.item.source)) - Number(Boolean(a.item.source))
+  || Number(Boolean(b.item.source && b.pack.image)) - Number(Boolean(a.item.source && a.pack.image)))
+const quickProducts = products.filter(item => item.packs.some(pack => pack.wholesale !== null))
+const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-brand px-4 text-sm font-semibold text-white hover:bg-[#314f40] disabled:cursor-not-allowed disabled:bg-sage disabled:text-muted'
+const secondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[#c6c8b9] bg-stock px-4 text-sm font-semibold text-brand hover:bg-sage'
+const lineButton = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline underline-offset-4'
+const heading = 'font-display text-[30px] leading-[1.08] font-semibold tracking-[-0.025em] sm:text-[38px]'
+const sectionHeading = 'flex items-center gap-2 font-display text-[21px] leading-tight font-semibold tracking-[-0.02em] text-brand before:h-px before:w-3.5 before:shrink-0 before:bg-stamp'
+
+function ProductPhoto({ product, pack, className = '', compact = false, brandThumbnail = false }: { product: Product; pack: Pack; className?: string; compact?: boolean; brandThumbnail?: boolean }) {
+  const [failed, setFailed] = useState<string[]>([])
+  const src = [
+    pack.image ? `/products/${pack.image}.webp` : undefined,
+    brandThumbnail ? `/brand-photos/${pack.id}.webp` : undefined,
+    pack.driveId ? `https://lh3.googleusercontent.com/d/${pack.driveId}=w480` : undefined,
+  ].find(url => url && !failed.includes(url))
+  return <div className={`flex items-center justify-center overflow-hidden bg-paper ${className}`}>
+    {src ? <img key={src} src={src} loading={pack.image ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(previous => [...previous, src])} alt={`${product.brand} ${product.name}, ${packLabel(pack)}`} className={`h-full w-full object-contain mix-blend-multiply ${compact ? 'p-1.5' : 'p-3 sm:p-4'}`}/>
+      : <span className="flex flex-col items-center justify-center gap-0.5 px-0.5 text-center font-semibold text-muted"><Icon name="photo" size={compact ? 15 : 22}/><span className={compact ? 'text-[12px] leading-tight' : 'text-sm leading-tight'}>{compact ? 'No photo' : 'Photo unavailable'}</span></span>}
+  </div>
+}
+
+type Page = 'home' | 'catalogue' | 'quick' | 'product'
+type Rate = 'retail' | 'wholesale'
+type Choice = { product: Product; pack: Pack; rate: Rate; quantity: number }
+type CartLine = Choice & { key: string }
+const cartKey = ({ product, pack, rate }: Choice) => `${product.id}-${pack.id}-${rate}`
+const selectedPrice = (pack: Pack, rate: Rate) => rate === 'wholesale' ? pack.wholesale : pack.price
+const unitPrice = ({ pack, rate }: Choice) => selectedPrice(pack, rate) ?? 0
+const navItems = [{ page: 'home', label: 'Home', icon: 'home' }, { page: 'catalogue', label: 'Catalogue', icon: 'grid' }, { page: 'quick', label: 'Quick Order', icon: 'bolt' }] as const
+
+function Stepper({ value, change, label, min = 1 }: { value: number; change: (value: number) => void; label: string; min?: number }) {
+  return <div className="inline-flex h-11 shrink-0 items-center rounded-md border border-[#c5d2c7] bg-white text-brand">
+    <button type="button" aria-label={`Decrease ${label} quantity`} disabled={value <= min} onClick={() => change(value - 1)} className="grid size-11 place-items-center rounded-l-md hover:bg-sage disabled:cursor-not-allowed disabled:text-[#7e8b82]"><Icon name="minus" size={16}/></button>
+    <output aria-label={`${label} quantity`} className="min-w-7 text-center text-sm font-bold tabular-nums">{value}</output>
+    <button type="button" aria-label={`Increase ${label} quantity`} onClick={() => change(value + 1)} className="grid size-11 place-items-center rounded-r-md hover:bg-sage"><Icon name="plus" size={16}/></button>
+  </div>
+}
+
+function PackSizeSummary({ item }: { item: Product }) {
+  const knownSizes = (sizesByProduct.get(item.id) ?? []).filter(size => size.known)
+  if (!knownSizes.length) return <span className="block text-sm text-muted">Pack size unconfirmed</span>
+  if (knownSizes.length === 1) return <span className="block text-sm text-muted">{knownSizes[0].label}</span>
+  return <span className="block text-sm leading-snug"><span className="block font-semibold text-brand">{knownSizes.length} pack sizes</span>
+    <span className="flex flex-wrap gap-x-1.5 text-muted">{knownSizes.slice(0, 3).map(({ label }, index) => <span key={label} className="inline-flex items-center gap-1.5 whitespace-nowrap">{index > 0 && <span aria-hidden="true">·</span>}{label}</span>)}{knownSizes.length > 3 && <span>+{knownSizes.length - 3} more</span>}</span>
+  </span>
+}
+
+function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void }) {
+  const pack = defaultPack(product)
+  return <article className="relative min-w-0 border-b border-rule focus-within:z-10">
+    <button onClick={onOpen} aria-label={`View ${product.brand} ${product.name} pack sizes and prices`} className="group flex h-full w-full flex-col pb-3 text-left">
+      <ProductPhoto product={product} pack={pack} className="h-28 w-full bg-[#f9f7f0]! group-hover:bg-paper! sm:h-36 lg:h-40 xl:h-48"/>
+      <span className="mt-2 block text-sm leading-tight font-medium text-stamp">{product.brand}</span>
+      <span className="mt-0.5 block font-display text-[18px] leading-tight font-semibold group-hover:underline">{product.name}</span>
+      <span className="mt-auto block w-full pt-2"><PackSizeSummary item={product}/></span>
+      <span className="mt-1 block text-sm font-semibold text-brand tabular-nums">MRP {priceLabel(pack.mrp)}{pack.mrp !== null && (sizesByProduct.get(product.id)?.length ?? 0) > 1 && <span className="font-normal text-muted"> · {packSize(pack)} pack</span>}</span>
+    </button>
+  </article>
+}
+
+function BrandBrowser({ onBrowse }: { onBrowse: (company: Company, option?: BrandOption) => void }) {
+  const [company, setCompany] = useState<Company>()
+  const [query, setQuery] = useState('')
+  const options = company ? brandOptions[company].filter(option => fold(option.name).includes(fold(query.trim()))) : []
+  return <section aria-labelledby="browse-brands" className="mt-5 sm:mt-6">
+    <h2 id="browse-brands" className={sectionHeading}>Browse by company</h2>
+    <p className="mt-1 text-sm text-muted">Choose a company to see its brands or product ranges.</p>
+    <div className="mt-3 grid grid-cols-2 divide-x divide-rule border-y border-rule bg-[#faf7ef]">
+      {companies.map(({ id, name }) => {
+        const cover = companyCovers[id]
+        const secondCover = featuredProducts.find(item => companyOf(item) === id && item !== cover)
+        return <button key={id} type="button" aria-expanded={company === id} aria-controls="company-brand-options" onClick={() => { setCompany(company === id ? undefined : id); setQuery('') }} className={`group relative grid min-w-0 gap-1 border-b-2 px-3 pt-2 pb-2.5 text-left focus-visible:z-10 sm:grid-cols-[minmax(0,1fr)_minmax(110px,1fr)] sm:items-center sm:gap-4 sm:px-5 sm:py-3 lg:px-6 lg:py-4 ${company === id ? 'border-b-stamp bg-sage' : 'border-b-transparent hover:bg-paper'}`}>
+          <div className="flex h-17 min-w-0 items-end justify-center sm:order-2 sm:h-21 lg:h-27 lg:gap-2">
+            {[cover, secondCover].map((item, index) => item && <ProductPhoto key={item.id} product={item} pack={defaultPack(item)} className={`${index ? 'h-[85%]' : 'h-full'} w-[43%] max-w-[78px] bg-transparent! lg:max-w-[104px]`} compact/>)}
+          </div>
+          <span className="flex min-w-0 items-center justify-between gap-1.5 sm:order-1">
+            <span className="min-w-0"><span className="block font-display text-[22px] leading-tight font-semibold text-brand group-hover:underline group-hover:underline-offset-4 sm:text-[26px]">{name}</span><span className="block text-sm leading-tight text-muted">{brandOptions[id].length} {id === 'hul' ? 'brands' : 'product ranges'}</span></span>
+            <span className={`shrink-0 text-stamp ${company === id ? '-rotate-90' : 'rotate-90'}`}><Icon name="chevron" size={17}/></span>
+          </span>
+        </button>
+      })}
+    </div>
+    <div id="company-brand-options" hidden={!company} className="border-b border-rule px-0.5 pt-3 pb-4 sm:pt-4">
+      {company && <>
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
+          <h3 className="font-display text-xl font-semibold text-brand">{company === 'hul' ? 'HUL brands' : 'Pitaara product ranges'}</h3>
+          <button onClick={() => onBrowse(company)} className={lineButton}>View all {company === 'hul' ? 'HUL' : 'Pitaara'} products <Icon name="arrow" size={16}/></button>
+        </div>
+        {company === 'hul' && <label className="mb-3 flex min-h-11 max-w-sm items-center gap-2 border-b border-[#aaa798] bg-stock px-2.5 text-brand">
+          <Icon name="search" size={18}/><input type="search" aria-label="Find an HUL brand" placeholder="Find an HUL brand" value={query} onChange={event => setQuery(event.target.value)} className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-muted"/>
+        </label>}
+        {options.length ? <ul className="grid grid-cols-2 gap-x-3 gap-y-2 min-[360px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 lg:gap-4 xl:grid-cols-8">{options.map(option => <li key={option.id} className="min-w-0">
+          <button onClick={() => onBrowse(company, option)} className="group flex h-full min-h-24 w-full min-w-0 flex-col items-center gap-1.5 border-b border-rule px-1 pb-2 text-center text-sm leading-tight font-semibold text-brand hover:border-stamp hover:bg-paper">
+            <ProductPhoto product={option.item} pack={option.pack} className="h-16 w-full bg-[#faf7ef]! sm:h-19 lg:h-22" brandThumbnail compact/>
+            <span className="min-w-0 [overflow-wrap:anywhere] group-hover:underline">{option.name}</span>
+          </button>
+        </li>)}</ul> : <p role="status" className="text-sm text-muted">No HUL brands match that search.</p>}
+      </>}
+    </div>
+  </section>
+}
+
+function DemoBadge() {
+  return <span className="inline-flex shrink-0 items-center border border-[#cda695] px-2 py-1 text-[12px] leading-none font-semibold tracking-wide text-stamp">Demo prices</span>
+}
+
+function FilterSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (value: string) => void; options: { id: string; name: string }[] }) {
+  return <label className="flex min-w-0 flex-col gap-1.5 text-sm font-bold text-brand"><span>{label}</span><select value={value} onChange={event => onChange(event.target.value)} className="min-h-11 w-full rounded-md border border-[#c5d2c7] bg-white px-2.5 font-semibold text-ink">{options.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}</select></label>
+}
+
+function FilterFields({ value, onChange }: { value: Filters; onChange: (value: Filters) => void }) {
+  return <>
+    <FilterSelect label="Company" value={value.company} onChange={company => onChange({ ...value, company: company as Filters['company'], brand: 'all', range: 'all' })} options={[{ id: 'all', name: 'All companies' }, ...companies]}/>
+    {value.company === 'pitaara'
+      ? <FilterSelect label="Product range" value={value.range} onChange={range => onChange({ ...value, range: range as Filters['range'] })} options={[{ id: 'all', name: 'All Pitaara ranges' }, ...pitaaraRanges]}/>
+      : <FilterSelect label="Brand" value={value.brand} onChange={brand => onChange({ ...value, brand })} options={[{ id: 'all', name: 'All brands' }, ...(value.company === 'hul' ? brandOptions.hul : brands.map(name => ({ id: name, name })))]}/>}
+    <FilterSelect label="Category" value={value.category} onChange={category => onChange({ ...value, category: category as Filters['category'] })} options={[{ id: 'all', name: 'All categories' }, ...categories]}/>
+    <FilterSelect label="Pack unit" value={value.unit} onChange={unit => onChange({ ...value, unit: unit as Filters['unit'] })} options={[{ id: 'all', name: 'All units' }, ...units]}/>
+  </>
+}
+
+function CatalogueProductRow({ item, pack, onOpen, change, quantity }: { item: Product; pack: Pack; onOpen: () => void; change: (amount: number) => void; quantity: number }) {
+  return <article className="grid min-w-0 gap-2 py-3 md:grid-cols-[minmax(0,1fr)_minmax(268px,0.65fr)] md:items-center md:gap-x-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(350px,0.85fr)] lg:gap-x-8 lg:py-3.5">
+    <button onClick={onOpen} aria-label={`View ${item.brand} ${item.name} pack sizes and prices`} className="group flex min-h-16 w-full min-w-0 items-center gap-3 text-left lg:gap-4">
+      <ProductPhoto product={item} pack={pack} className="size-16 shrink-0 bg-white! lg:size-20" compact/>
+      <span className="min-w-0"><span className="block text-sm font-medium text-stamp">{item.brand}</span><span className="block text-base leading-snug font-semibold text-ink group-hover:underline">{item.name}</span><span className="mt-1 block"><PackSizeSummary item={item}/></span></span>
+      <span className="ml-auto text-brand"><Icon name="chevron" size={16}/></span>
+    </button>
+    <div className="border-l-2 border-rule bg-paper px-2.5 py-2 text-sm md:border-l-0 md:bg-transparent md:p-0 lg:border-l lg:bg-paper lg:px-4 lg:py-3 xl:grid xl:grid-cols-[minmax(0,0.65fr)_minmax(0,1fr)] xl:items-center xl:gap-4">
+      <p className="mb-1 font-semibold text-brand xl:mb-0">{packLabel(pack)}{item.source === 'drive' && <span className="font-normal text-muted xl:block"><span className="xl:hidden"> · </span>SKU {pack.id}</span>}</p>
+      <dl className="grid grid-cols-3 gap-1 lg:gap-2">
+        {[{ name: 'MRP', value: pack.mrp }, { name: 'Retail', value: pack.price }, { name: 'Wholesale', value: pack.wholesale }].map(({ name, value }) => <div key={name} className="min-w-0"><dt className="text-muted">{name}</dt><dd className={`tabular-nums ${value === null ? 'text-muted' : 'font-bold text-brand'}`}>{value === null ? 'Not set' : money(value)}</dd></div>)}
+      </dl>
+    </div>
+    {pack.price !== null && <div className="flex items-center justify-between gap-2 md:col-span-2 md:justify-end"><div><span className="block text-sm font-semibold text-muted">{quantity ? 'Retail in cart' : 'Add at retail price'} · {packLabel(pack)}</span>{!item.source && <DemoBadge/>}</div><Stepper label={`${item.brand} ${item.name}, ${packLabel(pack)}`} value={quantity} min={0} change={change}/></div>}
+  </article>
+}
+
+export default function App() {
+  const [page, setPage] = useState<Page>('home')
+  const [backPage, setBackPage] = useState<Page>('home')
+  const [filters, setFilters] = useState<Filters>(emptyFilters)
+  const [pendingFilters, setPendingFilters] = useState<Filters>(emptyFilters)
+  const [query, setQuery] = useState('')
+  const [homeQuery, setHomeQuery] = useState('')
+  const [visibleLimit, setVisibleLimit] = useState(pageSize)
+  const [product, setProduct] = useState(products[0])
+  const [pack, setPack] = useState(defaultPack(products[0]))
+  const [rate, setRate] = useState<Rate>('retail')
+  const [quantity, setQuantity] = useState(1)
+  const [draft, setDraft] = useState<Record<string, Choice>>({})
+  const [quickPacks, setQuickPacks] = useState<Record<string, Pack>>({})
+  const [cart, setCart] = useState<CartLine[]>([])
+  const [notice, setNotice] = useState('')
+  const cartDialog = useRef<HTMLDialogElement>(null)
+  const filterDialog = useRef<HTMLDialogElement>(null)
+  const main = useRef<HTMLElement>(null)
+  const search = useRef<HTMLInputElement>(null)
+  const focusSearch = useRef(false)
+  const lastPage = useRef<Page>('home')
+
+  useEffect(() => {
+    if (lastPage.current === page) return
+    lastPage.current = page
+    window.scrollTo(0, 0)
+    if (focusSearch.current && page === 'catalogue') {
+      focusSearch.current = false
+      search.current?.focus({ preventScroll: true })
+    } else main.current?.focus({ preventScroll: true })
+  }, [page])
+
+  const cartCount = cart.reduce((sum, line) => sum + line.quantity, 0)
+  const cartPackLabel = `${cartCount} ${cartCount === 1 ? 'pack' : 'packs'}`
+  const cartTotal = cart.reduce((sum, line) => sum + line.quantity * unitPrice(line), 0)
+  const draftLines = Object.values(draft).filter(line => line.quantity > 0)
+  const draftCount = draftLines.reduce((sum, line) => sum + line.quantity, 0)
+  const draftTotal = draftLines.reduce((sum, line) => sum + line.quantity * unitPrice(line), 0)
+  const filterCount = Object.values(filters).filter(value => value !== 'all').length
+  const activeFilters = [
+    companies.find(item => item.id === filters.company)?.name,
+    filters.brand !== 'all' ? filters.brand : undefined,
+    pitaaraRanges.find(item => item.id === filters.range)?.name,
+    categories.find(item => item.id === filters.category)?.name,
+    units.find(item => item.id === filters.unit)?.name,
+  ].filter(Boolean)
+  const searchValue = normalisePackSearch(query.trim())
+  const sizeExpression = /\b\d+(?:\.\d+)?\s+(?:kg|ml|g|l|pieces?)\b/g
+  const sizeTerms = searchValue.match(sizeExpression) ?? []
+  const searchWords = searchValue.replace(sizeExpression, ' ').trim().split(/\s+/)
+  const matchingProducts = (selection: Filters) => {
+    const matches = new Map<string, { item: Product; pack: Pack }>()
+    for (const { item, pack, company, range, text } of variants) {
+      if (matches.has(item.id)) continue
+      if ((selection.category === 'all' || item.category === selection.category)
+        && (selection.company === 'all' || company === selection.company)
+        && (selection.brand === 'all' || item.brand === selection.brand)
+        && (selection.range === 'all' || range === selection.range)
+        && (selection.unit === 'all' || pack.unit === selection.unit)
+        && searchWords.every(word => text.includes(word))
+        && (!sizeTerms.length || sizeTerms.every(term => normalisePackSearch(packSize(pack)).match(sizeExpression)?.includes(term)))) matches.set(item.id, { item, pack })
+    }
+    return [...matches.values()]
+  }
+  const filtered = page === 'catalogue' ? matchingProducts(filters) : []
+  const currentSizes = (sizesByProduct.get(product.id) ?? []).map(size => size.label)
+  const sizePacks = product.packs.filter(option => packSize(option) === packSize(pack))
+  const currentShades = [...new Set(sizePacks.map(option => option.shade))]
+  const samePackListings = sizePacks.filter(option => option.shade === pack.shade)
+  const activePrice = selectedPrice(pack, rate)
+
+  function changeFilters(next: Filters) {
+    setFilters(next)
+    setVisibleLimit(pageSize)
+  }
+
+  function navigate(next: Page) {
+    setNotice('')
+    setPage(next)
+  }
+
+  function catalogue(filter: Category | 'all' = 'all', term = '') {
+    changeFilters({ ...emptyFilters, category: filter })
+    setQuery(term)
+    navigate('catalogue')
+  }
+
+  function browseCompany(company: Company, option?: BrandOption) {
+    const range = pitaaraRanges.find(item => item.id === option?.id)?.id ?? 'all'
+    changeFilters({ ...emptyFilters, company, brand: company === 'hul' ? option?.id ?? 'all' : 'all', range: company === 'pitaara' ? range : 'all' })
+    setQuery('')
+    navigate('catalogue')
+  }
+
+  function openProduct(item: Product, selected = defaultPack(item)) {
+    setBackPage(page)
+    setProduct(item)
+    setPack(selected)
+    setRate('retail')
+    setQuantity(1)
+    navigate('product')
+  }
+
+  function addToCart(choices: Choice[]) {
+    if (!choices.length || choices.some(choice => selectedPrice(choice.pack, choice.rate) === null)) return
+    setCart(previous => {
+      const next = [...previous]
+      for (const choice of choices) {
+        const key = cartKey(choice)
+        const index = next.findIndex(line => line.key === key)
+        if (index < 0) next.push({ ...choice, key })
+        else next[index] = { ...next[index], quantity: next[index].quantity + choice.quantity }
+      }
+      return next
+    })
+    const count = choices.reduce((total, choice) => total + choice.quantity, 0)
+    setNotice(`${count} ${count === 1 ? 'pack' : 'packs'} added to cart.`)
+  }
+
+  function setQuick(item: Product, selected: Pack, amount: number) {
+    if (selected.wholesale === null) return
+    const choice: Choice = { product: item, pack: selected, rate: 'wholesale', quantity: amount }
+    setDraft(previous => ({ ...previous, [cartKey(choice)]: choice }))
+    setNotice('')
+  }
+
+  function changeCart(key: string, value: number) {
+    setCart(previous => value === 0 ? previous.filter(line => line.key !== key) : previous.map(line => line.key === key ? { ...line, quantity: value } : line))
+  }
+
+  function retailQuantity(item: Product, pack: Pack, quantity: number) {
+    if (pack.price === null) return
+    const choice = { product: item, pack, rate: 'retail', quantity } as const
+    const key = cartKey(choice)
+    setCart(previous => {
+      const existing = previous.find(line => line.key === key)
+      if (!quantity) return previous.filter(line => line.key !== key)
+      if (!existing) return [...previous, { ...choice, key }]
+      return previous.map(line => line.key === key ? { ...line, quantity } : line)
+    })
+  }
+
+  const openCart = () => cartDialog.current?.showModal()
+  const activeNav = page === 'product' ? backPage : page
+
+  return <>
+    <header className="border-b-2 border-[#ae8255] bg-brand text-stock">
+      <div className="mx-auto flex min-h-[70px] max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:min-h-[76px] sm:px-8 lg:min-h-[82px] lg:max-w-[1328px] lg:px-10 xl:px-12">
+        <button onClick={() => navigate('home')} aria-label="Nanu Ram Anu Kumar home" className="flex min-h-11 min-w-0 items-center gap-2.5 text-left">
+          <span className="hidden h-9 shrink-0 items-center border-r border-brass/50 pr-3 text-brass sm:flex"><Icon name="store" size={22}/></span>
+          <span className="font-display text-[clamp(18px,5.7vw,23px)] leading-tight font-semibold tracking-[-0.025em] sm:text-[27px]">Nanu Ram Anu Kumar<span className="mt-0.5 block font-sans text-sm leading-snug font-normal tracking-[0.015em] text-brass">Wholesale &amp; retail · Barwala</span></span>
+        </button>
+        <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex">
+          {navItems.map(item => <button key={item.page} aria-current={activeNav === item.page ? 'page' : undefined} onClick={() => item.page === 'catalogue' ? catalogue() : navigate(item.page)} className={`inline-flex min-h-11 items-center border-b px-2.5 text-sm font-semibold whitespace-nowrap lg:px-4 ${activeNav === item.page ? 'border-brass text-brass' : 'border-transparent text-stock hover:border-white/50'}`}>{item.label}</button>)}
+        </nav>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <button aria-label="Search products" className="grid size-11 place-items-center rounded-sm hover:bg-white/10" onClick={() => { if (page === 'catalogue') search.current?.focus(); else { focusSearch.current = true; catalogue() } }}><Icon name="search" size={21}/></button>
+          <button aria-label={`Open cart, ${cartPackLabel}`} onClick={openCart} className="relative inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-sm border border-white/40 px-2 text-sm font-bold hover:bg-white/10"><Icon name="bag" size={19}/><span className="hidden lg:inline">Cart</span>{cartCount > 0 && <span className="text-[12px] tabular-nums">{cartCount}</span>}</button>
+        </div>
+      </div>
+    </header>
+
+    <main ref={main} tabIndex={-1} className={`mx-auto max-w-6xl px-4 pt-5 outline-none sm:px-8 sm:pt-8 lg:max-w-[1328px] lg:px-10 lg:pt-10 xl:px-12 ${page === 'catalogue' || page === 'quick' ? 'pb-40 md:pb-24' : 'pb-24 md:pb-12'}`}>
+      {page === 'home' && <>
+        <section aria-labelledby="home-title" className="border-b border-rule pb-4 sm:pb-6 lg:grid lg:grid-cols-[minmax(250px,0.75fr)_minmax(0,1.65fr)] lg:items-center lg:gap-x-8 lg:pb-8">
+          <h1 id="home-title" className={`${heading} text-brand sm:text-[42px] lg:col-start-1 lg:row-start-1`}>Store catalogue</h1>
+          <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-muted lg:col-start-1 lg:row-start-2"><span className="text-stamp"><Icon name="pin" size={16}/></span>Barwala, Haryana, India</p>
+          <div className="mt-3.5 grid items-center gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:gap-5">
+            <form role="search" onSubmit={event => { event.preventDefault(); catalogue('all', homeQuery.trim()) }} className="flex min-w-0 items-center gap-2 rounded-sm border border-[#c6c8b9] bg-white p-1 pl-3">
+              <span className="text-brand"><Icon name="search" size={19}/></span>
+              <input type="search" aria-label="Search the store catalogue" placeholder="Product, brand or SKU" value={homeQuery} onChange={event => setHomeQuery(event.target.value)} className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-muted"/>
+              <button type="submit" className={`${primary} shrink-0`}>Search</button>
+            </form>
+            <button onClick={() => navigate('quick')} className="flex min-h-11 items-center gap-2 px-1 text-left text-sm font-semibold text-brand hover:underline sm:min-h-13 sm:border-l sm:border-rule sm:pl-4">
+              <span className="text-stamp"><Icon name="bolt" size={18}/></span><span>Quick wholesale order</span><Icon name="arrow" size={16}/>
+            </button>
+          </div>
+        </section>
+        <BrandBrowser onBrowse={browseCompany}/>
+        <div className="mt-5 grid gap-5 md:grid-cols-[205px_minmax(0,1fr)] md:gap-8 lg:mt-7 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)] xl:gap-10">
+          <section aria-labelledby="categories">
+            <div className="flex min-h-11 items-center"><h2 id="categories" className={sectionHeading}>Categories</h2></div>
+            <div className="grid grid-cols-2 border-y border-rule md:grid-cols-1">
+              {homeCategories.map((item, index) => <button key={item.id} onClick={() => catalogue(item.id)} className={`flex min-h-12 min-w-0 items-center gap-2 px-2 text-left text-sm leading-tight font-bold hover:bg-paper md:px-1 ${index % 2 === 0 ? 'border-r border-rule md:border-r-0' : ''} ${index >= 2 ? 'border-t border-rule' : index === 1 ? 'md:border-t md:border-rule' : ''}`}>
+                <span className="text-brand"><Icon name={item.icon} size={18}/></span><span>{item.name}</span><span className="ml-auto hidden text-brand min-[370px]:inline"><Icon name="chevron" size={14}/></span>
+              </button>)}
+            </div>
+          </section>
+          <section aria-labelledby="featured-products">
+            <div className="flex min-h-11 items-center justify-between gap-2"><h2 id="featured-products" className={sectionHeading}>Featured products</h2><button onClick={() => catalogue()} className={`${lineButton} shrink-0`}>View all <Icon name="arrow" size={16}/></button></div>
+            <div className="mt-1 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-5">{featuredProducts.map(item => <ProductCard key={item.id} product={item} onOpen={() => openProduct(item)}/>)}</div>
+          </section>
+        </div>
+      </>}
+
+      {page === 'catalogue' && <>
+        <h1 className={`${heading} text-brand sm:text-4xl`}>Product catalogue</h1>
+        <p className="mt-1 text-sm text-muted">Store selling prices are not yet confirmed.</p>
+        <div className="contents lg:mt-5 lg:grid lg:grid-cols-[minmax(230px,0.8fr)_minmax(0,2fr)] lg:items-end lg:gap-4 xl:gap-6">
+          <div className="mt-4 flex flex-wrap items-center gap-2 lg:mt-0">
+            <label className="flex min-h-11 min-w-40 flex-1 items-center gap-2 rounded-md border border-[#c5d2c7] px-3 text-brand"><Icon name="search" size={19}/><input ref={search} type="search" aria-label="Search by product, brand, or SKU" placeholder="Search product, brand or SKU" value={query} onChange={e => { setQuery(e.target.value); setVisibleLimit(pageSize) }} className="min-h-11 min-w-0 flex-1 text-base text-ink placeholder:text-muted"/></label>
+            <button onClick={() => { setPendingFilters(filters); filterDialog.current?.showModal() }} aria-haspopup="dialog" className={`${secondary} px-2.5 md:hidden`}><Icon name="filter" size={18}/>Filters{filterCount > 0 && <span className="rounded bg-sage px-1.5 text-[12px]">{filterCount}</span>}</button>
+          </div>
+          <div aria-label="Catalogue filters" className="mt-3 hidden grid-cols-4 gap-3 md:grid lg:mt-0"><FilterFields value={filters} onChange={changeFilters}/></div>
+        </div>
+        {filterCount > 0 && <ul aria-label="Active filters" className="mt-3 flex flex-wrap gap-1.5 md:hidden">{activeFilters.map(label => <li key={label} className="rounded bg-sage px-2 py-1 text-[12px] font-bold text-brand">{label}</li>)}</ul>}
+        <div className="mt-3 mb-2.5 flex min-h-7 flex-wrap items-center justify-between gap-1">
+          <p aria-live="polite" className="text-sm font-bold text-muted">{filtered.length > visibleLimit ? `Showing ${visibleLimit} of ` : ''}{filtered.length.toLocaleString('en-IN')} {filtered.length === 1 ? 'product' : 'products'}</p>
+          {filterCount > 0 && <button onClick={() => changeFilters(emptyFilters)} className={lineButton}>Clear filters ({filterCount})</button>}
+        </div>
+        {filtered.length ? <div className="divide-y divide-rule border-y border-rule">{filtered.slice(0, visibleLimit).map(({ item, pack }) => {
+          const key = cartKey({ product: item, pack, rate: 'retail', quantity: 0 })
+          return <CatalogueProductRow key={item.id} item={item} pack={pack} onOpen={() => openProduct(item, pack)} quantity={cart.find(line => line.key === key)?.quantity ?? 0} change={quantity => retailQuantity(item, pack, quantity)}/>
+        })}</div> : <div className="rounded-lg border border-rule bg-paper p-5"><p className="font-bold">No products match your search and filters.</p><button className={lineButton} onClick={() => catalogue()}>Clear search and filters</button></div>}
+        {filtered.length > visibleLimit && <div className="mt-4 text-center"><button className={secondary} onClick={() => setVisibleLimit(previous => previous + pageSize)}>Show more products</button></div>}
+        <div className="fixed inset-x-0 bottom-[calc(61px+env(safe-area-inset-bottom))] z-10 border-t border-rule bg-white shadow-[0_-3px_16px_#18282112] md:bottom-0">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8 lg:max-w-[1328px] lg:px-10 xl:px-12">
+            <div aria-live="polite"><span className="block text-sm font-semibold text-muted">Cart subtotal · {cartPackLabel}</span><strong className="block font-display text-lg leading-tight">{money(cartTotal)}</strong></div>
+            <button onClick={openCart} className={primary}><Icon name="bag" size={18}/>View cart</button>
+          </div>
+        </div>
+      </>}
+
+      {page === 'quick' && <>
+        <div className="flex flex-wrap items-center justify-between gap-2"><h1 className={`${heading} text-brand sm:text-4xl`}>Quick wholesale order</h1><DemoBadge/></div>
+        <p className="mt-1 text-sm text-muted">Demo items only until store wholesale prices are confirmed.</p>
+        <div className="mt-4 divide-y divide-rule border-y border-rule">
+          {quickProducts.map(item => {
+            const selected = quickPacks[item.id] ?? defaultPack(item)
+            const value = draft[cartKey({ product: item, pack: selected, rate: 'wholesale', quantity: 0 })]?.quantity ?? 0
+            const selectedCount = draftLines.filter(line => line.product.id === item.id).reduce((sum, line) => sum + line.quantity, 0)
+            return <article key={item.id} className="grid gap-2 py-3 md:grid-cols-[1fr_minmax(135px,180px)_100px_auto] md:items-center md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(190px,225px)_132px_132px] lg:gap-x-7 lg:py-4">
+              <div className="flex min-w-0 items-center gap-2.5 lg:gap-4"><ProductPhoto product={item} pack={selected} className="size-14 shrink-0 bg-white! lg:size-18" compact/><div><p className="text-sm text-stamp">{item.brand}</p><h2 className="text-base leading-snug font-semibold">{item.name}</h2>{selectedCount > 0 && <p className="text-sm text-muted">{selectedCount} {selectedCount === 1 ? 'pack' : 'packs'} selected</p>}</div></div>
+              <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 md:contents">
+                <select aria-label={`${item.brand} ${item.name} pack size and shade`} value={selected.id} title={packLabel(selected)} onChange={e => setQuickPacks(previous => ({ ...previous, [item.id]: item.packs.find(p => p.id === e.target.value) ?? defaultPack(item) }))} className="min-h-11 w-full min-w-0 rounded-md border border-[#c5d2c7] bg-white px-1.5 text-sm font-bold text-brand md:px-2.5">{item.packs.filter(option => option.wholesale !== null).map(option => <option key={option.id} value={option.id}>{packLabel(option)}</option>)}</select>
+                <div><strong className="block whitespace-nowrap text-sm text-brand sm:text-base">{priceLabel(selected.wholesale)}<span className="text-sm font-normal text-muted"> / pack</span></strong><span className="block whitespace-nowrap text-sm text-muted">MRP {priceLabel(selected.mrp)}</span></div>
+                <div className="flex justify-end"><Stepper value={value} min={0} label={`${item.brand} ${item.name}, ${packLabel(selected)}`} change={amount => setQuick(item, selected, amount)}/></div>
+              </div>
+              {selected.shade && <p className="text-sm text-muted md:col-start-2">Shade: {selected.shade}</p>}
+            </article>
+          })}
+        </div>
+        <div className="fixed inset-x-0 bottom-[calc(61px+env(safe-area-inset-bottom))] z-10 border-t border-rule bg-white shadow-[0_-3px_16px_#18282112] md:bottom-0">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8 lg:max-w-[1328px] lg:px-10 xl:px-12"><div aria-live="polite"><strong className="block font-display text-lg leading-tight">{money(draftTotal)}</strong><span className="text-sm font-semibold text-muted">{draftCount} {draftCount === 1 ? 'pack' : 'packs'} · order total</span></div>
+          <button className={primary} disabled={!draftCount} onClick={() => { addToCart(draftLines); setDraft({}) }}><Icon name="bag" size={18}/>Add to cart</button></div>
+        </div>
+        {draftCount > 0 && <ul aria-label="Selected wholesale packs" className="mt-3 grid gap-1 text-sm text-muted sm:grid-cols-2">{draftLines.map(line => <li key={cartKey(line)}>{line.product.brand} {line.product.name} · {packLabel(line.pack)} × {line.quantity}</li>)}</ul>}
+      </>}
+
+      {page === 'product' && <>
+        <div className="mb-2 flex items-center justify-between gap-2"><button onClick={() => navigate(backPage)} className={lineButton}><Icon name="back" size={18}/>Back to {backPage === 'home' ? 'home' : 'catalogue'}</button>{!product.source && <DemoBadge/>}</div>
+        <div className="grid gap-4 md:grid-cols-[0.88fr_1.12fr] md:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-12 xl:gap-16">
+          <ProductPhoto product={product} pack={pack} className="h-44 border-y border-rule bg-white! sm:h-60 md:h-96 md:border lg:h-[420px] xl:h-[480px]"/>
+          <section aria-labelledby="pack-title" className="lg:min-w-0 lg:max-w-[580px]">
+            <p className="text-sm font-medium text-muted"><span className="text-stamp">{product.brand}</span> · {categories.find(c => c.id === product.category)?.name}</p>
+            <h1 id="pack-title" className={`${heading} mt-1 sm:text-4xl`}>{product.name}</h1>
+            {product.description && <p className="mt-2 text-sm text-muted sm:text-base">{product.description}</p>}
+            {product.source && <p className="mt-2 text-sm text-muted">SKU {pack.id}</p>}
+            <fieldset className="mt-4">
+              <legend className="mb-2 text-base font-semibold">Choose pack size</legend>
+              <div className="flex flex-wrap gap-2">{currentSizes.map(size => <button key={size} aria-pressed={packSize(pack) === size} onClick={() => { const options = product.packs.filter(option => packSize(option) === size); setPack(options.find(option => option.shade === pack.shade) ?? options[0]); setNotice('') }} className={`${secondary} ${size === packSize(pack) ? 'border-brand! bg-sage ring-1 ring-inset ring-brand' : ''}`}>{size}</button>)}</div>
+            </fieldset>
+            {currentShades.some(Boolean) && <fieldset className="mt-4"><legend className="mb-2 font-display text-base font-extrabold">Choose shade</legend><div className="flex flex-wrap gap-2">{currentShades.map(shade => <button key={shade ?? 'unspecified'} aria-pressed={shade === pack.shade} onClick={() => { const option = sizePacks.find(option => option.shade === shade); if (option) setPack(option); setNotice('') }} className={`${secondary} ${shade === pack.shade ? 'border-brand! bg-sage ring-1 ring-inset ring-brand' : ''}`}>{shade ?? 'Shade not specified'}</button>)}</div></fieldset>}
+            {samePackListings.length > 1 && <fieldset className="mt-4"><legend className="mb-2 font-display text-base font-extrabold">Choose SKU</legend><div className="flex flex-wrap gap-2">{samePackListings.map(option => <button key={option.id} aria-pressed={pack.id === option.id} onClick={() => { setPack(option); setNotice('') }} className={`${secondary} ${pack.id === option.id ? 'border-brand! bg-sage ring-1 ring-inset ring-brand' : ''}`}>{option.id}</button>)}</div></fieldset>}
+            <fieldset className="mt-4">
+              <legend className="mb-2 text-base font-semibold">{pack.price === null && pack.wholesale === null ? 'Prices' : 'Choose price'}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {([{ id: 'retail', name: 'Retail selling price', value: pack.price }, { id: 'wholesale', name: 'Wholesale price', value: pack.wholesale }] as const).map(option => <label key={option.id} className={`flex items-start gap-2 rounded-md border p-2.5 text-sm sm:p-3 ${option.value !== null && rate === option.id ? 'cursor-pointer border-brand bg-sage ring-1 ring-inset ring-brand' : 'border-rule'}`}>
+                  {option.value !== null && <input type="radio" name="price" checked={rate === option.id} onChange={() => { setRate(option.id); setNotice('') }} className="mt-0.5 size-4 shrink-0 accent-brand"/>}
+                  <span><span className="block leading-tight font-bold">{option.name}</span><strong className={option.value === null ? 'mt-1 block text-sm text-muted' : 'mt-1 block text-xl tracking-tight text-brand'}>{priceLabel(option.value)}{option.value !== null && <span className="text-sm font-normal text-muted"> / pack</span>}</strong></span>
+                </label>)}
+              </div>
+              <p className="mt-2 text-sm text-muted">MRP: {priceLabel(pack.mrp)}{pack.mrp !== null && ' per pack'}</p>
+              {pack.referencePrice && <p className="mt-1 text-sm text-muted">{pack.referencePrice.label}: {money(pack.referencePrice.amount)} (from the supplied filename)</p>}
+            </fieldset>
+            {activePrice === null ? <p className="mt-4 border-t border-rule pt-3 text-sm text-muted">This pack isn’t available to order until a selling price is confirmed.</p> : <>
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-rule pt-3"><span className="font-display text-base font-extrabold">Quantity</span><Stepper value={quantity} label={product.name} change={setQuantity}/></div>
+              <button className={`${primary} mt-3 w-full justify-between`} onClick={() => addToCart([{ product, pack, rate, quantity }])}><span className="inline-flex items-center gap-2"><Icon name="bag" size={18}/>Add to cart</span><span>{money(activePrice * quantity)}</span></button>
+            </>}
+          </section>
+        </div>
+      </>}
+      <div role="status" aria-atomic="true">{notice && <div className={`fixed right-4 left-4 z-30 mx-auto flex max-w-sm items-center justify-between gap-2 rounded-md border border-[#b7cdb9] bg-sage px-3 text-sm font-bold text-brand shadow-lg md:right-6 md:left-auto ${page === 'quick' ? 'bottom-[calc(141px+env(safe-area-inset-bottom))] md:bottom-21' : 'bottom-[calc(72px+env(safe-area-inset-bottom))] md:bottom-6'}`}><span className="flex items-center gap-2"><Icon name="check" size={18}/>{notice}</span><button onClick={() => { openCart() }} className="min-h-11 whitespace-nowrap underline underline-offset-4">View cart</button><button aria-label="Dismiss confirmation" onClick={() => setNotice('')} className="grid size-11 shrink-0 place-items-center"><Icon name="close" size={17}/></button></div>}</div>
+    </main>
+
+    <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-20 border-t border-rule bg-stock px-2 pb-[env(safe-area-inset-bottom)] md:hidden">
+      <div className="mx-auto grid max-w-lg grid-cols-4">
+        {navItems.map(item => <button key={item.page} aria-current={activeNav === item.page ? 'page' : undefined} onClick={() => item.page === 'catalogue' ? catalogue() : navigate(item.page)} className={`my-1 flex min-h-13 flex-col items-center justify-center gap-1 border-t-2 px-0.5 text-sm leading-none font-semibold ${activeNav === item.page ? 'border-stamp text-brand' : 'border-transparent text-muted hover:bg-paper'}`}><Icon name={item.icon} size={19}/>{item.label}</button>)}
+        <button onClick={openCart} aria-label={`Open cart, ${cartPackLabel}`} className="my-1 flex min-h-13 flex-col items-center justify-center gap-1 rounded-md px-0.5 text-sm leading-none font-bold text-muted hover:bg-paper"><span className="relative"><Icon name="bag" size={19}/>{cartCount > 0 && <span className="absolute -top-1 left-4 rounded bg-brand px-1 text-[12px] leading-4 text-white">{cartCount}</span>}</span>Cart</button>
+      </div>
+    </nav>
+
+    <dialog ref={filterDialog} aria-labelledby="filter-title" className="inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-none rounded-t-xl bg-white text-ink shadow-xl backdrop:bg-[#14291f]/45">
+      <div className="sticky top-0 flex items-center justify-between border-b border-rule bg-white px-4 py-2"><h2 id="filter-title" className={heading}>Filter catalogue</h2><button autoFocus onClick={() => filterDialog.current?.close()} aria-label="Close filters" className="grid size-11 place-items-center rounded-md text-brand hover:bg-sage"><Icon name="close"/></button></div>
+      <div className="grid gap-3 px-4 py-4"><FilterFields value={pendingFilters} onChange={setPendingFilters}/></div>
+      <div className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-rule bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]"><button className={secondary} onClick={() => setPendingFilters(emptyFilters)}>Reset</button><button className={primary} onClick={() => { changeFilters(pendingFilters); filterDialog.current?.close() }}>Apply filters · {page === 'catalogue' ? matchingProducts(pendingFilters).length.toLocaleString('en-IN') : 0}</button></div>
+    </dialog>
+
+    <dialog ref={cartDialog} aria-labelledby="cart-title" className="inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none rounded-t-xl bg-white text-ink shadow-xl backdrop:bg-[#14291f]/45 sm:inset-auto sm:top-0 sm:right-0 sm:bottom-0 sm:h-dvh sm:max-h-none sm:w-[420px] sm:rounded-none">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-rule bg-white px-4 py-2 sm:px-5"><h2 id="cart-title" className={heading}>Your cart</h2><button autoFocus onClick={() => cartDialog.current?.close()} aria-label="Close cart" className="grid size-11 place-items-center rounded-md text-brand hover:bg-sage"><Icon name="close"/></button></div>
+      <div className="px-4 py-3 sm:px-5">
+        {cart.length === 0 ? <><p className="my-3 text-sm text-muted">Your cart is empty. Choose a product and add a pack to get started.</p><button className={primary} onClick={() => { cartDialog.current?.close(); catalogue() }}>Browse catalogue</button></> : <>
+          <ul className="divide-y divide-rule">{cart.map(line => <li key={line.key} className="py-3"><div className="flex items-center gap-3"><ProductPhoto product={line.product} pack={line.pack} className="size-14 shrink-0" compact/><div className="min-w-0 flex-1"><strong className="block text-sm">{line.product.brand} {line.product.name}</strong><span className="text-sm text-muted">{packLabel(line.pack)} · {line.rate === 'wholesale' ? 'Wholesale' : 'Retail'}</span></div><strong>{money(unitPrice(line) * line.quantity)}</strong></div>
+          <div className="mt-2 flex items-center justify-between"><Stepper value={line.quantity} change={value => changeCart(line.key, value)} label={`${line.product.name} ${packLabel(line.pack)} ${line.rate}`}/><button onClick={() => changeCart(line.key, 0)} aria-label={`Remove ${line.product.name}, ${packLabel(line.pack)}, ${line.rate}`} className={`${lineButton} px-2`}>Remove</button></div></li>)}</ul>
+          <div className="flex justify-between border-t border-rule pt-4 font-display text-lg font-extrabold"><span>Subtotal</span><span>{money(cartTotal)}</span></div>
+          <p className="mt-2 text-sm text-muted">Demo prices only. This cart resets when you refresh; no order is placed.</p>
+          <button onClick={() => cartDialog.current?.close()} className={`${primary} mt-4 w-full`}>Continue shopping</button>
+        </>}
+      </div>
+    </dialog>
+  </>
+}
