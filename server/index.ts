@@ -12,7 +12,8 @@ const jwtSecret = process.env.JWT_SECRET
 if (!jwtSecret) console.warn('JWT_SECRET is missing; set it before production deployment.')
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.DATABASE_URL?.includes('render.com') ? { rejectUnauthorized: false } : undefined })
 
-app.use(cors({ origin: process.env.FRONTEND_URL?.split(',').map(value => value.trim()) ?? true }))
+const allowedOrigins = process.env.FRONTEND_URL?.split(',').map(value => value.trim().replace(/\/+$/, ''))
+app.use(cors({ origin: (origin, callback) => { if (!origin || !allowedOrigins || allowedOrigins.includes(origin.replace(/\/+$/, ''))) callback(null, true); else callback(new Error('Origin not allowed')) } }))
 app.use(express.json({ limit: '1mb' }))
 
 async function ensureSchema() {
