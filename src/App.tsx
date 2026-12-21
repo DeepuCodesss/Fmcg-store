@@ -210,7 +210,9 @@ function AdminPanel({ token }: { token: string }) {
   }
   function saveCatalogue() {
     setSaveError('')
-    fetch(`${API_URL}/api/admin/products`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(catalogue) }).then(async response => { if (!response.ok) { const body = await response.json().catch(() => null); throw new Error(body?.error ?? `Save failed (${response.status})`) } setSaved(true) }).catch(error => { setSaved(false); setSaveError(error instanceof Error ? error.message : 'Could not save changes') })
+    const completeCatalogue = catalogue.map(item => ({ ...item, packs: item.packs.map(pack => ({ ...pack, price: pack.price ?? pack.mrp, wholesale: pack.wholesale ?? pack.mrp })) }))
+    setCatalogue(completeCatalogue)
+    fetch(`${API_URL}/api/admin/products`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(completeCatalogue) }).then(async response => { if (!response.ok) { const body = await response.json().catch(() => null); throw new Error(body?.error ?? `Save failed (${response.status})`) } setSaved(true) }).catch(error => { setSaved(false); setSaveError(error instanceof Error ? error.message : 'Could not save changes') })
   }
   return <section className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 lg:px-10 xl:px-12">
     <div className="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4"><div><p className="text-sm font-semibold uppercase tracking-[0.12em] text-stamp">Admin workspace</p><h1 className={`${heading} text-brand`}>NFwholesale</h1><p className="mt-1 text-sm text-muted">Manage prices and customer orders.</p></div><button className={secondary} onClick={() => setTab(tab === 'products' ? 'orders' : 'products')}>{tab === 'products' ? 'View orders' : 'Manage products'}</button></div>
