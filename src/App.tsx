@@ -346,7 +346,7 @@ function CatalogueProductRow({ item, pack, onOpen, change, quantity }: { item: P
 }
 
 export default function App() {
-  if (window.location.pathname === '/admin') return <SecureAdmin/>
+  if (window.location.pathname === '/admin' || new URLSearchParams(window.location.search).get('admin') === '1') return <SecureAdmin/>
   const [page, setPage] = useState<Page>('home')
   const [backPage, setBackPage] = useState<Page>('home')
   const [filters, setFilters] = useState<Filters>(emptyFilters)
