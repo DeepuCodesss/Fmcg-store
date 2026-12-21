@@ -218,6 +218,25 @@ function AdminPanel() {
   </section>
 }
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'https://nanuramanukumar.onrender.com'
+function SecureAdmin() {
+  const [token, setToken] = useState(() => sessionStorage.getItem('nanu-admin-token') ?? '')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  async function login(event: React.FormEvent) {
+    event.preventDefault(); setError('')
+    try {
+      const response = await fetch(`${API_URL}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) })
+      if (!response.ok) throw new Error('Invalid email or password')
+      const result = await response.json() as { token: string }
+      sessionStorage.setItem('nanu-admin-token', result.token); setToken(result.token)
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Unable to sign in') }
+  }
+  if (token) return <><div className="border-b border-rule bg-paper px-4 py-2 text-right"><button className={lineButton} onClick={() => { sessionStorage.removeItem('nanu-admin-token'); setToken('') }}>Sign out</button></div><AdminPanel/></>
+  return <main className="grid min-h-screen place-items-center bg-stock px-4"><form onSubmit={login} className="w-full max-w-md rounded-lg border border-rule bg-white p-6 shadow-lg"><p className="text-sm font-semibold uppercase tracking-[0.12em] text-stamp">Nanu Ram Anu Kumar</p><h1 className={`${heading} mt-1 text-brand`}>Admin sign in</h1><p className="mt-2 text-sm text-muted">Sign in to manage orders and product prices.</p><label className="mt-5 block text-sm font-bold text-brand">Email<input required type="email" value={email} onChange={event => setEmail(event.target.value)} className="mt-1 min-h-11 w-full rounded-md border border-[#c5d2c7] px-3"/></label><label className="mt-3 block text-sm font-bold text-brand">Password<input required type="password" value={password} onChange={event => setPassword(event.target.value)} className="mt-1 min-h-11 w-full rounded-md border border-[#c5d2c7] px-3"/></label>{error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{error}</p>}<button className={`${primary} mt-5 w-full`} type="submit">Sign in</button></form></main>
+}
+
 function Stepper({ value, change, label, min = 1 }: { value: number; change: (value: number) => void; label: string; min?: number }) {
   return <div className="inline-flex h-11 shrink-0 items-center rounded-md border border-[#c5d2c7] bg-white text-brand">
     <button type="button" aria-label={`Decrease ${label} quantity`} disabled={value <= min} onClick={() => change(value - 1)} className="grid size-11 place-items-center rounded-l-md hover:bg-sage disabled:cursor-not-allowed disabled:text-[#7e8b82]"><Icon name="minus" size={16}/></button>
@@ -327,6 +346,7 @@ function CatalogueProductRow({ item, pack, onOpen, change, quantity }: { item: P
 }
 
 export default function App() {
+  if (window.location.pathname === '/admin') return <SecureAdmin/>
   const [page, setPage] = useState<Page>('home')
   const [backPage, setBackPage] = useState<Page>('home')
   const [filters, setFilters] = useState<Filters>(emptyFilters)
