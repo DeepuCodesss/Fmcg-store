@@ -366,12 +366,27 @@ export default function App() {
   const [notice, setNotice] = useState('')
   const [customer, setCustomer] = useState({ name: '', phone: '', address: '' })
   const [placingOrder, setPlacingOrder] = useState(false)
+  const [, refreshCatalogue] = useState(0)
   const cartDialog = useRef<HTMLDialogElement>(null)
   const filterDialog = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const focusSearch = useRef(false)
   const lastPage = useRef<Page>('home')
+
+  useEffect(() => {
+    fetch(`${API_URL}/api/products`).then(response => response.ok ? response.json() : []).then((remote: Product[]) => {
+      for (const remoteProduct of remote) {
+        const localProduct = products.find(item => item.id === remoteProduct.id)
+        if (!localProduct) continue
+        for (const remotePack of remoteProduct.packs ?? []) {
+          const localPack = localProduct.packs.find(item => item.id === remotePack.id)
+          if (localPack) { localPack.mrp = remotePack.mrp ?? localPack.mrp; localPack.price = remotePack.price ?? remotePack.mrp ?? localPack.price; localPack.wholesale = remotePack.wholesale ?? remotePack.mrp ?? localPack.wholesale }
+        }
+      }
+      refreshCatalogue(value => value + 1)
+    }).catch(() => undefined)
+  }, [])
 
   useEffect(() => {
     if (lastPage.current === page) return

@@ -44,6 +44,7 @@ app.post('/api/orders', async (req, res) => {
   const result = await pool.query('INSERT INTO orders (customer_name, phone, address, items, total) VALUES ($1, $2, $3, $4, $5) RETURNING id, status, created_at', [customerName, phone, address, JSON.stringify(items), Number(total)])
   res.status(201).json(result.rows[0])
 })
+app.get('/api/products', async (_req, res) => res.json((await pool.query('SELECT id, name, brand, category, packs FROM products ORDER BY brand, name')).rows))
 app.get('/api/admin/orders', auth, async (_req, res) => res.json((await pool.query('SELECT * FROM orders ORDER BY created_at DESC')).rows))
 app.patch('/api/admin/orders/:id', auth, async (req, res) => { const result = await pool.query('UPDATE orders SET status = $1 WHERE id = $2 RETURNING *', [req.body.status, req.params.id]); res.json(result.rows[0] ?? null) })
 app.get('/api/admin/products', auth, async (_req, res) => res.json((await pool.query('SELECT * FROM products ORDER BY brand, name')).rows))
