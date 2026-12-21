@@ -1,0 +1,51 @@
+import 'dotenv/config'
+import express from 'express'
+import cors from 'cors'
+import bcrypt from 'bcryptjs'
+import jwt from 'jsonwebtoken'
+import pg from 'pg'
+
+const { Pool } = pg
+const app = express()
+const port = Number(process.env.API_PORT ?? 8787)
+const jwtSecret = process.env.JWT_SECRET
+if (!jwtSecret) console.warn('JWT_SECRET is missing; set it before production deployment.')
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.DATABASE_URL?.includes('render.com') ? { rejectUnauthorized: false } : undefined })
+
+app.use(cors({ origin: process.env.FRONTEND_URL?.split(',').map(value => value.trim()) ?? true }))
+app.use(express.json({ limit: '1mb' }))
+
+async function ensureSchema() {
+  await pool.query(`CREATE EXTENSION IF NOT EXISTS pgcrypto;
+    CREATE TABLE IF NOT EXISTS admins (id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
+    CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT NOT NULL, category TEXT NOT NULL, packs JSONB NOT NULL, updated_at TIMESTAMPTZ DEFAULT now());
+    CREATE TABLE IF NOT EXISTS orders (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), customer_name TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL, items JSONB NOT NULL, total NUMERIC NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at TIMESTAMPTZ DEFAULT now());`)
+  if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+    const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12)
+    await pool.query('INSERT INTO admins (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING', [process.env.ADMIN_EMAIL, hash])
+  }
+}
+function auth(req: express.Request, res: express.Response, next: express.NextFunction) {
+  try { const token = req.headers.authorization?.replace(/^Bearer\s+/i, ''); if (!token || !jwtSecret) throw new Error(); jwt.verify(token, jwtSecret); next() } catch { res.status(401).json({ error: 'Unauthorized' }) }
+}
+
+app.get('/api/health', (_req, res) => res.json({ ok: true }))
+app.post('/api/auth/login', async (req, res) => {
+  const { email, password } = req.body ?? {}
+  const result = await pool.query('SELECT id, email, password_hash FROM admins WHERE email = $1', [email])
+  const admin = result.rows[0]
+  if (!admin || !(await bcrypt.compare(String(password ?? ''), admin.password_hash)) || !jwtSecret) return res.status(401).json({ error: 'Invalid credentials' })
+  res.json({ token: jwt.sign({ sub: admin.id, email: admin.email }, jwtSecret, { expiresIn: '8h' }) })
+})
+app.post('/api/orders', async (req, res) => {
+  const { customerName, phone, address, items, total } = req.body ?? {}
+  if (!customerName || !phone || !address || !Array.isArray(items) || !items.length || !Number.isFinite(Number(total))) return res.status(400).json({ error: 'Missing order details' })
+  const result = await pool.query('INSERT INTO orders (customer_name, phone, address, items, total) VALUES ($1, $2, $3, $4, $5) RETURNING id, status, created_at', [customerName, phone, address, JSON.stringify(items), Number(total)])
+  res.status(201).json(result.rows[0])
+})
+app.get('/api/admin/orders', auth, async (_req, res) => res.json((await pool.query('SELECT * FROM orders ORDER BY created_at DESC')).rows))
+app.patch('/api/admin/orders/:id', auth, async (req, res) => { const result = await pool.query('UPDATE orders SET status = $1 WHERE id = $2 RETURNING *', [req.body.status, req.params.id]); res.json(result.rows[0] ?? null) })
+app.get('/api/admin/products', auth, async (_req, res) => res.json((await pool.query('SELECT * FROM products ORDER BY brand, name')).rows))
+app.put('/api/admin/products/:id', auth, async (req, res) => { const result = await pool.query('UPDATE products SET packs = $1, updated_at = now() WHERE id = $2 RETURNING *', [JSON.stringify(req.body.packs), req.params.id]); res.json(result.rows[0] ?? null) })
+
+ensureSchema().then(() => app.listen(port, () => console.log(`API listening on ${port}`))).catch(error => { console.error(error); process.exit(1) })

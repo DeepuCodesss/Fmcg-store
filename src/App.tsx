@@ -183,7 +183,7 @@ function ProductPhoto({ product, pack, className = '', compact = false, brandThu
   </div>
 }
 
-type Page = 'home' | 'catalogue' | 'quick' | 'product'
+type Page = 'home' | 'catalogue' | 'quick' | 'product' | 'admin'
 type Rate = 'retail' | 'wholesale'
 type Choice = { product: Product; pack: Pack; rate: Rate; quantity: number }
 type CartLine = Choice & { key: string }
@@ -191,6 +191,32 @@ const cartKey = ({ product, pack, rate }: Choice) => `${product.id}-${pack.id}-$
 const selectedPrice = (pack: Pack, rate: Rate) => rate === 'wholesale' ? pack.wholesale : pack.price
 const unitPrice = ({ pack, rate }: Choice) => selectedPrice(pack, rate) ?? 0
 const navItems = [{ page: 'home', label: 'Home', icon: 'home' }, { page: 'catalogue', label: 'Catalogue', icon: 'grid' }, { page: 'quick', label: 'Quick Order', icon: 'bolt' }] as const
+
+function AdminPanel() {
+  const [tab, setTab] = useState<'products' | 'orders'>('products')
+  const [catalogue, setCatalogue] = useState<Product[]>(() => {
+    try { return JSON.parse(localStorage.getItem('nanu-ram-catalogue') ?? 'null') ?? products } catch { return products }
+  })
+  const [searchTerm, setSearchTerm] = useState('')
+  const [saved, setSaved] = useState(false)
+  const [orders] = useState<{ id: string; customer: string; total: number; status: string }[]>(() => {
+    try { return JSON.parse(localStorage.getItem('nanu-ram-orders') ?? '[]') } catch { return [] }
+  })
+  const visible = catalogue.filter(item => `${item.brand} ${item.name}`.toLowerCase().includes(searchTerm.toLowerCase())).slice(0, 80)
+  function updatePack(productId: string, packId: string, field: 'mrp' | 'price' | 'wholesale', value: string) {
+    const number = value === '' ? null : Number(value)
+    setCatalogue(current => current.map(item => item.id !== productId ? item : { ...item, packs: item.packs.map(pack => pack.id !== packId ? pack : { ...pack, [field]: Number.isNaN(number) ? null : number }) }))
+    setSaved(false)
+  }
+  function saveCatalogue() {
+    localStorage.setItem('nanu-ram-catalogue', JSON.stringify(catalogue))
+    setSaved(true)
+  }
+  return <section className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 lg:px-10 xl:px-12">
+    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4"><div><p className="text-sm font-semibold uppercase tracking-[0.12em] text-stamp">Admin workspace</p><h1 className={`${heading} text-brand`}>Nanu Ram Anu Kumar</h1><p className="mt-1 text-sm text-muted">Manage prices and customer orders.</p></div><button className={secondary} onClick={() => setTab(tab === 'products' ? 'orders' : 'products')}>{tab === 'products' ? 'View orders' : 'Manage products'}</button></div>
+    {tab === 'orders' ? <div className="mt-5"><h2 className={sectionHeading}>Customer orders</h2>{orders.length ? <div className="mt-3 divide-y divide-rule border-y border-rule">{orders.map(order => <article key={order.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><strong>{order.id}</strong><p className="text-sm text-muted">{order.customer}</p></div><span className="font-bold text-brand">{money(order.total)}</span><span className="rounded bg-sage px-2 py-1 text-sm font-semibold">{order.status}</span></article>)}</div> : <div className="mt-3 rounded-md border border-rule bg-paper p-5 text-sm text-muted">No orders yet. Orders will appear here after checkout and backend connection are enabled.</div>}</div> : <><div className="mt-5 flex flex-wrap items-center justify-between gap-3"><h2 className={sectionHeading}>Product prices</h2><button className={primary} onClick={saveCatalogue}>{saved ? 'Saved locally' : 'Save price changes'}</button></div><label className="mt-3 flex min-h-11 max-w-md items-center rounded-md border border-[#c5d2c7] px-3"><Icon name="search" size={18}/><input className="min-h-11 min-w-0 flex-1 px-2" placeholder="Search products" value={searchTerm} onChange={event => setSearchTerm(event.target.value)}/></label><div className="mt-4 divide-y divide-rule border-y border-rule">{visible.map(item => <article key={item.id} className="py-4"><div className="mb-3"><p className="text-sm font-medium text-stamp">{item.brand}</p><h3 className="font-display text-lg font-semibold text-brand">{item.name}</h3></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{item.packs.map(pack => <div key={pack.id} className="rounded-md border border-rule bg-paper p-3"><p className="mb-2 text-sm font-semibold text-muted">{packLabel(pack)}</p><div className="grid grid-cols-3 gap-2">{(['mrp', 'price', 'wholesale'] as const).map(field => <label key={field} className="text-[11px] font-bold uppercase text-muted">{field}<input type="number" min="0" value={pack[field] ?? ''} onChange={event => updatePack(item.id, pack.id, field, event.target.value)} className="mt-1 min-h-10 w-full rounded border border-[#c5d2c7] bg-white px-2 text-sm font-semibold text-brand"/></label>)}</div></div>)}</div></article>)} </div></>}
+  </section>
+}
 
 function Stepper({ value, change, label, min = 1 }: { value: number; change: (value: number) => void; label: string; min?: number }) {
   return <div className="inline-flex h-11 shrink-0 items-center rounded-md border border-[#c5d2c7] bg-white text-brand">
@@ -455,6 +481,7 @@ export default function App() {
         </button>
         <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex">
           {navItems.map(item => <button key={item.page} aria-current={activeNav === item.page ? 'page' : undefined} onClick={() => item.page === 'catalogue' ? catalogue() : navigate(item.page)} className={`inline-flex min-h-11 items-center border-b px-2.5 text-sm font-semibold whitespace-nowrap lg:px-4 ${activeNav === item.page ? 'border-brass text-brass' : 'border-transparent text-stock hover:border-white/50'}`}>{item.label}</button>)}
+          <button onClick={() => navigate('admin')} className={`inline-flex min-h-11 items-center border-b px-2.5 text-sm font-semibold whitespace-nowrap lg:px-4 ${activeNav === 'admin' ? 'border-brass text-brass' : 'border-transparent text-stock hover:border-white/50'}`}>Admin</button>
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <button aria-label="Search products" className="grid size-11 place-items-center rounded-sm hover:bg-white/10" onClick={() => { if (page === 'catalogue') search.current?.focus(); else { focusSearch.current = true; catalogue() } }}><Icon name="search" size={21}/></button>
@@ -464,6 +491,7 @@ export default function App() {
     </header>
 
     <main ref={main} tabIndex={-1} className={`mx-auto max-w-6xl px-4 pt-5 outline-none sm:px-8 sm:pt-8 lg:max-w-[1328px] lg:px-10 lg:pt-10 xl:px-12 ${page === 'catalogue' || page === 'quick' ? 'pb-40 md:pb-24' : 'pb-24 md:pb-12'}`}>
+      {page === 'admin' && <AdminPanel/>}
       {page === 'home' && <>
         <section aria-labelledby="home-title" className="border-b border-rule pb-4 sm:pb-6 lg:grid lg:grid-cols-[minmax(250px,0.75fr)_minmax(0,1.65fr)] lg:items-center lg:gap-x-8 lg:pb-8">
           <h1 id="home-title" className={`${heading} text-brand sm:text-[42px] lg:col-start-1 lg:row-start-1`}>Store catalogue</h1>
