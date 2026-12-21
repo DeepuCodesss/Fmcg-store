@@ -47,5 +47,10 @@ app.get('/api/admin/orders', auth, async (_req, res) => res.json((await pool.que
 app.patch('/api/admin/orders/:id', auth, async (req, res) => { const result = await pool.query('UPDATE orders SET status = $1 WHERE id = $2 RETURNING *', [req.body.status, req.params.id]); res.json(result.rows[0] ?? null) })
 app.get('/api/admin/products', auth, async (_req, res) => res.json((await pool.query('SELECT * FROM products ORDER BY brand, name')).rows))
 app.put('/api/admin/products/:id', auth, async (req, res) => { const result = await pool.query('UPDATE products SET packs = $1, updated_at = now() WHERE id = $2 RETURNING *', [JSON.stringify(req.body.packs), req.params.id]); res.json(result.rows[0] ?? null) })
+app.put('/api/admin/products', auth, async (req, res) => {
+  const items = Array.isArray(req.body) ? req.body : []
+  const client = await pool.connect()
+  try { await client.query('BEGIN'); for (const item of items) await client.query('INSERT INTO products (id, name, brand, category, packs) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, brand = EXCLUDED.brand, category = EXCLUDED.category, packs = EXCLUDED.packs, updated_at = now()', [item.id, item.name, item.brand, item.category, JSON.stringify(item.packs)]); await client.query('COMMIT'); res.json({ saved: items.length }) } catch (error) { await client.query('ROLLBACK'); res.status(500).json({ error: 'Could not save products' }) } finally { client.release() }
+})
 
 ensureSchema().then(() => app.listen(port, () => console.log(`API listening on ${port}`))).catch(error => { console.error(error); process.exit(1) })

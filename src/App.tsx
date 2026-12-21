@@ -192,16 +192,15 @@ const selectedPrice = (pack: Pack, rate: Rate) => rate === 'wholesale' ? pack.wh
 const unitPrice = ({ pack, rate }: Choice) => selectedPrice(pack, rate) ?? 0
 const navItems = [{ page: 'home', label: 'Home', icon: 'home' }, { page: 'catalogue', label: 'Catalogue', icon: 'grid' }, { page: 'quick', label: 'Quick Order', icon: 'bolt' }] as const
 
-function AdminPanel() {
+function AdminPanel({ token }: { token: string }) {
   const [tab, setTab] = useState<'products' | 'orders'>('products')
   const [catalogue, setCatalogue] = useState<Product[]>(() => {
     try { return JSON.parse(localStorage.getItem('nanu-ram-catalogue') ?? 'null') ?? products } catch { return products }
   })
   const [searchTerm, setSearchTerm] = useState('')
   const [saved, setSaved] = useState(false)
-  const [orders] = useState<{ id: string; customer: string; total: number; status: string }[]>(() => {
-    try { return JSON.parse(localStorage.getItem('nanu-ram-orders') ?? '[]') } catch { return [] }
-  })
+  const [orders, setOrders] = useState<{ id: string; customer_name: string; total: number; status: string }[]>([])
+  useEffect(() => { fetch(`${API_URL}/api/admin/orders`, { headers: { Authorization: `Bearer ${token}` } }).then(response => response.ok ? response.json() : []).then(setOrders).catch(() => setOrders([])) }, [token])
   const visible = catalogue.filter(item => `${item.brand} ${item.name}`.toLowerCase().includes(searchTerm.toLowerCase())).slice(0, 80)
   function updatePack(productId: string, packId: string, field: 'mrp' | 'price' | 'wholesale', value: string) {
     const number = value === '' ? null : Number(value)
@@ -209,12 +208,11 @@ function AdminPanel() {
     setSaved(false)
   }
   function saveCatalogue() {
-    localStorage.setItem('nanu-ram-catalogue', JSON.stringify(catalogue))
-    setSaved(true)
+    fetch(`${API_URL}/api/admin/products`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(catalogue) }).then(response => { if (!response.ok) throw new Error(); setSaved(true) }).catch(() => setSaved(false))
   }
   return <section className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 lg:px-10 xl:px-12">
-    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4"><div><p className="text-sm font-semibold uppercase tracking-[0.12em] text-stamp">Admin workspace</p><h1 className={`${heading} text-brand`}>Nanu Ram Anu Kumar</h1><p className="mt-1 text-sm text-muted">Manage prices and customer orders.</p></div><button className={secondary} onClick={() => setTab(tab === 'products' ? 'orders' : 'products')}>{tab === 'products' ? 'View orders' : 'Manage products'}</button></div>
-    {tab === 'orders' ? <div className="mt-5"><h2 className={sectionHeading}>Customer orders</h2>{orders.length ? <div className="mt-3 divide-y divide-rule border-y border-rule">{orders.map(order => <article key={order.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><strong>{order.id}</strong><p className="text-sm text-muted">{order.customer}</p></div><span className="font-bold text-brand">{money(order.total)}</span><span className="rounded bg-sage px-2 py-1 text-sm font-semibold">{order.status}</span></article>)}</div> : <div className="mt-3 rounded-md border border-rule bg-paper p-5 text-sm text-muted">No orders yet. Orders will appear here after checkout and backend connection are enabled.</div>}</div> : <><div className="mt-5 flex flex-wrap items-center justify-between gap-3"><h2 className={sectionHeading}>Product prices</h2><button className={primary} onClick={saveCatalogue}>{saved ? 'Saved locally' : 'Save price changes'}</button></div><label className="mt-3 flex min-h-11 max-w-md items-center rounded-md border border-[#c5d2c7] px-3"><Icon name="search" size={18}/><input className="min-h-11 min-w-0 flex-1 px-2" placeholder="Search products" value={searchTerm} onChange={event => setSearchTerm(event.target.value)}/></label><div className="mt-4 divide-y divide-rule border-y border-rule">{visible.map(item => <article key={item.id} className="py-4"><div className="mb-3"><p className="text-sm font-medium text-stamp">{item.brand}</p><h3 className="font-display text-lg font-semibold text-brand">{item.name}</h3></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{item.packs.map(pack => <div key={pack.id} className="rounded-md border border-rule bg-paper p-3"><p className="mb-2 text-sm font-semibold text-muted">{packLabel(pack)}</p><div className="grid grid-cols-3 gap-2">{(['mrp', 'price', 'wholesale'] as const).map(field => <label key={field} className="text-[11px] font-bold uppercase text-muted">{field}<input type="number" min="0" value={pack[field] ?? ''} onChange={event => updatePack(item.id, pack.id, field, event.target.value)} className="mt-1 min-h-10 w-full rounded border border-[#c5d2c7] bg-white px-2 text-sm font-semibold text-brand"/></label>)}</div></div>)}</div></article>)} </div></>}
+    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4"><div><p className="text-sm font-semibold uppercase tracking-[0.12em] text-stamp">Admin workspace</p><h1 className={`${heading} text-brand`}>NFwholesale</h1><p className="mt-1 text-sm text-muted">Manage prices and customer orders.</p></div><button className={secondary} onClick={() => setTab(tab === 'products' ? 'orders' : 'products')}>{tab === 'products' ? 'View orders' : 'Manage products'}</button></div>
+    {tab === 'orders' ? <div className="mt-5"><h2 className={sectionHeading}>Customer orders</h2>{orders.length ? <div className="mt-3 divide-y divide-rule border-y border-rule">{orders.map(order => <article key={order.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><strong>{order.id}</strong><p className="text-sm text-muted">{order.customer_name}</p></div><span className="font-bold text-brand">{money(order.total)}</span><span className="rounded bg-sage px-2 py-1 text-sm font-semibold">{order.status}</span></article>)}</div> : <div className="mt-3 rounded-md border border-rule bg-paper p-5 text-sm text-muted">No orders yet. Place a customer order to see it here.</div>}</div> : <><div className="mt-5 flex flex-wrap items-center justify-between gap-3"><h2 className={sectionHeading}>Product prices</h2><button className={primary} onClick={saveCatalogue}>{saved ? 'Saved to database' : 'Save price changes'}</button></div><label className="mt-3 flex min-h-11 max-w-md items-center rounded-md border border-[#c5d2c7] px-3"><Icon name="search" size={18}/><input className="min-h-11 min-w-0 flex-1 px-2" placeholder="Search products" value={searchTerm} onChange={event => setSearchTerm(event.target.value)}/></label><div className="mt-4 divide-y divide-rule border-y border-rule">{visible.map(item => <article key={item.id} className="py-4"><div className="mb-3"><p className="text-sm font-medium text-stamp">{item.brand}</p><h3 className="font-display text-lg font-semibold text-brand">{item.name}</h3></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{item.packs.map(pack => <div key={pack.id} className="rounded-md border border-rule bg-paper p-3"><p className="mb-2 text-sm font-semibold text-muted">{packLabel(pack)}</p><div className="grid grid-cols-3 gap-2">{(['mrp', 'price', 'wholesale'] as const).map(field => <label key={field} className="text-[11px] font-bold uppercase text-muted">{field}<input type="number" min="0" value={pack[field] ?? ''} onChange={event => updatePack(item.id, pack.id, field, event.target.value)} className="mt-1 min-h-10 w-full rounded border border-[#c5d2c7] bg-white px-2 text-sm font-semibold text-brand"/></label>)}</div></div>)}</div></article>)} </div></>}
   </section>
 }
 
@@ -233,8 +231,8 @@ function SecureAdmin() {
       sessionStorage.setItem('nanu-admin-token', result.token); setToken(result.token)
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Unable to sign in') }
   }
-  if (token) return <><div className="border-b border-rule bg-paper px-4 py-2 text-right"><button className={lineButton} onClick={() => { sessionStorage.removeItem('nanu-admin-token'); setToken('') }}>Sign out</button></div><AdminPanel/></>
-  return <main className="grid min-h-screen place-items-center bg-stock px-4"><form onSubmit={login} className="w-full max-w-md rounded-lg border border-rule bg-white p-6 shadow-lg"><p className="text-sm font-semibold uppercase tracking-[0.12em] text-stamp">Nanu Ram Anu Kumar</p><h1 className={`${heading} mt-1 text-brand`}>Admin sign in</h1><p className="mt-2 text-sm text-muted">Sign in to manage orders and product prices.</p><label className="mt-5 block text-sm font-bold text-brand">Email<input required type="email" value={email} onChange={event => setEmail(event.target.value)} className="mt-1 min-h-11 w-full rounded-md border border-[#c5d2c7] px-3"/></label><label className="mt-3 block text-sm font-bold text-brand">Password<input required type="password" value={password} onChange={event => setPassword(event.target.value)} className="mt-1 min-h-11 w-full rounded-md border border-[#c5d2c7] px-3"/></label>{error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{error}</p>}<button className={`${primary} mt-5 w-full`} type="submit">Sign in</button></form></main>
+  if (token) return <><div className="border-b border-rule bg-paper px-4 py-2 text-right"><button className={lineButton} onClick={() => { sessionStorage.removeItem('nanu-admin-token'); setToken('') }}>Sign out</button></div><AdminPanel token={token}/></>
+  return <main className="grid min-h-screen place-items-center bg-stock px-4"><form onSubmit={login} className="w-full max-w-md rounded-lg border border-rule bg-white p-6 shadow-lg"><p className="text-sm font-semibold uppercase tracking-[0.12em] text-stamp">NFwholesale</p><h1 className={`${heading} mt-1 text-brand`}>Admin sign in</h1><p className="mt-2 text-sm text-muted">Sign in to manage orders and product prices.</p><label className="mt-5 block text-sm font-bold text-brand">Email<input required type="email" value={email} onChange={event => setEmail(event.target.value)} className="mt-1 min-h-11 w-full rounded-md border border-[#c5d2c7] px-3"/></label><label className="mt-3 block text-sm font-bold text-brand">Password<input required type="password" value={password} onChange={event => setPassword(event.target.value)} className="mt-1 min-h-11 w-full rounded-md border border-[#c5d2c7] px-3"/></label>{error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{error}</p>}<button className={`${primary} mt-5 w-full`} type="submit">Sign in</button></form></main>
 }
 
 function Stepper({ value, change, label, min = 1 }: { value: number; change: (value: number) => void; label: string; min?: number }) {
@@ -362,6 +360,8 @@ export default function App() {
   const [quickPacks, setQuickPacks] = useState<Record<string, Pack>>({})
   const [cart, setCart] = useState<CartLine[]>([])
   const [notice, setNotice] = useState('')
+  const [customer, setCustomer] = useState({ name: '', phone: '', address: '' })
+  const [placingOrder, setPlacingOrder] = useState(false)
   const cartDialog = useRef<HTMLDialogElement>(null)
   const filterDialog = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
@@ -477,6 +477,18 @@ export default function App() {
     setCart(previous => value === 0 ? previous.filter(line => line.key !== key) : previous.map(line => line.key === key ? { ...line, quantity: value } : line))
   }
 
+  async function placeOrder() {
+    if (!cart.length || !customer.name || !customer.phone || !customer.address) return
+    setPlacingOrder(true)
+    try {
+      const response = await fetch(`${API_URL}/api/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customerName: customer.name, phone: customer.phone, address: customer.address, total: cartTotal, items: cart.map(line => ({ product: `${line.product.brand} ${line.product.name}`, pack: packLabel(line.pack), rate: line.rate, quantity: line.quantity, price: unitPrice(line) })) }) })
+      if (!response.ok) throw new Error('Order could not be submitted')
+      const message = `NFwholesale order%0AName: ${encodeURIComponent(customer.name)}%0APhone: ${encodeURIComponent(customer.phone)}%0AAddress: ${encodeURIComponent(customer.address)}%0AItems:%0A${cart.map(line => encodeURIComponent(`${line.product.brand} ${line.product.name} - ${packLabel(line.pack)} x ${line.quantity}`)).join('%0A')}%0ATotal: ${encodeURIComponent(money(cartTotal))}`
+      window.open(`https://wa.me/919416432714?text=${message}`, '_blank', 'noopener,noreferrer')
+      setCart([]); cartDialog.current?.close(); setNotice('Order placed. WhatsApp opened.')
+    } catch (error) { setNotice(error instanceof Error ? error.message : 'Order could not be submitted') } finally { setPlacingOrder(false) }
+  }
+
   function retailQuantity(item: Product, pack: Pack, quantity: number) {
     if (pack.price === null) return
     const choice = { product: item, pack, rate: 'retail', quantity } as const
@@ -495,9 +507,9 @@ export default function App() {
   return <>
     <header className="border-b-2 border-[#ae8255] bg-brand text-stock">
       <div className="mx-auto flex min-h-[70px] max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:min-h-[76px] sm:px-8 lg:min-h-[82px] lg:max-w-[1328px] lg:px-10 xl:px-12">
-        <button onClick={() => navigate('home')} aria-label="Nanu Ram Anu Kumar home" className="flex min-h-11 min-w-0 items-center gap-2.5 text-left">
+        <button onClick={() => navigate('home')} aria-label="NFwholesale home" className="flex min-h-11 min-w-0 items-center gap-2.5 text-left">
           <span className="hidden h-9 shrink-0 items-center border-r border-brass/50 pr-3 text-brass sm:flex"><Icon name="store" size={22}/></span>
-          <span className="font-display text-[clamp(18px,5.7vw,23px)] leading-tight font-semibold tracking-[-0.025em] sm:text-[27px]">Nanu Ram Anu Kumar<span className="mt-0.5 block font-sans text-sm leading-snug font-normal tracking-[0.015em] text-brass">Wholesale &amp; retail · Barwala</span></span>
+          <span className="font-display text-[clamp(18px,5.7vw,23px)] leading-tight font-semibold tracking-[-0.025em] sm:text-[27px]">NFwholesale<span className="mt-0.5 block font-sans text-sm leading-snug font-normal tracking-[0.015em] text-brass">Wholesale &amp; retail · Barwala</span></span>
         </button>
         <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex">
           {navItems.map(item => <button key={item.page} aria-current={activeNav === item.page ? 'page' : undefined} onClick={() => item.page === 'catalogue' ? catalogue() : navigate(item.page)} className={`inline-flex min-h-11 items-center border-b px-2.5 text-sm font-semibold whitespace-nowrap lg:px-4 ${activeNav === item.page ? 'border-brass text-brass' : 'border-transparent text-stock hover:border-white/50'}`}>{item.label}</button>)}
@@ -510,7 +522,6 @@ export default function App() {
     </header>
 
     <main ref={main} tabIndex={-1} className={`mx-auto max-w-6xl px-4 pt-5 outline-none sm:px-8 sm:pt-8 lg:max-w-[1328px] lg:px-10 lg:pt-10 xl:px-12 ${page === 'catalogue' || page === 'quick' ? 'pb-40 md:pb-24' : 'pb-24 md:pb-12'}`}>
-      {page === 'admin' && <AdminPanel/>}
       {page === 'home' && <>
         <section aria-labelledby="home-title" className="border-b border-rule pb-4 sm:pb-6 lg:grid lg:grid-cols-[minmax(250px,0.75fr)_minmax(0,1.65fr)] lg:items-center lg:gap-x-8 lg:pb-8">
           <h1 id="home-title" className={`${heading} text-brand sm:text-[42px] lg:col-start-1 lg:row-start-1`}>Store catalogue</h1>
@@ -653,8 +664,9 @@ export default function App() {
           <ul className="divide-y divide-rule">{cart.map(line => <li key={line.key} className="py-3"><div className="flex items-center gap-3"><ProductPhoto product={line.product} pack={line.pack} className="size-14 shrink-0" compact/><div className="min-w-0 flex-1"><strong className="block text-sm">{line.product.brand} {line.product.name}</strong><span className="text-sm text-muted">{packLabel(line.pack)} · {line.rate === 'wholesale' ? 'Wholesale' : 'Retail'}</span></div><strong>{money(unitPrice(line) * line.quantity)}</strong></div>
           <div className="mt-2 flex items-center justify-between"><Stepper value={line.quantity} change={value => changeCart(line.key, value)} label={`${line.product.name} ${packLabel(line.pack)} ${line.rate}`}/><button onClick={() => changeCart(line.key, 0)} aria-label={`Remove ${line.product.name}, ${packLabel(line.pack)}, ${line.rate}`} className={`${lineButton} px-2`}>Remove</button></div></li>)}</ul>
           <div className="flex justify-between border-t border-rule pt-4 font-display text-lg font-extrabold"><span>Subtotal</span><span>{money(cartTotal)}</span></div>
-          <p className="mt-2 text-sm text-muted">Demo prices only. This cart resets when you refresh; no order is placed.</p>
-          <button onClick={() => cartDialog.current?.close()} className={`${primary} mt-4 w-full`}>Continue shopping</button>
+          <p className="mt-2 text-sm text-muted">Online payment coming soon. Choose Cash on Delivery to place this order.</p>
+          <div className="mt-4 grid gap-2"><input placeholder="Customer name" value={customer.name} onChange={event => setCustomer({ ...customer, name: event.target.value })} className="min-h-11 rounded-md border border-[#c5d2c7] px-3"/><input placeholder="Mobile number" type="tel" value={customer.phone} onChange={event => setCustomer({ ...customer, phone: event.target.value })} className="min-h-11 rounded-md border border-[#c5d2c7] px-3"/><textarea placeholder="Delivery address" value={customer.address} onChange={event => setCustomer({ ...customer, address: event.target.value })} className="min-h-20 rounded-md border border-[#c5d2c7] px-3 py-2"/></div>
+          <button disabled={placingOrder || !customer.name || !customer.phone || !customer.address} onClick={placeOrder} className={`${primary} mt-4 w-full`}>{placingOrder ? 'Placing order...' : 'Place order · Cash on Delivery'}</button>
         </>}
       </div>
     </dialog>
