@@ -45,36 +45,16 @@ const categories = [
 
 type Category = typeof categories[number]['id']
 type Unit = 'g' | 'kg' | 'ml' | 'L' | 'pieces'
-type Pack = { id: string; amount?: number; unit?: Unit; sizeLabel?: string; shade?: string; mrp: number | null; price: number | null; wholesale: number | null; image?: string; driveId?: string; referencePrice?: { label: string; amount: number } }
-type Product = { id: string; category: Category; name: string; brand: string; description: string; featured: string; packs: Pack[]; source?: 'drive' }
+type Pack = { id: string; amount?: number; unit?: Unit; piecesPerCarton?: number; sizeLabel?: string; packingText?: string; shade?: string; mrp: number | null; price: number | null; wholesale: number | null; image?: string; driveId?: string; referencePrice?: { label: string; amount: number } }
+type Product = { id: string; category: Category; name: string; brand: string; description: string; featured: string; packs: Pack[]; source?: 'drive'; status?: 'published' | 'draft'; excelRow?: number; photoStatus?: string; photoNote?: string }
 
 function variant(id: string, amount: number, unit: Unit, mrp: number, price: number, wholesale: number, extras?: Pick<Pack, 'shade' | 'image'>): Pack {
   return { id, amount, unit, mrp, price, wholesale, ...extras }
 }
 
-const demoProducts: Product[] = [
-  { id: 'aashirvaad-atta', category: 'staples', brand: 'Aashirvaad', name: 'Superior MP Whole Wheat Atta', description: 'Whole wheat flour for everyday rotis and chapatis.', featured: '5kg', packs: [
-    variant('1kg', 1, 'kg', 78, 68, 62), variant('5kg', 5, 'kg', 310, 278, 253, { image: 'aashirvaad-5kg' }),
-  ] },
-  { id: 'fortune-mustard', category: 'oils', brand: 'Fortune', name: 'Kachi Ghani Mustard Oil', description: 'Mustard oil for everyday cooking and pickles.', featured: '1l', packs: [
-    variant('500ml', 500, 'ml', 105, 94, 87), variant('1l', 1, 'L', 205, 183, 169, { image: 'fortune-1l' }), variant('5l', 5, 'L', 995, 895, 845),
-  ] },
-  { id: 'tata-salt', category: 'staples', brand: 'Tata Salt', name: 'Iodised Salt', description: 'Iodised salt for everyday cooking.', featured: '1kg', packs: [
-    variant('500g', 500, 'g', 17, 15, 13), variant('1kg', 1, 'kg', 30, 28, 25, { image: 'tata-1kg' }),
-  ] },
-  { id: 'amul-butter', category: 'dairy', brand: 'Amul', name: 'Pasteurised Butter', description: 'Salted butter for spreading, cooking and baking.', featured: '500g', packs: [
-    variant('100g', 100, 'g', 64, 61, 56), variant('500g', 500, 'g', 305, 288, 272, { image: 'amul-500g' }),
-  ] },
-  { id: 'lakme-colour', category: 'care', brand: 'Lakmé', name: 'Nail Colour', description: 'Sample nail colour variants. Choose the pack size and shade separately.', featured: '1-red', packs: [
-    variant('1-red', 1, 'pieces', 125, 110, 94, { shade: 'Classic Red' }),
-    variant('1-pink', 1, 'pieces', 129, 114, 97, { shade: 'Rose Pink' }),
-    variant('2-red', 2, 'pieces', 245, 212, 183, { shade: 'Classic Red' }),
-    variant('2-pink', 2, 'pieces', 249, 218, 188, { shade: 'Rose Pink' }),
-  ] },
-]
-
 const importedProducts = storeCatalogue as Product[]
-const products = [...importedProducts, ...demoProducts]
+// Local catalogue preview intentionally includes drafts so all imported records can be inspected.
+const products = importedProducts
 const featuredProducts = importedProducts.filter(item => item.packs.some(pack => pack.image))
 const homeCategories = ['snacks', 'beverages', 'household', 'beauty'].flatMap(id => categories.filter(item => item.id === id))
 const brands = Array.from(new Set(products.map(item => item.brand))).sort()
@@ -95,7 +75,7 @@ const emptyFilters: Filters = { category: 'all', company: 'all', brand: 'all', r
 const money = (value: number) => `₹${value.toLocaleString('en-IN')}`
 const priceLabel = (value: number | null) => value === null ? 'Unconfirmed' : money(value)
 const defaultPack = (product: Product) => product.packs.find(pack => pack.id === product.featured) ?? product.packs[0]
-const packSize = ({ amount, unit, sizeLabel }: Pack) => sizeLabel ?? `${amount} ${unit === 'pieces' && amount === 1 ? 'piece' : unit}`
+const packSize = ({ amount, unit, sizeLabel }: Pack) => sizeLabel ?? (amount && unit && unit !== 'pieces' ? `${amount} ${unit}` : '')
 const packLabel = (pack: Pack) => pack.shade ? `${packSize(pack)} · ${pack.shade}` : packSize(pack)
 const fold = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const normalisePackSearch = (value: string) => fold(value).replace(/(\d)\s*(kg|ml|g|l)\b/g, '$1 $2')
@@ -173,7 +153,7 @@ const sectionHeading = 'flex items-center gap-2 font-display text-[21px] leading
 function ProductPhoto({ product, pack, className = '', compact = false, brandThumbnail = false }: { product: Product; pack: Pack; className?: string; compact?: boolean; brandThumbnail?: boolean }) {
   const [failed, setFailed] = useState<string[]>([])
   const src = [
-    pack.image ? `/products/${pack.image}.webp` : undefined,
+    pack.image ? (pack.image.startsWith('/') ? pack.image : `/products/${pack.image}.webp`) : undefined,
     brandThumbnail ? `/brand-photos/${pack.id}.webp` : undefined,
     pack.driveId ? `https://lh3.googleusercontent.com/d/${pack.driveId}=w480` : undefined,
   ].find(url => url && !failed.includes(url))
@@ -194,15 +174,14 @@ const navItems = [{ page: 'home', label: 'Home', icon: 'home' }, { page: 'catalo
 
 function AdminPanel({ token }: { token: string }) {
   const [tab, setTab] = useState<'products' | 'orders'>('products')
-  const [catalogue, setCatalogue] = useState<Product[]>(() => {
-    try { return JSON.parse(localStorage.getItem('nanu-ram-catalogue') ?? 'null') ?? products } catch { return products }
-  })
+  const [catalogue, setCatalogue] = useState<Product[]>(importedProducts)
   const [searchTerm, setSearchTerm] = useState('')
   const [saved, setSaved] = useState(false)
   const [saveError, setSaveError] = useState('')
   const [orders, setOrders] = useState<{ id: string; customer_name: string; total: number; status: string }[]>([])
-  useEffect(() => { fetch(`${API_URL}/api/admin/orders`, { headers: { Authorization: `Bearer ${token}` } }).then(response => response.ok ? response.json() : []).then(setOrders).catch(() => setOrders([])) }, [token])
-  const visible = catalogue.filter(item => `${item.brand} ${item.name}`.toLowerCase().includes(searchTerm.toLowerCase())).slice(0, 80)
+  useEffect(() => { fetch(`${API_URL}/api/admin/orders`, { headers: { Authorization: `Bearer ${token}` } }).then(response => response.ok ? response.json() : []).then(setOrders).catch(() => setOrders([])); fetch(`${API_URL}/api/admin/products`, {headers:{Authorization:`Bearer ${token}`}}).then(r=>r.ok?r.json():null).then(data=>{if(data)setCatalogue(data)}).catch(()=>{}) }, [token])
+  const [reviewFilter,setReviewFilter]=useState<'all'|'draft'|'published'>('all')
+  const visible = catalogue.filter(item => (reviewFilter==='all'||(item.status??'draft')===reviewFilter) && `${item.brand} ${item.name}`.toLowerCase().includes(searchTerm.toLowerCase())).slice(0, 832)
   function updatePack(productId: string, packId: string, field: 'mrp' | 'price' | 'wholesale', value: string) {
     const number = value === '' ? null : Number(value)
     setCatalogue(current => current.map(item => item.id !== productId ? item : { ...item, packs: item.packs.map(pack => pack.id !== packId ? pack : { ...pack, [field]: Number.isNaN(number) ? null : number }) }))
@@ -210,13 +189,13 @@ function AdminPanel({ token }: { token: string }) {
   }
   function saveCatalogue() {
     setSaveError('')
-    const completeCatalogue = catalogue.map(item => ({ ...item, packs: item.packs.map(pack => ({ ...pack, price: pack.price ?? pack.mrp, wholesale: pack.wholesale ?? pack.mrp })) }))
+    const completeCatalogue = catalogue
     setCatalogue(completeCatalogue)
     fetch(`${API_URL}/api/admin/products`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(completeCatalogue) }).then(async response => { if (!response.ok) { const body = await response.json().catch(() => null); throw new Error(body?.error ?? `Save failed (${response.status})`) } setSaved(true) }).catch(error => { setSaved(false); setSaveError(error instanceof Error ? error.message : 'Could not save changes') })
   }
   return <section className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 lg:px-10 xl:px-12">
     <div className="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4"><div><p className="text-sm font-semibold uppercase tracking-[0.12em] text-stamp">Admin workspace</p><h1 className={`${heading} text-brand`}>NFwholesale</h1><p className="mt-1 text-sm text-muted">Manage prices and customer orders.</p></div><button className={secondary} onClick={() => setTab(tab === 'products' ? 'orders' : 'products')}>{tab === 'products' ? 'View orders' : 'Manage products'}</button></div>
-    {tab === 'orders' ? <div className="mt-5"><h2 className={sectionHeading}>Customer orders</h2>{orders.length ? <div className="mt-3 divide-y divide-rule border-y border-rule">{orders.map(order => <article key={order.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><strong>{order.id}</strong><p className="text-sm text-muted">{order.customer_name}</p></div><span className="font-bold text-brand">{money(order.total)}</span><span className="rounded bg-sage px-2 py-1 text-sm font-semibold">{order.status}</span></article>)}</div> : <div className="mt-3 rounded-md border border-rule bg-paper p-5 text-sm text-muted">No orders yet. Place a customer order to see it here.</div>}</div> : <><div className="mt-5 flex flex-wrap items-center justify-between gap-3"><h2 className={sectionHeading}>Product prices</h2><button className={primary} onClick={saveCatalogue}>{saved ? 'Saved to database' : 'Save price changes'}</button></div>{saveError && <p role="alert" className="mt-2 text-sm font-semibold text-red-700">{saveError}</p>}<label className="mt-3 flex min-h-11 max-w-md items-center rounded-md border border-[#c5d2c7] px-3"><Icon name="search" size={18}/><input className="min-h-11 min-w-0 flex-1 px-2" placeholder="Search products" value={searchTerm} onChange={event => setSearchTerm(event.target.value)}/></label><div className="mt-4 divide-y divide-rule border-y border-rule">{visible.map(item => <article key={item.id} className="py-4"><div className="mb-3"><p className="text-sm font-medium text-stamp">{item.brand}</p><h3 className="font-display text-lg font-semibold text-brand">{item.name}</h3></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{item.packs.map(pack => <div key={pack.id} className="rounded-md border border-rule bg-paper p-3"><p className="mb-2 text-sm font-semibold text-muted">{packLabel(pack)}</p><div className="grid grid-cols-3 gap-2">{(['mrp', 'price', 'wholesale'] as const).map(field => <label key={field} className="text-[11px] font-bold uppercase text-muted">{field}<input type="number" min="0" value={pack[field] ?? ''} onChange={event => updatePack(item.id, pack.id, field, event.target.value)} className="mt-1 min-h-10 w-full rounded border border-[#c5d2c7] bg-white px-2 text-sm font-semibold text-brand"/></label>)}</div></div>)}</div></article>)} </div></>}
+    {tab === 'orders' ? <div className="mt-5"><h2 className={sectionHeading}>Customer orders</h2>{orders.length ? <div className="mt-3 divide-y divide-rule border-y border-rule">{orders.map(order => <article key={order.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><strong>{order.id}</strong><p className="text-sm text-muted">{order.customer_name}</p></div><span className="font-bold text-brand">{money(order.total)}</span><span className="rounded bg-sage px-2 py-1 text-sm font-semibold">{order.status}</span></article>)}</div> : <div className="mt-3 rounded-md border border-rule bg-paper p-5 text-sm text-muted">No orders yet. Place a customer order to see it here.</div>}</div> : <><div className="mt-5 flex flex-wrap items-center justify-between gap-3"><h2 className={sectionHeading}>Catalogue · {catalogue.length}</h2><button className={primary} onClick={saveCatalogue}>{saved ? 'Saved to database' : 'Save catalogue changes'}</button></div>{saveError && <p role="alert" className="mt-2 text-sm font-semibold text-red-700">{saveError}</p>}<div className="mt-3 flex flex-wrap gap-2"><input className="min-h-11 min-w-48 flex-1 rounded-md border border-[#c5d2c7] px-3" placeholder="Search products" value={searchTerm} onChange={event => setSearchTerm(event.target.value)}/>{(['all','draft','published'] as const).map(status=><button key={status} className={reviewFilter===status?primary:secondary} onClick={()=>setReviewFilter(status)}>{status==='all'?'All':status==='draft'?'Needs review':'Published'}</button>)}</div><div className="mt-3 divide-y divide-rule border-y border-rule">{visible.map(item => <article key={item.id} className="grid gap-3 py-4 sm:grid-cols-[88px_1fr]"><img src={item.packs[0]?.image} alt="" loading="lazy" className="h-24 w-22 rounded bg-white object-contain"/><div><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-sm font-medium text-stamp">{item.brand} · Serial {item.id}</p><input aria-label="Product name" value={item.name} onChange={e=>setCatalogue(c=>c.map(p=>p.id===item.id?{...p,name:e.target.value}:p))} className="min-h-10 w-full border-b border-rule font-semibold text-brand"/><p className="text-xs text-muted">{item.photoStatus} {item.photoNote}</p></div><button className={item.status==='published'?secondary:primary} onClick={()=>setCatalogue(c=>c.map(p=>p.id===item.id?{...p,status:p.status==='published'?'draft':'published'}:p))}>{item.status==='published'?'Unpublish':'Publish'}</button></div><div className="mt-2 grid grid-cols-3 gap-2">{(['mrp','price'] as const).map(f=><label key={f} className="text-xs font-bold uppercase text-muted">{f==='price'?'Selling price':f}<input type="number" min="0" step="0.01" value={item.packs[0]?.[f]??''} onChange={e=>updatePack(item.id,item.packs[0].id,f,e.target.value)} className="mt-1 min-h-10 w-full rounded border border-rule px-2 text-sm text-brand"/></label>)}<span className="self-end text-sm text-muted">{item.packs[0]?.sizeLabel||'Pack unspecified'} {item.packs[0]?.packingText||''}</span></div></div></article>)}</div></>}
   </section>
 }
 
@@ -249,7 +228,7 @@ function Stepper({ value, change, label, min = 1 }: { value: number; change: (va
 
 function PackSizeSummary({ item }: { item: Product }) {
   const knownSizes = (sizesByProduct.get(item.id) ?? []).filter(size => size.known)
-  if (!knownSizes.length) return <span className="block text-sm text-muted">Pack size unconfirmed</span>
+  if (!knownSizes.length) return null
   if (knownSizes.length === 1) return <span className="block text-sm text-muted">{knownSizes[0].label}</span>
   return <span className="block text-sm leading-snug"><span className="block font-semibold text-brand">{knownSizes.length} pack sizes</span>
     <span className="flex flex-wrap gap-x-1.5 text-muted">{knownSizes.slice(0, 3).map(({ label }, index) => <span key={label} className="inline-flex items-center gap-1.5 whitespace-nowrap">{index > 0 && <span aria-hidden="true">·</span>}{label}</span>)}{knownSizes.length > 3 && <span>+{knownSizes.length - 3} more</span>}</span>
@@ -376,14 +355,7 @@ export default function App() {
 
   useEffect(() => {
     fetch(`${API_URL}/api/products`).then(response => response.ok ? response.json() : []).then((remote: Product[]) => {
-      for (const remoteProduct of remote) {
-        const localProduct = products.find(item => item.id === remoteProduct.id)
-        if (!localProduct) continue
-        for (const remotePack of remoteProduct.packs ?? []) {
-          const localPack = localProduct.packs.find(item => item.id === remotePack.id)
-          if (localPack) { localPack.mrp = remotePack.mrp ?? localPack.mrp; localPack.price = remotePack.price ?? remotePack.mrp ?? localPack.price; localPack.wholesale = remotePack.wholesale ?? remotePack.mrp ?? localPack.wholesale }
-        }
-      }
+      for (const remoteProduct of remote) { const ix=importedProducts.findIndex(item=>item.id===remoteProduct.id); if(ix>=0) importedProducts[ix]={...importedProducts[ix],...remoteProduct} }
       refreshCatalogue(value => value + 1)
     }).catch(() => undefined)
   }, [])
@@ -528,7 +500,7 @@ export default function App() {
       <div className="mx-auto flex min-h-[70px] max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:min-h-[76px] sm:px-8 lg:min-h-[82px] lg:max-w-[1328px] lg:px-10 xl:px-12">
         <button onClick={() => navigate('home')} aria-label="NFwholesale home" className="flex min-h-11 min-w-0 items-center gap-2.5 text-left">
           <span className="hidden h-9 shrink-0 items-center border-r border-brass/50 pr-3 text-brass sm:flex"><Icon name="store" size={22}/></span>
-          <span className="font-display text-[clamp(18px,5.7vw,23px)] leading-tight font-semibold tracking-[-0.025em] sm:text-[27px]">NFwholesale<span className="mt-0.5 block font-sans text-sm leading-snug font-normal tracking-[0.015em] text-brass">Wholesale &amp; retail · Barwala</span></span>
+          <span className="font-display text-[clamp(18px,5.7vw,23px)] leading-tight font-semibold tracking-[-0.025em] sm:text-[27px]">NR Wholesale<span className="mt-0.5 block font-sans text-sm leading-snug font-normal tracking-[0.015em] text-brass">Wholesale &amp; retail · Barwala</span></span>
         </button>
         <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex">
           {navItems.map(item => <button key={item.page} aria-current={activeNav === item.page ? 'page' : undefined} onClick={() => item.page === 'catalogue' ? catalogue() : navigate(item.page)} className={`inline-flex min-h-11 items-center border-b px-2.5 text-sm font-semibold whitespace-nowrap lg:px-4 ${activeNav === item.page ? 'border-brass text-brass' : 'border-transparent text-stock hover:border-white/50'}`}>{item.label}</button>)}

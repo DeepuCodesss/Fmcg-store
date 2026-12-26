@@ -4,6 +4,7 @@ import cors from 'cors'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import pg from 'pg'
+import catalogueImport from '../src/store-catalogue.json' with { type: 'json' }
 
 const { Pool } = pg
 const app = express()
@@ -19,8 +20,14 @@ app.use(express.json({ limit: '10mb' }))
 async function ensureSchema() {
   await pool.query(`CREATE EXTENSION IF NOT EXISTS pgcrypto;
     CREATE TABLE IF NOT EXISTS admins (id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
-    CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT NOT NULL, category TEXT NOT NULL, packs JSONB NOT NULL, updated_at TIMESTAMPTZ DEFAULT now());
+    CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT NOT NULL, category TEXT NOT NULL, packs JSONB NOT NULL, status TEXT NOT NULL DEFAULT 'published', metadata JSONB NOT NULL DEFAULT '{}'::jsonb, updated_at TIMESTAMPTZ DEFAULT now());
     CREATE TABLE IF NOT EXISTS orders (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), customer_name TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL, items JSONB NOT NULL, total NUMERIC NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at TIMESTAMPTZ DEFAULT now());`)
+  await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'published', ADD COLUMN IF NOT EXISTS metadata JSONB NOT NULL DEFAULT '{}'::jsonb")
+  const count = Number((await pool.query('SELECT count(*) FROM products')).rows[0].count)
+  if (count === 0) {
+    const client = await pool.connect()
+    try { await client.query('BEGIN'); for (const item of catalogueImport as any[]) await client.query('INSERT INTO products(id,name,brand,category,packs,status,metadata) VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(id) DO NOTHING',[item.id,item.name,item.brand,item.category,JSON.stringify(item.packs),item.status,JSON.stringify({serial:item.serial,excelRow:item.excelRow,photoStatus:item.photoStatus,photoNote:item.photoNote,originalItem:item.originalItem,priceCheck:item.priceCheck})]); await client.query('COMMIT') } catch(e) { await client.query('ROLLBACK'); throw e } finally { client.release() }
+  }
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12)
     await pool.query('INSERT INTO admins (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING', [process.env.ADMIN_EMAIL, hash])
@@ -44,15 +51,15 @@ app.post('/api/orders', async (req, res) => {
   const result = await pool.query('INSERT INTO orders (customer_name, phone, address, items, total) VALUES ($1, $2, $3, $4, $5) RETURNING id, status, created_at', [customerName, phone, address, JSON.stringify(items), Number(total)])
   res.status(201).json(result.rows[0])
 })
-app.get('/api/products', async (_req, res) => res.json((await pool.query('SELECT id, name, brand, category, packs FROM products ORDER BY brand, name')).rows))
+app.get('/api/products', async (_req, res) => res.json((await pool.query("SELECT id,name,brand,category,packs,status,metadata FROM products WHERE status='published' ORDER BY name")).rows))
 app.get('/api/admin/orders', auth, async (_req, res) => res.json((await pool.query('SELECT * FROM orders ORDER BY created_at DESC')).rows))
 app.patch('/api/admin/orders/:id', auth, async (req, res) => { const result = await pool.query('UPDATE orders SET status = $1 WHERE id = $2 RETURNING *', [req.body.status, req.params.id]); res.json(result.rows[0] ?? null) })
-app.get('/api/admin/products', auth, async (_req, res) => res.json((await pool.query('SELECT * FROM products ORDER BY brand, name')).rows))
+app.get('/api/admin/products', auth, async (_req, res) => res.json((await pool.query('SELECT id,name,brand,category,packs,status,metadata FROM products ORDER BY id')).rows))
 app.put('/api/admin/products/:id', auth, async (req, res) => { const result = await pool.query('UPDATE products SET packs = $1, updated_at = now() WHERE id = $2 RETURNING *', [JSON.stringify(req.body.packs), req.params.id]); res.json(result.rows[0] ?? null) })
 app.put('/api/admin/products', auth, async (req, res) => {
   const items = Array.isArray(req.body) ? req.body : []
   const client = await pool.connect()
-  try { await client.query('BEGIN'); for (const item of items) await client.query('INSERT INTO products (id, name, brand, category, packs) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, brand = EXCLUDED.brand, category = EXCLUDED.category, packs = EXCLUDED.packs, updated_at = now()', [item.id, item.name, item.brand, item.category, JSON.stringify(item.packs)]); await client.query('COMMIT'); res.json({ saved: items.length }) } catch (error) { await client.query('ROLLBACK'); res.status(500).json({ error: 'Could not save products' }) } finally { client.release() }
+  try { await client.query('BEGIN'); for (const item of items) await client.query('INSERT INTO products (id,name,brand,category,packs,status,metadata) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,brand=EXCLUDED.brand,category=EXCLUDED.category,packs=EXCLUDED.packs,status=EXCLUDED.status,metadata=EXCLUDED.metadata,updated_at=now()', [item.id,item.name,item.brand,item.category,JSON.stringify(item.packs),item.status ?? 'draft',JSON.stringify({serial:item.serial,excelRow:item.excelRow,photoStatus:item.photoStatus,photoNote:item.photoNote,originalItem:item.originalItem,priceCheck:item.priceCheck})]); await client.query('COMMIT'); res.json({ saved: items.length }) } catch (error) { await client.query('ROLLBACK'); res.status(500).json({ error: 'Could not save products' }) } finally { client.release() }
 })
 
 ensureSchema().then(() => app.listen(port, () => console.log(`API listening on ${port}`))).catch(error => { console.error(error); process.exit(1) })

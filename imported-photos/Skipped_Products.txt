@@ -1,0 +1,215 @@
+﻿Products without a confirmed photo
+
+208 of 832 Excel entries were left out of the photo folders.
+Use the row number to find each item in the original spreadsheet.
+
+Excel row    Original item name    /    Reason
+
+  14    AMMY 399MRP    /    The Ammy product, size and count are missing.
+  15    AMMY 99MRP    /    The Ammy product, size and count are missing.
+  16    AMMY L1 14MRP 300PC    /    Available photos show larger multipacks. The individual pack is unconfirmed.
+  17    AMMY M1 12MRP 300PC    /    Available photos show larger multipacks. The individual pack is unconfirmed.
+  21    AMMY S1 10MRP 300PC    /    Available photos show larger multipacks. The individual pack is unconfirmed.
+  23    ANMOL 10MRP    /    Could not confirm the correct pack, price, colour or offer.
+  24    ANMOL 20MRP    /    Could not confirm the correct pack, price, colour or offer.
+  34    BADAM AMLA 50MRP 72PC    /    Could not confirm the correct pack, price, colour or offer.
+  42    BELLAVITA 649MRP    /    The name does not identify a single product or variant.
+  43    BIDI LIGHTER 20BOX    /    The brand or model is missing. Similar products have different packaging.
+  48    BLUE CHIP (L)    /    Could not verify a product photo for this name.
+  49    BLUE CHIP (S)    /    Could not verify a product photo for this name.
+  52    BONNE HONEY NIPLE    /    Could not confirm the Bonne brand on the honey nipple.
+  56    BORO MAX LIP CARE    /    Could not verify a product photo for this name.
+  64    CHAKU AXAR DATTRI    /    Could not verify a product photo for this name.
+  65    CHAKU AXAR PLAN    /    Could not verify a product photo for this name.
+  73    CHILER 12PC    /    The brand or model is missing. Similar products have different packaging.
+  74    CHIPS 10MRP    /    The snack name does not specify the flavour or variety.
+  75    CHIPS 20MRP    /    The snack name does not specify the flavour or variety.
+  76    CHIPS 5MRP    /    The snack name does not specify the flavour or variety.
+  89    CLOTH BRUSH (PRESS WALA)    /    The brand or model is missing. Similar products have different packaging.
+  90    CLOTH BRUSH BLACK    /    The brand or model is missing. Similar products have different packaging.
+  91    CLOTH BRUSH BLACK BRUSH  WALA    /    The brand or model is missing. Similar products have different packaging.
+  92    CLOTH BRUSH GOL    /    The brand or model is missing. Similar products have different packaging.
+  93    CLOTH BRUSH PLASTE DANDI WALA    /    The brand or model is missing. Similar products have different packaging.
+  95    COLGATE  BRUSH 65MRP 6PC+2PC BRUSH    /    Could not verify the listed toothbrush bundle and free pieces.
+ 117    COPY 20RS WALI (CAMBINED)    /    The brand or model is missing. Similar products have different packaging.
+ 118    COPY 20RS WALI (ENGLISH)    /    The brand or model is missing. Similar products have different packaging.
+ 119    COPY 20RS WALI (HINDI)    /    The brand or model is missing. Similar products have different packaging.
+ 120    COPY 20RS WALI (MATH)    /    The brand or model is missing. Similar products have different packaging.
+ 121    COPY 30RS WALI (CAMBINED)    /    The brand or model is missing. Similar products have different packaging.
+ 122    COPY 30RS WALI (HINDI)    /    The brand or model is missing. Similar products have different packaging.
+ 123    COTTAN 10RS    /    The brand or model is missing. Similar products have different packaging.
+ 124    COTTAN 200G    /    The cotton weight is clear, but the brand and pack style are missing.
+ 125    COTTAN 20RS    /    The brand or model is missing. Similar products have different packaging.
+ 126    COTTAN 400G    /    The cotton weight is clear, but the brand and pack style are missing.
+ 158    DESAI 15RS    /    Could not match the Desai wrapper to this price and variant.
+ 159    DESAI 20RS (GREEN)    /    Could not match the Desai wrapper to this price and variant.
+ 160    DESAI 20RS (RED)    /    Could not match the Desai wrapper to this price and variant.
+ 161    DESAI 25RS    /    Could not match the Desai wrapper to this price and variant.
+ 162    DESAI BIDI 10RS    /    Could not match the Desai wrapper to this price and variant.
+ 181    DEVDARSHAN DHOOP 20MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 182    DEVDARSHAN DOOP 10MRP 36PC    /    Could not confirm the correct pack, price, colour or offer.
+ 184    DIAMOND DISWASH 5LITTER 500MRP    /    Could not verify a product photo for this name.
+ 214    DOZO LIQUED 199MRP    /    Found a Dozo liquid bottle but could not verify the Rs 199 pack.
+ 215    DR. LIP CARE 10PC    /    Could not verify a product photo for this name.
+ 216    DRAWING COPY 20RS WALI    /    The brand or model is missing. Similar products have different packaging.
+ 219    EAR BUDS LOCAL (RAINBOW)    /    Could not verify a product photo for this name.
+ 220    EAR BUDS TOP    /    The brand or model is missing. Similar products have different packaging.
+ 221    EAR BUDS WODEN 20PC    /    The brand or model is missing. Similar products have different packaging.
+ 225    EVEREDY CELL MOTA SILVER    /    Could not confirm the silver version of the large Eveready cell.
+ 230    EXPERT 40MRP 24SET    /    The name does not identify a single product or variant.
+ 249    FAL F.W. 20MRP 144PC 12+1    /    Could not confirm the correct pack, price, colour or offer.
+ 251    FARGO 1KG BIG    /    Could not identify the Fargo product and verify the weight.
+ 252    FARGO 400G SAMLL    /    Could not identify the Fargo product and verify the weight.
+ 253    FEM BLEACH 37MRP    /    The name does not identify a single product or variant.
+ 261    FOGG DEO 225MRP 80PC    /    The name does not identify a single product or variant.
+ 262    FOGG DEO 275MRP    /    The name does not identify a single product or variant.
+ 263    FOGG DEO 85MRP    /    The name does not identify a single product or variant.
+ 264    FOGG MASTER 250MRP    /    The name does not identify a single product or variant.
+ 265    FUWARA    /    The brand or model is missing. Similar products have different packaging.
+ 279    GOLA DHOOP 12PC    /    The name does not identify a single product or variant.
+ 335    INDEPENDENCE BIS.10MRP (MILKY)    /    Could not verify the Independence biscuit flavour on the wrapper.
+ 336    INDEPENDENCE BIS.10MRP (POWER UP)    /    Could not verify the Independence biscuit flavour on the wrapper.
+ 343    JIBHI    /    The brand or model is missing. Similar products have different packaging.
+ 344    JOLLY SPUNJ 12PC    /    Could not verify a product photo for this name.
+ 346    JONSONS    /    The label gives only a brand. The product type is missing.
+ 354    JOY LOTION 520MRP    /    The name does not identify a single product or variant.
+ 355    JOY LOTION 95MRP    /    The name does not identify a single product or variant.
+ 356    JUNA 10PC (BOX)    /    The brand or model is missing. Similar products have different packaging.
+ 357    JUNA 13PC (PATTA)    /    The brand or model is missing. Similar products have different packaging.
+ 358    JYOT    /    The brand or model is missing. Similar products have different packaging.
+ 360    KANGARO BLACK 450ML    /    Could not confirm the Kangaro label on this product and pack.
+ 361    KANGARO BLACK 5LETTER    /    Could not confirm the Kangaro label on this product and pack.
+ 362    KANGARO DISWASH 500ML 99MRP    /    Could not confirm the Kangaro label on this product and pack.
+ 363    KANGARO DISWASH 5LITTER 1000MRP    /    Could not confirm the Kangaro label on this product and pack.
+ 364    KANGARO TC 200ML    /    Could not confirm the Kangaro label on this product and pack.
+ 365    KANGARO TC 500ML    /    Could not confirm the Kangaro label on this product and pack.
+ 366    KANGARO TEJAB    /    Could not confirm the Kangaro label on this product and pack.
+ 367    KANGARO WHITE 5LETTER    /    Could not confirm the Kangaro label on this product and pack.
+ 368    KANGARU WHITE 1LETTER    /    Could not confirm the Kangaro label on this product and pack.
+ 369    KANGHA MOTI    /    Could not confirm the comb brand on a matching pack.
+ 370    KANGHA POONAM    /    Could not confirm the comb brand on a matching pack.
+ 379    KID BRUSH    /    The name does not identify a single product or variant.
+ 386    KNOUR SOUP 10MRP 336PC (HC)    /    Could not verify which Knorr soup flavour this abbreviation refers to.
+ 390    KNOUR SOUP 10MRP 336PC (T T)    /    Could not verify which Knorr soup flavour this abbreviation refers to.
+ 392    KS DEO 230MRP    /    The name does not identify a single product or variant.
+ 394    LAKME CREAM 349MRP    /    The name does not identify a single product or variant.
+ 395    LAKME F.W. 130MRP (12PC)    /    The name does not identify a single product or variant.
+ 402    LAXMI CHAKER 72PC    /    Could not verify a product photo for this name.
+ 408    LB SET 155MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 418    LOTUS DABI BRUSH 12PC    /    Could not verify a product photo for this name.
+ 419    LUNCH BOX RAZER    /    Could not verify a product photo for this name.
+ 421    LUX BODY WASH 25 MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 423    LUX SET 40MRP 54SET    /    Could not confirm the correct pack, price, colour or offer.
+ 426    MACHINE OIL    /    The brand or model is missing. Similar products have different packaging.
+ 428    MALABAR 55MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 429    MALABAR OIL 95MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 430    MALIBAN BISCUT 10MRP    /    The name does not identify a single product or variant.
+ 435    MARKER 12PC    /    The brand or model is missing. Similar products have different packaging.
+ 436    MASK    /    The brand or model is missing. Similar products have different packaging.
+ 443    MEDIMIX SET 160MRP    /    The name does not identify a single product or variant.
+ 445    MMR 5MRP    /    The abbreviation does not identify a single product.
+ 447    MOTI COMBS 12PC    /    Could not confirm the comb brand on a matching pack.
+ 448    MOUSE PAD    /    The brand or model is missing. Similar products have different packaging.
+ 449    MR KING GREEN JUNA    /    Could not verify a product photo for this name.
+ 451    NAIL PAINT REMOVER    /    The brand or model is missing. Similar products have different packaging.
+ 452    NAMKEEN 10MRP 240PC    /    The snack name does not specify the flavour or variety.
+ 453    NAMKEEN 120MRP    /    The snack name does not specify the flavour or variety.
+ 454    NAMKEEN 20MRP    /    The snack name does not specify the flavour or variety.
+ 455    NAMKEEN 250MRP    /    The snack name does not specify the flavour or variety.
+ 456    NAMKEEN 55MRP    /    The snack name does not specify the flavour or variety.
+ 457    NAMKEEN 5MRP 480PC    /    The snack name does not specify the flavour or variety.
+ 459    NAVRATAN GREEN POUCH 15PKT    /    Could not confirm the correct pack, price, colour or offer.
+ 473    NEHA MEHNDI 10MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 474    NEHA MEHNDI 5MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 475    NEHA RED POUCH    /    Could not verify a red pouch. The photos show a cone or another colour.
+ 485    NIRMA LIME 135MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 486    NIVEA DEO 199MRP    /    The name does not identify a single product or variant.
+ 487    NIVEA LOTION 85MRP    /    The name does not identify a single product or variant.
+ 489    NO-1-----140MRP (ALOVERA,JASMINE)    /    Found separate aloe vera and jasmine variants. The listed combination is unconfirmed.
+ 497    ODONIL ROOM SPRAY 179MRP    /    The name does not identify a single product or variant.
+ 498    ODONIL SET 220MRP    /    The name does not identify a single product or variant.
+ 499    OLAY CREAM 99MRP    /    The name does not identify a single product or variant.
+ 500    OLIVEA BLEACH 60MRP    /    The name does not identify a single product or variant.
+ 501    OLIVIA BLEACH 40MRP    /    The name does not identify a single product or variant.
+ 502    OMEX SHOVE BRUSH    /    Could not verify a product photo for this name.
+ 503    ORAL B BRUSH 18MRP 11+2    /    The 11+2 listing showed Rs 20. The spreadsheet lists Rs 18.
+ 504    ORAL B BRUSH 25MRP  6+2PC LADI    /    Could not verify the listed toothbrush bundle and free pieces.
+ 505    P.B.L .10MRP 432PC    /    Could not confirm the correct pack, price, colour or offer.
+ 513    PAMPER (NB) 18MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 529    PARK AVENUE 250MRP    /    The name does not identify a single product or variant.
+ 530    PARKASH TAP    /    Could not verify a product photo for this name.
+ 532    PATANJALI BISCUIT 10MRP    /    The name does not identify a single product or variant.
+ 533    PATANJALI BISCUIT 5MRP    /    The name does not identify a single product or variant.
+ 541    PATANJALI PASTE 380MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 550    PEARS 11MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 558    PEP 90MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 559    PETAL AGGARBATI    /    Could not verify a product photo for this name.
+ 562    PG GULUCOSE 4MRP 144PC    /    Could not confirm the correct pack, price, colour or offer.
+ 577    PLUSE CANDY 175MRP    /    The name does not identify a single product or variant.
+ 581    POCHA L 12PC (GREEN)    /    The brand or model is missing. Similar products have different packaging.
+ 582    POCHA M 12PC (BLACK)    /    The brand or model is missing. Similar products have different packaging.
+ 583    POCHA S 12PC (RED)    /    The brand or model is missing. Similar products have different packaging.
+ 588    PONDS CREAM 15MRP    /    The name does not identify a single product or variant.
+ 589    PONDS CREAM 20MRP    /    The name does not identify a single product or variant.
+ 603    PROEASE 45MRP 96PC (XXL)    /    Could not confirm the correct pack, price, colour or offer.
+ 605    PUNAM COMBS 12PC    /    Could not confirm the comb brand on a matching pack.
+ 608    RAGESTER 100RS WALA    /    The brand or model is missing. Similar products have different packaging.
+ 609    RAGESTER 150RS WALA    /    The brand or model is missing. Similar products have different packaging.
+ 610    RAGESTER 30RS WALA    /    The brand or model is missing. Similar products have different packaging.
+ 611    RAGESTER 40RS WALA    /    The brand or model is missing. Similar products have different packaging.
+ 612    RAGESTER 50RS WALA    /    The brand or model is missing. Similar products have different packaging.
+ 618    RAT KILL 12PC    /    The brand or model is missing. Similar products have different packaging.
+ 619    RAZER 12PC (YUVRAJ)    /    Could not verify a product photo for this name.
+ 638    RICH COLOUR 15MRP (BLACK BROWN)    /    Could not confirm the correct pack, price, colour or offer.
+ 645    ROGAN BADAM OIL 220MRP    /    The name does not identify a single product or variant.
+ 647    ROOP MANTRA FW 125MRP    /    The name does not identify a single product or variant.
+ 648    SANITZER SAPRY 250MRP 30PC    /    The brand or model is missing. Similar products have different packaging.
+ 650    SAPANJ  12PC (TOP)    /    The brand or model is missing. Similar products have different packaging.
+ 651    SAPANJ 12PC (SASTA)    /    The brand or model is missing. Similar products have different packaging.
+ 653    SARSO AMLA 20MRP 168PC    /    Could not confirm the correct pack, price, colour or offer.
+ 656    SARSO AMLA 9MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 657    SAT ISABGOL 10MRP 25PC    /    Could not confirm the correct pack, price, colour or offer.
+ 658    SENSODYEN BRUSH 130MRP    /    The name does not identify a single product or variant.
+ 661    SENSODYNE 479MRP    /    The name does not identify a single product or variant.
+ 662    SENSODYNE BRUSH 160MRP    /    The name does not identify a single product or variant.
+ 665    SHAGUN LIFAFA    /    The brand or model is missing. Similar products have different packaging.
+ 671    SHANTI AMLA 82MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 672    SHANTI SAROS BADAM OIL 10MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 674    SHANTI SARSO BADAM OIL 20MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 675    SHAVE BRUSH  RAINBOW    /    Could not verify a product photo for this name.
+ 677    SM SOAP SET    /    The abbreviation does not identify a single product.
+ 678    SMOOTH GAS LIGHTER 10PC    /    Could not verify a product photo for this name.
+ 680    SOFY 370MRP    /    The name does not identify a single product or variant.
+ 691    STATUS DIE BRUSH (20PC)    /    Could not verify a product photo for this name.
+ 692    STAYFREE 104MRP 30PC    /    The name does not identify a single product or variant.
+ 699    SUBI PLASTIC 12PC    /    The abbreviation does not identify a single product.
+ 719    T    /    Tea. The brand, type and pack size are missing.
+ 720    TAJ MAHAL 170MRP (POUCH)    /    Could not confirm the pouch. The available images show cartons.
+ 724    TALA 21MM    /    The brand or model is missing. Similar products have different packaging.
+ 725    TAS AVON    /    Could not verify a product photo for this name.
+ 726    TAS MARTENY    /    Could not verify a product photo for this name.
+ 732    TEDDY (L) 10MRP 300PC    /    Available photos show larger multipacks. The individual pack is unconfirmed.
+ 733    TEDDY (S) 10MRP 300PC    /    Available photos show larger multipacks. The individual pack is unconfirmed.
+ 737    TIDE 9KG 1089MRP BUCKET FREE    /    The 9 kg bag was identifiable, but the free bucket offer was unconfirmed.
+ 746    TOILET BRUSH (D)    /    The brand or model is missing. Similar products have different packaging.
+ 747    TOILET BRUSH SINGEL (M)    /    The brand or model is missing. Similar products have different packaging.
+ 748    TOOTH BRUSH HANGER    /    The brand or model is missing. Similar products have different packaging.
+ 751    TOPPER GAS LIGHTER 24PC    /    Could not verify a product photo for this name.
+ 759    TULSI BAR    /    Could not verify a product photo for this name.
+ 760    TULSI SURF 10MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 762    TULSI SURF 88MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 763    TULSI TUB    /    Could not verify a product photo for this name.
+ 766    UNITED GAS LIGHTER    /    Could not verify a product photo for this name.
+ 776    VASELINE LIP 20MRP 20PC BOX    /    Could not confirm the correct pack, price, colour or offer.
+ 786    VICKS VAPORUB 102MRP    /    Could not separate this pack from the other Vicks VapoRub listings by price.
+ 801    VIKAS P RAZER    /    Could not verify a product photo for this name.
+ 806    VIM SET 60MRP 20SET    /    Could not confirm the correct pack, price, colour or offer.
+ 807    VIM T    /    The name does not identify a single product or variant.
+ 811    WHEAL SURF 324MRP 5PC    /    Could not confirm the correct pack, price, colour or offer.
+ 813    WHITE TAP    /    The brand or model is missing. Similar products have different packaging.
+ 814    WHITE TON CREAM 48MRP    /    Could not confirm the correct pack, price, colour or offer.
+ 818    WILD STONE SOAP 189MRP    /    The name does not identify a single product or variant.
+ 820    WIPER (L)    /    The brand or model is missing. Similar products have different packaging.
+ 821    WIPER (S)    /    The brand or model is missing. Similar products have different packaging.
+ 826    WISPER 99MRP    /    The name does not identify a single product or variant.
+ 834    ZIG ZAG BRUSH 35MRP 6+2    /    Could not verify the listed toothbrush bundle and free pieces.
