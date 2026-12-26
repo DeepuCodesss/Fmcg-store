@@ -58,7 +58,7 @@ const products = importedProducts
 const featuredProducts = importedProducts.filter(item => item.packs.some(pack => pack.image))
 const homeCategories = ['snacks', 'beverages', 'household', 'beauty'].flatMap(id => categories.filter(item => item.id === id))
 const brands = Array.from(new Set(products.map(item => item.brand))).sort()
-const companies = [{ id: 'hul', name: 'HUL' }, { id: 'pitaara', name: 'Pitaara' }] as const
+const companies = [{ id: 'hul', name: 'HUL' }, { id: 'pitaara', name: 'Pitaara' }, { id: 'other', name: 'Other brands' }] as const
 const pitaaraRanges = [
   { id: 'namkeen', name: 'Namkeen' },
   { id: 'chipseez', name: 'Chipseez' },
@@ -79,7 +79,7 @@ const packSize = ({ amount, unit, sizeLabel }: Pack) => sizeLabel ?? (amount && 
 const packLabel = (pack: Pack) => pack.shade ? `${packSize(pack)} · ${pack.shade}` : packSize(pack)
 const fold = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const normalisePackSearch = (value: string) => fold(value).replace(/(\d)\s*(kg|ml|g|l)\b/g, '$1 $2')
-const companyOf = (item: Product): Company | undefined => item.source === 'drive' ? (item.brand === 'Pitaara' ? 'pitaara' : 'hul') : undefined
+const companyOf = (item: Product): Company => item.brand.toLowerCase() === 'pitaara' ? 'pitaara' : /^(hul|hindustan unilever)/i.test(item.brand) || item.source === 'drive' ? 'hul' : 'other'
 
 function packSizes(item: Product) {
   const order = { g: 0, kg: 0, ml: 1, L: 1, pieces: 2 }
@@ -111,26 +111,28 @@ function pitaaraRangeOf(item: Product, pack: Pack): PitaaraRange {
 const brandOptions: Record<Company, BrandOption[]> = (() => {
   const hul = new Map<string, BrandOption>()
   const pitaara = new Map<PitaaraRange, BrandOption>()
+  const other = new Map<string, BrandOption>()
   for (const item of importedProducts) {
     for (const pack of item.packs) {
-      if (!pack.driveId) continue
       if (companyOf(item) === 'hul') {
         if (!hul.has(item.brand)) hul.set(item.brand, { id: item.brand, name: item.brand, item, pack })
-      } else {
+      } else if (companyOf(item) === 'pitaara') {
         const range = pitaaraRangeOf(item, pack)
         const name = pitaaraRanges.find(option => option.id === range)?.name ?? 'Other Pitaara packs'
         if (!pitaara.has(range)) pitaara.set(range, { id: range, name, item, pack })
-      }
+      } else if (!other.has(item.brand)) other.set(item.brand,{id:item.brand,name:item.brand,item,pack})
     }
   }
   return {
     hul: [...hul.values()].sort((a, b) => a.name.localeCompare(b.name)),
     pitaara: pitaaraRanges.flatMap(({ id }) => { const cover = pitaara.get(id); return cover ? [cover] : [] }),
+    other: [...other.values()].sort((a,b)=>a.name.localeCompare(b.name)),
   }
 })()
 const companyCovers = {
   hul: featuredProducts.find(item => companyOf(item) === 'hul'),
   pitaara: featuredProducts.find(item => companyOf(item) === 'pitaara'),
+  other: featuredProducts.find(item => companyOf(item) === 'other'),
 }
 const pageSize = 24
 const variants = products.flatMap(item => {
@@ -273,10 +275,10 @@ function BrandBrowser({ onBrowse }: { onBrowse: (company: Company, option?: Bran
     <div id="company-brand-options" hidden={!company} className="border-b border-rule px-0.5 pt-3 pb-4 sm:pt-4">
       {company && <>
         <div className="flex flex-wrap items-center justify-between gap-x-4">
-          <h3 className="font-display text-xl font-semibold text-brand">{company === 'hul' ? 'HUL brands' : 'Pitaara product ranges'}</h3>
-          <button onClick={() => onBrowse(company)} className={lineButton}>View all {company === 'hul' ? 'HUL' : 'Pitaara'} products <Icon name="arrow" size={16}/></button>
+          <h3 className="font-display text-xl font-semibold text-brand">{company === 'hul' ? 'HUL brands' : company === 'pitaara' ? 'Pitaara product ranges' : 'Other brands'}</h3>
+          <button onClick={() => onBrowse(company)} className={lineButton}>View all {companies.find(c=>c.id===company)?.name} products <Icon name="arrow" size={16}/></button>
         </div>
-        {company === 'hul' && <label className="mb-3 flex min-h-11 max-w-sm items-center gap-2 border-b border-[#aaa798] bg-stock px-2.5 text-brand">
+        {(company === 'hul' || company === 'other') && <label className="mb-3 flex min-h-11 max-w-sm items-center gap-2 border-b border-[#aaa798] bg-stock px-2.5 text-brand">
           <Icon name="search" size={18}/><input type="search" aria-label="Find an HUL brand" placeholder="Find an HUL brand" value={query} onChange={event => setQuery(event.target.value)} className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-muted"/>
         </label>}
         {options.length ? <ul className="grid grid-cols-2 gap-x-3 gap-y-2 min-[360px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 lg:gap-4 xl:grid-cols-8">{options.map(option => <li key={option.id} className="min-w-0">
@@ -303,7 +305,7 @@ function FilterFields({ value, onChange }: { value: Filters; onChange: (value: F
     <FilterSelect label="Company" value={value.company} onChange={company => onChange({ ...value, company: company as Filters['company'], brand: 'all', range: 'all' })} options={[{ id: 'all', name: 'All companies' }, ...companies]}/>
     {value.company === 'pitaara'
       ? <FilterSelect label="Product range" value={value.range} onChange={range => onChange({ ...value, range: range as Filters['range'] })} options={[{ id: 'all', name: 'All Pitaara ranges' }, ...pitaaraRanges]}/>
-      : <FilterSelect label="Brand" value={value.brand} onChange={brand => onChange({ ...value, brand })} options={[{ id: 'all', name: 'All brands' }, ...(value.company === 'hul' ? brandOptions.hul : brands.map(name => ({ id: name, name })))]}/>}
+      : <FilterSelect label="Brand" value={value.brand} onChange={brand => onChange({ ...value, brand })} options={[{ id: 'all', name: 'All brands' }, ...(value.company === 'hul' || value.company === 'other' ? brandOptions[value.company] : brands.map(name => ({ id: name, name })))]}/>}
     <FilterSelect label="Category" value={value.category} onChange={category => onChange({ ...value, category: category as Filters['category'] })} options={[{ id: 'all', name: 'All categories' }, ...categories]}/>
     <FilterSelect label="Pack unit" value={value.unit} onChange={unit => onChange({ ...value, unit: unit as Filters['unit'] })} options={[{ id: 'all', name: 'All units' }, ...units]}/>
   </>
@@ -427,7 +429,7 @@ export default function App() {
 
   function browseCompany(company: Company, option?: BrandOption) {
     const range = pitaaraRanges.find(item => item.id === option?.id)?.id ?? 'all'
-    changeFilters({ ...emptyFilters, company, brand: company === 'hul' ? option?.id ?? 'all' : 'all', range: company === 'pitaara' ? range : 'all' })
+    changeFilters({ ...emptyFilters, company, brand: company !== 'pitaara' ? option?.id ?? 'all' : 'all', range: company === 'pitaara' ? range : 'all' })
     setQuery('')
     navigate('catalogue')
   }
