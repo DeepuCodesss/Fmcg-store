@@ -151,6 +151,12 @@ app.post('/api/orders', async (req, res) => {
     "INSERT INTO orders (customer_name, phone, address, items, total, payment_method) VALUES ($1, $2, $3, $4, $5, 'cash_on_delivery') RETURNING id, status, payment_method, created_at",
     [customerName, phone, address, JSON.stringify(items), total]
   )
+  try {
+    const updatedProfile = await pool.query('UPDATE customer_profiles SET customer_name=$1, address=$3, created_at=now() WHERE phone=$2', [customerName, phone, address])
+    if (!updatedProfile.rowCount) await pool.query('INSERT INTO customer_profiles (customer_name, phone, address) VALUES ($1, $2, $3)', [customerName, phone, address])
+  } catch (error) {
+    console.error('Order saved, but customer profile update failed:', error)
+  }
   res.status(201).json({ ...result.rows[0], total })
 })
 app.get('/api/products', async (_req, res) => { const rows = (await pool.query("SELECT id,name,brand,category,packs,status,metadata FROM products WHERE status='published' ORDER BY CASE WHEN id ~ '^[0-9]+$' THEN 0 ELSE 1 END, CASE WHEN id ~ '^[0-9]+$' THEN id::integer ELSE 2147483647 END, name")).rows; res.set('Cache-Control', 'no-store'); res.json(rows.map(item => ({ ...item, featured: item.metadata?.featured ?? item.packs?.[0]?.id, description: item.metadata?.description ?? '', source: item.metadata?.source }))) })
