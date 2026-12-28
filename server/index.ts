@@ -23,10 +23,39 @@ async function ensureSchema() {
     CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT NOT NULL, category TEXT NOT NULL, packs JSONB NOT NULL, status TEXT NOT NULL DEFAULT 'published', metadata JSONB NOT NULL DEFAULT '{}'::jsonb, updated_at TIMESTAMPTZ DEFAULT now());
     CREATE TABLE IF NOT EXISTS orders (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), customer_name TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL, items JSONB NOT NULL, total NUMERIC NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at TIMESTAMPTZ DEFAULT now());`)
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'published', ADD COLUMN IF NOT EXISTS metadata JSONB NOT NULL DEFAULT '{}'::jsonb")
+  // A zero MRP is not a real price. Normalize legacy zero values to JSON null
+  // so the API and admin UI treat them as unconfirmed instead of ₹0.
+  await pool.query(`UPDATE products p SET packs = normalized.packs, updated_at = now()
+    FROM (
+      SELECT product.id,
+        jsonb_agg(
+          CASE
+            WHEN item->>'mrp' ~ '^-?[0-9]+([.][0-9]+)?$' AND (item->>'mrp')::numeric <= 0
+              THEN jsonb_set(item, '{mrp}', 'null'::jsonb, true)
+            ELSE item
+          END ORDER BY ordinal
+        ) AS packs
+      FROM products product
+      CROSS JOIN LATERAL jsonb_array_elements(product.packs) WITH ORDINALITY AS entry(item, ordinal)
+      GROUP BY product.id
+    ) normalized
+    WHERE p.id = normalized.id AND p.packs IS DISTINCT FROM normalized.packs`)
   const count = Number((await pool.query('SELECT count(*) FROM products')).rows[0].count)
   if (count === 0) {
     const client = await pool.connect()
     try { await client.query('BEGIN'); for (const item of catalogueImport as any[]) await client.query('INSERT INTO products(id,name,brand,category,packs,status,metadata) VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(id) DO NOTHING',[item.id,item.name,item.brand,item.category,JSON.stringify(item.packs),item.status,JSON.stringify({serial:item.serial,excelRow:item.excelRow,photoStatus:item.photoStatus,photoNote:item.photoNote,originalItem:item.originalItem,priceCheck:item.priceCheck})]); await client.query('COMMIT') } catch(e) { await client.query('ROLLBACK'); throw e } finally { client.release() }
+  }
+  // Apply imported MRP corrections and estimates only when the database still has no MRP.
+  // Existing administrator-entered values are left untouched.
+  for (const item of catalogueImport as any[]) {
+    for (const [index, pack] of (item.packs ?? []).entries()) {
+      if (pack.mrpSource && Number(pack.mrp) > 0) {
+        await pool.query(
+          `UPDATE products SET packs = jsonb_set(jsonb_set(packs, ARRAY[$2::text, 'mrp'], to_jsonb($3::numeric), true), ARRAY[$2::text, 'mrpSource'], $4::jsonb, true), updated_at = now() WHERE id = $1 AND COALESCE((packs -> $2::int ->> 'mrp')::numeric, 0) = 0`,
+          [item.id, String(index), pack.mrp, JSON.stringify(pack.mrpSource)]
+        )
+      }
+    }
   }
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12)

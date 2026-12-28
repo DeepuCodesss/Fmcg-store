@@ -71,13 +71,18 @@
     "packs": [
       {
         "id": "0003",
-        "mrp": 0,
+        "mrp": 300,
         "price": 210,
         "wholesale": null,
         "image": "/products-import/0003.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://tradekingindia.com/product/uploads/2025/Dec/products/gillette-365-shaving-blade-511",
+          "label": "TradeKing India Gillette 365 1 patta (20 packets) listing",
+          "note": "Exact listing defines one patta as 20 packets, MRP ₹15 per packet, and patta rate ₹210, matching this catalogue rate. Bundle MRP is 20 x ₹15 = ₹300."
+        }
       }
     ]
   },
@@ -234,13 +239,18 @@
     "packs": [
       {
         "id": "0009",
-        "mrp": 0,
+        "mrp": 10,
         "price": 7,
         "wholesale": null,
         "image": "/products-import/0009.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.thebansaltrading.com/",
+          "label": "Bansal Trading Co. product listing",
+          "note": "Exact All Out Fast Card listing: ₹10 MRP and ₹7.50 per piece; matches this record's ₹7 selling rate."
+        }
       }
     ]
   },
@@ -730,13 +740,18 @@
     "packs": [
       {
         "id": "0027",
-        "mrp": 0,
+        "mrp": 180,
         "price": 144,
         "wholesale": null,
         "image": "/products-import/0027.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?144 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1114,13 +1129,18 @@
     "packs": [
       {
         "id": "0041",
-        "mrp": 0,
+        "mrp": 320,
         "price": 260,
         "wholesale": null,
         "image": "/products-import/0041.jpg",
         "packingText": "20BOX",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?260 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1142,13 +1162,18 @@
       {
         "id": "0042",
         "sizeLabel": "24PC",
-        "mrp": 0,
+        "mrp": 260,
         "price": 216,
         "wholesale": null,
         "image": "/products-import/0042.webp",
         "packingText": "24PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?216 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1224,13 +1249,19 @@
     "packs": [
       {
         "id": "0045",
-        "mrp": 0,
+        "mrp": 156,
         "price": 72,
         "wholesale": null,
         "image": "/products-import/0045.png",
-        "packingText": "",
+        "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "sizeLabel": "12PC",
+        "mrpSource": {
+          "url": "https://tradekingindia.com/product/uploads/2025/Dec/products/black-rose-hair-dye-brush-159",
+          "label": "TradeKing India Black Rose Hair Dye Brush 12 piece box listing",
+          "note": "Exact Black Rose listing defines a 12 piece box, with MRP ₹13 per piece and ₹72 per box, matching this catalogue rate. Box MRP is 12 x ₹13 = ₹156."
+        }
       }
     ]
   },
@@ -1251,13 +1282,18 @@
     "packs": [
       {
         "id": "0046",
-        "mrp": 0,
+        "mrp": 250,
         "price": 205,
         "wholesale": null,
         "image": "/products-import/0046.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?205 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1278,13 +1314,18 @@
     "packs": [
       {
         "id": "0047",
-        "mrp": 0,
+        "mrp": 150,
         "price": 122,
         "wholesale": null,
         "image": "/products-import/0047.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?122 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1306,13 +1347,18 @@
       {
         "id": "0048",
         "sizeLabel": "15PC",
-        "mrp": 0,
+        "mrp": 25,
         "price": 20,
         "wholesale": null,
         "image": "/products-import/0048.jpg",
         "packingText": "15PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?20 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1334,13 +1380,18 @@
       {
         "id": "0049",
         "sizeLabel": "15PC",
-        "mrp": 0,
+        "mrp": 25,
         "price": 18,
         "wholesale": null,
         "image": "/products-import/0049.jpg",
         "packingText": "15PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?18 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1361,13 +1412,18 @@
     "packs": [
       {
         "id": "0050",
-        "mrp": 0,
+        "mrp": 260,
         "price": 210,
         "wholesale": null,
         "image": "/products-import/0050.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?210 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1388,13 +1444,18 @@
     "packs": [
       {
         "id": "0051",
-        "mrp": 0,
+        "mrp": 90,
         "price": 75,
         "wholesale": null,
         "image": "/products-import/0051.webp",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?75 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1471,13 +1532,18 @@
     "packs": [
       {
         "id": "0054",
-        "mrp": 0,
+        "mrp": 110,
         "price": 90,
         "wholesale": null,
         "image": "/products-import/0054.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?90 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1663,13 +1729,18 @@
       {
         "id": "0061",
         "sizeLabel": "10PC",
-        "mrp": 0,
+        "mrp": 40,
         "price": 32,
         "wholesale": null,
         "image": "/products-import/0061.png",
         "packingText": "10PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?32 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1690,13 +1761,18 @@
     "packs": [
       {
         "id": "0062",
-        "mrp": 0,
+        "mrp": 110,
         "price": 84,
         "wholesale": null,
         "image": "/products-import/0062.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?84 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1717,13 +1793,18 @@
     "packs": [
       {
         "id": "0063",
-        "mrp": 0,
+        "mrp": 110,
         "price": 84,
         "wholesale": null,
         "image": "/products-import/0063.webp",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?84 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -1908,13 +1989,18 @@
     "packs": [
       {
         "id": "0070",
-        "mrp": 0,
+        "mrp": 60,
         "price": 12,
         "wholesale": null,
         "image": "/products-import/0070.jpg",
         "packingText": "60LADI",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.vasudevcommodity.in/product-page/chik-protein-solutions-thick-and-glossy-shampoo-sachets-pack-of-60",
+          "label": "Chik Shampoo 60 sachet pack listing and supplied ?1 sachet photo",
+          "note": "Supplied exact Chik Hairfall Prevent sachet image is marked ₹1. The matching Chik shampoo 60 sachet pack listing is ₹60. Pack MRP = 60 x ₹1 = ₹60."
+        }
       }
     ]
   },
@@ -1936,13 +2022,18 @@
       {
         "id": "0071",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 120,
         "price": 96,
         "wholesale": null,
         "image": "/products-import/0071.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?96 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -2371,13 +2462,18 @@
     "packs": [
       {
         "id": "0087",
-        "mrp": 0,
+        "mrp": 45,
         "price": 35,
         "wholesale": null,
         "image": "/products-import/0087.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?35 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -2398,13 +2494,18 @@
     "packs": [
       {
         "id": "0088",
-        "mrp": 0,
+        "mrp": 10,
         "price": 8,
         "wholesale": null,
         "image": "/products-import/0088.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?8 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -2425,13 +2526,18 @@
     "packs": [
       {
         "id": "0089",
-        "mrp": 0,
+        "mrp": 50,
         "price": 38,
         "wholesale": null,
         "image": "/products-import/0089.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?38 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -2452,13 +2558,18 @@
     "packs": [
       {
         "id": "0090",
-        "mrp": 0,
+        "mrp": 20,
         "price": 15,
         "wholesale": null,
         "image": "/products-import/0090.webp",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?15 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -2479,13 +2590,18 @@
     "packs": [
       {
         "id": "0091",
-        "mrp": 0,
+        "mrp": 45,
         "price": 35,
         "wholesale": null,
         "image": "/products-import/0091.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?35 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3138,13 +3254,18 @@
     "packs": [
       {
         "id": "0115",
-        "mrp": 0,
+        "mrp": 210,
         "price": 168,
         "wholesale": null,
         "image": "/products-import/0115.jpg",
         "packingText": "",
         "labelRs": 20,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?168 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3165,13 +3286,18 @@
     "packs": [
       {
         "id": "0116",
-        "mrp": 0,
+        "mrp": 210,
         "price": 168,
         "wholesale": null,
         "image": "/products-import/0116.jpg",
         "packingText": "",
         "labelRs": 20,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?168 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3192,13 +3318,18 @@
     "packs": [
       {
         "id": "0117",
-        "mrp": 0,
+        "mrp": 210,
         "price": 168,
         "wholesale": null,
         "image": "/products-import/0117.jpg",
         "packingText": "",
         "labelRs": 20,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?168 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3219,13 +3350,18 @@
     "packs": [
       {
         "id": "0118",
-        "mrp": 0,
+        "mrp": 210,
         "price": 168,
         "wholesale": null,
         "image": "/products-import/0118.jpg",
         "packingText": "",
         "labelRs": 20,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?168 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3246,13 +3382,18 @@
     "packs": [
       {
         "id": "0119",
-        "mrp": 0,
+        "mrp": 270,
         "price": 222,
         "wholesale": null,
         "image": "/products-import/0119.png",
         "packingText": "",
         "labelRs": 30,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?222 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3273,13 +3414,18 @@
     "packs": [
       {
         "id": "0120",
-        "mrp": 0,
+        "mrp": 270,
         "price": 222,
         "wholesale": null,
         "image": "/products-import/0120.jpg",
         "packingText": "",
         "labelRs": 30,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?222 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3300,13 +3446,18 @@
     "packs": [
       {
         "id": "0121",
-        "mrp": 0,
+        "mrp": 60,
         "price": 50,
         "wholesale": null,
         "image": "/products-import/0121.jpg",
         "packingText": "",
         "labelRs": 10,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?50 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3328,13 +3479,18 @@
       {
         "id": "0122",
         "sizeLabel": "200 g",
-        "mrp": 0,
+        "mrp": 30,
         "price": 24,
         "wholesale": null,
         "image": "/products-import/0122.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?24 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3355,13 +3511,18 @@
     "packs": [
       {
         "id": "0123",
-        "mrp": 0,
+        "mrp": 60,
         "price": 50,
         "wholesale": null,
         "image": "/products-import/0123.jpg",
         "packingText": "",
         "labelRs": 20,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?50 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -3383,13 +3544,18 @@
       {
         "id": "0124",
         "sizeLabel": "400 g",
-        "mrp": 0,
+        "mrp": 60,
         "price": 48,
         "wholesale": null,
         "image": "/products-import/0124.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?48 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -4259,13 +4425,18 @@
     "packs": [
       {
         "id": "0156",
-        "mrp": 0,
+        "mrp": 310,
         "price": 253.25,
         "wholesale": null,
         "image": "/products-import/0156.jpg",
         "packingText": "",
         "labelRs": 15,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?253.25 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -4286,13 +4457,18 @@
     "packs": [
       {
         "id": "0157",
-        "mrp": 0,
+        "mrp": 420,
         "price": 344.92,
         "wholesale": null,
         "image": "/products-import/0157.png",
         "packingText": "",
         "labelRs": 20,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?344.92 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -4313,13 +4489,18 @@
     "packs": [
       {
         "id": "0158",
-        "mrp": 0,
+        "mrp": 420,
         "price": 344.92,
         "wholesale": null,
         "image": "/products-import/0158.jpg",
         "packingText": "",
         "labelRs": 20,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?344.92 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -4340,13 +4521,18 @@
     "packs": [
       {
         "id": "0159",
-        "mrp": 0,
+        "mrp": 550,
         "price": 418,
         "wholesale": null,
         "image": "/products-import/0159.jpg",
         "packingText": "",
         "labelRs": 25,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?418 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -4367,13 +4553,18 @@
     "packs": [
       {
         "id": "0160",
-        "mrp": 0,
+        "mrp": 210,
         "price": 172.45,
         "wholesale": null,
         "image": "/products-import/0160.jpg",
         "packingText": "",
         "labelRs": 10,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?172.45 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -4830,13 +5021,19 @@
     "packs": [
       {
         "id": "0177",
-        "mrp": 0,
+        "mrp": 15,
         "price": 92,
         "wholesale": null,
         "image": "/products-import/0177.jpg",
-        "packingText": "",
+        "packingText": "16 sticks",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "sizeLabel": "16 sticks",
+        "mrpSource": {
+          "url": "https://devdarshandhoop.com/products/devdarshan-4-in-1-wet-dhoop-sticks",
+          "label": "DevDarshan manufacturer: 4 In 1 Wet Dhoop Sticks, 16 sticks",
+          "note": "Manufacturer listing confirms this exact 4-in-1, 16-stick pack with MRP ₹15. Catalogue selling rate is retained and remains flagged for admin unit review."
+        }
       }
     ]
   },
@@ -4857,13 +5054,18 @@
     "packs": [
       {
         "id": "0178",
-        "mrp": 0,
+        "mrp": 120,
         "price": 96,
         "wholesale": null,
         "image": "/products-import/0178.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?96 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -4939,13 +5141,18 @@
     "packs": [
       {
         "id": "0181",
-        "mrp": 0,
+        "mrp": 110,
         "price": 88,
         "wholesale": null,
         "image": "/products-import/0181.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?88 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -4994,13 +5201,18 @@
     "packs": [
       {
         "id": "0183",
-        "mrp": 0,
+        "mrp": 120,
         "price": 6.5,
         "wholesale": null,
         "image": "/products-import/0183.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.bigbasket.com/pd/40193165/doms-colour-pencils-full-size-24-shades/",
+          "label": "BigBasket DOMS Full Size Colour Pencils, 24 shades",
+          "note": "Photo shows the matching DOMS 24-shade full-size colour pencil box with sharpener. Listing gives MRP ?120 for one box."
+        }
       }
     ]
   },
@@ -5021,13 +5233,18 @@
     "packs": [
       {
         "id": "0184",
-        "mrp": 0,
+        "mrp": 18,
         "price": 40,
         "wholesale": null,
         "image": "/products-import/0184.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.scribd.com/document/897260048/Pricelist-Wef-01032025-TRADE",
+          "label": "DOMS Industries price list, 1 March 2025",
+          "note": "Photo shows the matching six-piece dust-free eraser blister. DOMS price list gives MRP ?18 per 6-piece blister; not a per-eraser carton amount."
+        }
       }
     ]
   },
@@ -5048,13 +5265,18 @@
     "packs": [
       {
         "id": "0185",
-        "mrp": 0,
+        "mrp": 100,
         "price": 54,
         "wholesale": null,
         "image": "/products-import/0185.jpg",
-        "packingText": "",
+        "packingText": "20 pens",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://zetse.com/products/doms-everyday-ballpoint-pens",
+          "label": "Zetse DOMS Everyday Blue pack of 20 listing",
+          "note": "Supplied photo visibly shows the DOMS Everyday 20-piece box. Current listing identifies the exact pack and MRP ?100; older pages surfaced ?80, so the older price was not kept."
+        }
       }
     ]
   },
@@ -5075,13 +5297,18 @@
     "packs": [
       {
         "id": "0186",
-        "mrp": 0,
+        "mrp": 25,
         "price": 19,
         "wholesale": null,
         "image": "/products-import/0186.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?19 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -5102,13 +5329,18 @@
     "packs": [
       {
         "id": "0187",
-        "mrp": 0,
+        "mrp": 100,
         "price": 70,
         "wholesale": null,
         "image": "/products-import/0187.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.zepto.com/pn/doms-inxon-ball-pen-20-pcs-jar/pvid/59eb3fe0-04a0-457c-a1a2-5eb3d481e09a",
+          "label": "Zepto DOMS INXON pack listing and supplied pack photo",
+          "note": "Zepto lists the exact INXON 20-piece pack at ₹200 MRP; the supplied matching photo is a 10-pen pack marked ₹10 per pen, so its pack MRP is ₹100."
+        }
       }
     ]
   },
@@ -5129,13 +5361,18 @@
     "packs": [
       {
         "id": "0188",
-        "mrp": 0,
+        "mrp": 10,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0188.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://zetse.com/collections/doms-pens-markers",
+          "label": "Zetse DOMS Inxpop listing",
+          "note": "The supplied image is one Inxpop pen. Retail listings identify MRP ?10 per single pen; this is the per-piece amount, not a 10-pen pack."
+        }
       }
     ]
   },
@@ -5156,13 +5393,18 @@
     "packs": [
       {
         "id": "0189",
-        "mrp": 0,
+        "mrp": 10,
         "price": 70,
         "wholesale": null,
         "image": "/products-import/0189.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://kokbooks.com/book/doms-e-mech-mechanical-pencil-05-mm/",
+          "label": "KOK Books DOMS E-Mech 0.5 mm listing",
+          "note": "The supplied image shows the individual E-Mech 0.5 mm mechanical pencil. Listing identifies MRP ?10 per piece; no carton multiplier applied."
+        }
       }
     ]
   },
@@ -5183,13 +5425,18 @@
     "packs": [
       {
         "id": "0190",
-        "mrp": 0,
+        "mrp": 60,
         "price": 38,
         "wholesale": null,
         "image": "/products-import/0190.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.zepto.com/cn/stationery-books/pencil/cid/4361fa01-55d1-4362-803a-363983b2b1e9/scid/d5bff2b9-3636-4303-b9b6-35e05c1238ce",
+          "label": "Zepto DOMS Neon Pencil, 10 pcs",
+          "note": "Exact DOMS Neon 10 pencil pack; listing states MRP ₹60. Supplied product image shows the matching DOMS Neon pencil box."
+        }
       }
     ]
   },
@@ -5210,13 +5457,18 @@
     "packs": [
       {
         "id": "0191",
-        "mrp": 0,
+        "mrp": 60,
         "price": 40,
         "wholesale": null,
         "image": "/products-import/0191.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.bigbasket.com/pd/40126549/doms-x1-pencil-10-pcs/",
+          "label": "BigBasket DOMS X1 10 piece pack",
+          "note": "Exact DOMS X1 10 pencil pack, including sharpener and eraser; BigBasket states MRP ₹60 and the supplied image shows the matching 10 pencil box."
+        }
       }
     ]
   },
@@ -5237,13 +5489,18 @@
     "packs": [
       {
         "id": "0192",
-        "mrp": 0,
+        "mrp": 40,
         "price": 32,
         "wholesale": null,
         "image": "/products-import/0192.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://5.imimg.com/data5/SELLER/Doc/2025/10/549636835/TQ/MN/KU/243589889/doms-y1-triangle-pencil-pack.pdf",
+          "label": "DOMS Y1/Y1+ product range catalogue",
+          "note": "The catalogue states Y1+ MRP ?40 per pack. Supplied photo matches the pack with 10 pencils, one eraser and one sharpener."
+        }
       }
     ]
   },
@@ -5264,13 +5521,18 @@
     "packs": [
       {
         "id": "0193",
-        "mrp": 0,
+        "mrp": 60,
         "price": 41,
         "wholesale": null,
         "image": "/products-import/0193.jpg",
-        "packingText": "",
+        "packingText": "10 pencils + eraser + sharpener",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.citymall.live/categories/writing-pencils-1",
+          "label": "CityMall DOMS Zoom Ultimate Dark Triangle Pencils, pack of 10; DOMS 2025 price list lists Zoom Triangle Pencil MRP at ?600 per 100 pencils.",
+          "note": "The supplied photo shows 10 Zoom pencils with eraser and sharpener. Current pack-of-10 listing gives MRP ?60, consistent with the DOMS 2025 ?600 per 100-pencil MRP. An older retailer listing showed ?50, so the newer manufacturer price list and current pack listing were used."
+        }
       }
     ]
   },
@@ -5291,13 +5553,18 @@
     "packs": [
       {
         "id": "0194",
-        "mrp": 0,
+        "mrp": 50,
         "price": 35,
         "wholesale": null,
         "image": "/products-import/0194.jpg",
-        "packingText": "",
+        "packingText": "10 scales",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.majesticbookhouse.com/products/doms-15-cm-scale-pack-of-10",
+          "label": "DOMS 15 cm Scale pack of 10 listing",
+          "note": "Exact 15 cm DOMS scale pack has 10 pieces and listing states MRP ?50 for the pack; the source rate ?35 is lower and retained as the selling rate."
+        }
       }
     ]
   },
@@ -5318,13 +5585,18 @@
     "packs": [
       {
         "id": "0195",
-        "mrp": 0,
+        "mrp": 3,
         "price": 45,
         "wholesale": null,
         "image": "/products-import/0195.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://content.app-sources.com/s/467840078954507901/uploads/Catalogues/DOMS_web-3072347.pdf",
+          "label": "DOMS product catalogue, pencil sharpener Art No. 3424",
+          "note": "The supplied photo visibly shows DOMS Art No. 3424 and printed MRP ?3. This is per sharpener; no multi-piece bundle multiplier applied."
+        }
       }
     ]
   },
@@ -5345,13 +5617,18 @@
     "packs": [
       {
         "id": "0196",
-        "mrp": 0,
+        "mrp": 170,
         "price": 140,
         "wholesale": null,
         "image": "/products-import/0196.jpg",
         "packingText": "",
         "labelRs": 10,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?140 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -5399,13 +5676,18 @@
     "packs": [
       {
         "id": "0198",
-        "mrp": 0,
+        "mrp": 10,
         "price": 7.5,
         "wholesale": null,
         "image": "/products-import/0198.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.amitstationery.com/product-page/doms-tyre-eraser-10-360pc",
+          "label": "Amit Stationery DOMS Tyre Eraser carton listing",
+          "note": "Exact DOMS Tyre Eraser listing gives MRP ₹10 and rate ₹7.50; both match this product source selling rate and supplied tyre eraser photo."
+        }
       }
     ]
   },
@@ -5426,13 +5708,18 @@
     "packs": [
       {
         "id": "0199",
-        "mrp": 0,
+        "mrp": 85,
         "price": 68,
         "wholesale": null,
         "image": "/products-import/0199.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?68 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -5810,13 +6097,18 @@
       {
         "id": "0213",
         "sizeLabel": "10PC",
-        "mrp": 0,
+        "mrp": 100,
         "price": 80,
         "wholesale": null,
         "image": "/products-import/0213.png",
         "packingText": "10PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?80 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -5837,13 +6129,18 @@
     "packs": [
       {
         "id": "0214",
-        "mrp": 0,
+        "mrp": 200,
         "price": 162,
         "wholesale": null,
         "image": "/products-import/0214.jpg",
         "packingText": "",
         "labelRs": 20,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?162 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -5864,13 +6161,18 @@
     "packs": [
       {
         "id": "0215",
-        "mrp": 0,
+        "mrp": 20,
         "price": 15.5,
         "wholesale": null,
         "image": "/products-import/0215.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?15.5 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -5891,13 +6193,18 @@
     "packs": [
       {
         "id": "0216",
-        "mrp": 0,
+        "mrp": 25,
         "price": 18,
         "wholesale": null,
         "image": "/products-import/0216.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?18 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -5918,13 +6225,18 @@
     "packs": [
       {
         "id": "0217",
-        "mrp": 0,
+        "mrp": 90,
         "price": 72,
         "wholesale": null,
         "image": "/products-import/0217.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?72 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -5945,13 +6257,18 @@
     "packs": [
       {
         "id": "0218",
-        "mrp": 0,
+        "mrp": 150,
         "price": 120,
         "wholesale": null,
         "image": "/products-import/0218.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?120 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -5973,13 +6290,18 @@
       {
         "id": "0219",
         "sizeLabel": "20PC",
-        "mrp": 0,
+        "mrp": 150,
         "price": 120,
         "wholesale": null,
         "image": "/products-import/0219.jpg",
         "packingText": "20PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?120 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -6028,13 +6350,18 @@
       {
         "id": "0221",
         "sizeLabel": "10PC",
-        "mrp": 0,
+        "mrp": 200,
         "price": 8,
         "wholesale": null,
         "image": "/products-import/0221.jpg",
         "packingText": "10PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.bigbasket.com/pd/106417/eveready-carbon-zinc-battery-red-hd-aa-1015-10-pcs/",
+          "label": "BigBasket Eveready 1015 AA 10 pcs",
+          "note": "Exact model 1015 and exact 10-piece blister are listed with MRP ₹200. The product photo is also a 10-cell AA blister. The catalogue selling rate remains flagged for unit review."
+        }
       }
     ]
   },
@@ -6049,19 +6376,24 @@
     "featured": "0222",
     "status": "draft",
     "photoStatus": "Check pack",
-    "photoNote": "",
+    "photoNote": "Supplied image shows Eveready Ultima AAA model 2112, 4-cell pack. Original BUSY name does not confirm this variant; verify the product and its printed MRP before publishing.",
     "originalItem": "EVEREADY SELL (REMOTE)",
     "priceCheck": "Review selling price",
     "packs": [
       {
         "id": "0222",
-        "mrp": 0,
+        "mrp": 8,
         "price": 6.5,
         "wholesale": null,
         "image": "/products-import/0222.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?6.5 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -6082,13 +6414,18 @@
     "packs": [
       {
         "id": "0223",
-        "mrp": 0,
+        "mrp": 750,
         "price": 600,
         "wholesale": null,
         "image": "/products-import/0223.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?600 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -6191,13 +6528,18 @@
       {
         "id": "0227",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 120,
         "price": 96,
         "wholesale": null,
         "image": "/products-import/0227.png",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.bigbasket.com/pd/40173020/exo-anti-bacterial-bacto-scrub-10-gm/",
+          "label": "BigBasket Exo Bacto Scrub Regular single piece",
+          "note": "Exact photo/variant match: 10g Exo Bacto Scrub Regular is MRP ₹10, listed at ₹8 each. This SKU is a 12PC pack and its catalogue rate is ₹96 (= 12 x ₹8), so pack MRP is ₹120."
+        }
       }
     ]
   },
@@ -6772,13 +7114,18 @@
       {
         "id": "0248",
         "sizeLabel": "18PC",
-        "mrp": 0,
+        "mrp": 210,
         "price": 170,
         "wholesale": null,
         "image": "/products-import/0248.jpg",
         "packingText": "18PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?170 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -6800,13 +7147,18 @@
       {
         "id": "0249",
         "sizeLabel": "1 kg",
-        "mrp": 0,
+        "mrp": 270,
         "price": 220,
         "wholesale": null,
         "image": "/products-import/0249.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?220 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -6828,13 +7180,18 @@
       {
         "id": "0250",
         "sizeLabel": "400 g",
-        "mrp": 0,
+        "mrp": 110,
         "price": 90,
         "wholesale": null,
         "image": "/products-import/0250.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?90 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -7046,13 +7403,18 @@
     "packs": [
       {
         "id": "0258",
-        "mrp": 0,
+        "mrp": 120,
         "price": 96,
         "wholesale": null,
         "image": "/products-import/0258.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?96 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -7182,13 +7544,18 @@
     "packs": [
       {
         "id": "0263",
-        "mrp": 0,
+        "mrp": 15,
         "price": 12,
         "wholesale": null,
         "image": "/products-import/0263.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?12 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -7399,13 +7766,18 @@
     "packs": [
       {
         "id": "0271",
-        "mrp": 0,
+        "mrp": 65,
         "price": 52,
         "wholesale": null,
         "image": "/products-import/0271.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?52 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -7480,13 +7852,19 @@
     "packs": [
       {
         "id": "0274",
-        "mrp": 0,
+        "mrp": 40,
         "price": 52,
         "wholesale": null,
         "image": "/products-import/0274.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://fmcghouse.com/products/glimmer-soap-lime-42gm-pack-of-4pcs",
+          "label": "FMCG House Glimmer Lime 42 g ? 4 pack",
+          "note": "The supplied photo is a four-bar lime pack. Exact listing identifies Glimmer Lime 42 g pack of 4 and MRP ?40 for the pack."
+        },
+        "sizeLabel": "42 g ? 4"
       }
     ]
   },
@@ -7507,13 +7885,19 @@
     "packs": [
       {
         "id": "0275",
-        "mrp": 0,
+        "mrp": 25,
         "price": 52,
         "wholesale": null,
         "image": "/products-import/0275.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.metro.co.in/pdf/trader-catalogue/winter-catalogue/Pune.pdf#page=19",
+          "label": "Metro trader catalogue, Glimmer Fresh Rose Soap 100 g",
+          "note": "The supplied photo is one Glimmer Fresh Rose 100 g bar. Metro?s product table lists MRP ?25 for the exact 100 g wrapped SKU."
+        },
+        "sizeLabel": "100 g"
       }
     ]
   },
@@ -7562,13 +7946,18 @@
       {
         "id": "0277",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 96,
         "price": 96,
         "wholesale": null,
         "image": "/products-import/0277.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://pihfeelings.in/rate-list",
+          "label": "Palash Incense House Gola Dhoop rate list",
+          "note": "Gola Dhoop listing shows MRP ₹8 per stick and rates by dozen; this record is a 12PC box with a ₹96 sale rate. Box MRP = 12 x ₹8 = ₹96."
+        }
       }
     ]
   },
@@ -7616,14 +8005,20 @@
     "packs": [
       {
         "id": "0279",
-        "sizeLabel": "60PC",
-        "mrp": 0,
+        "sizeLabel": "10 coils",
+        "mrp": 37,
         "price": 20,
         "wholesale": null,
         "image": "/products-import/0279.webp",
-        "packingText": "60PC",
+        "packingText": "60PC outer carton",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://bbsaathi.bigbasket.com/pd/407575/good-knight-mini-jumbo-coil-10-n-1-pc-carton/",
+          "label": "BigBasket Good Knight Mini Jumbo Coil 10N retail pack",
+          "note": "Exact Good Knight Mini Jumbo 10N retail pack has MRP ₹37. This record's rate is per retail pack; its 60PC field is the outer-carton quantity."
+        },
+        "piecesPerCarton": 60
       }
     ]
   },
@@ -9315,13 +9710,18 @@
     "packs": [
       {
         "id": "0341",
-        "mrp": 0,
+        "mrp": 30,
         "price": 24,
         "wholesale": null,
         "image": "/products-import/0341.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?24 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9343,13 +9743,18 @@
       {
         "id": "0342",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 120,
         "price": 96,
         "wholesale": null,
         "image": "/products-import/0342.png",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?96 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9397,13 +9802,18 @@
     "packs": [
       {
         "id": "0344",
-        "mrp": 0,
+        "mrp": 60,
         "price": 49.6,
         "wholesale": null,
         "image": "/products-import/0344.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?49.6 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9668,13 +10078,18 @@
       {
         "id": "0354",
         "sizeLabel": "10PC",
-        "mrp": 0,
+        "mrp": 80,
         "price": 65,
         "wholesale": null,
         "image": "/products-import/0354.jpg",
         "packingText": "10PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?65 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9696,13 +10111,18 @@
       {
         "id": "0355",
         "sizeLabel": "13PC",
-        "mrp": 0,
+        "mrp": 90,
         "price": 72,
         "wholesale": null,
         "image": "/products-import/0355.jpg",
         "packingText": "13PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?72 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9723,13 +10143,18 @@
     "packs": [
       {
         "id": "0356",
-        "mrp": 0,
+        "mrp": 75,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0356.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?60 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9750,13 +10175,18 @@
     "packs": [
       {
         "id": "0357",
-        "mrp": 0,
+        "mrp": 160,
         "price": 132,
         "wholesale": null,
         "image": "/products-import/0357.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?132 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9778,13 +10208,18 @@
       {
         "id": "0358",
         "sizeLabel": "450 ml",
-        "mrp": 0,
+        "mrp": 45,
         "price": 36,
         "wholesale": null,
         "image": "/products-import/0358.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?36 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9806,13 +10241,18 @@
       {
         "id": "0359",
         "sizeLabel": "5 L",
-        "mrp": 0,
+        "mrp": 270,
         "price": 220,
         "wholesale": null,
         "image": "/products-import/0359.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?220 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9890,13 +10330,18 @@
       {
         "id": "0362",
         "sizeLabel": "200 ml",
-        "mrp": 0,
+        "mrp": 30,
         "price": 23,
         "wholesale": null,
         "image": "/products-import/0362.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?23 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9918,13 +10363,18 @@
       {
         "id": "0363",
         "sizeLabel": "500 ml",
-        "mrp": 0,
+        "mrp": 50,
         "price": 38,
         "wholesale": null,
         "image": "/products-import/0363.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?38 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9945,13 +10395,18 @@
     "packs": [
       {
         "id": "0364",
-        "mrp": 0,
+        "mrp": 30,
         "price": 22,
         "wholesale": null,
         "image": "/products-import/0364.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?22 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -9973,13 +10428,18 @@
       {
         "id": "0365",
         "sizeLabel": "5 L",
-        "mrp": 0,
+        "mrp": 150,
         "price": 125,
         "wholesale": null,
         "image": "/products-import/0365.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?125 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -10001,13 +10461,18 @@
       {
         "id": "0366",
         "sizeLabel": "1 L",
-        "mrp": 0,
+        "mrp": 40,
         "price": 30,
         "wholesale": null,
         "image": "/products-import/0366.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?30 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -10028,13 +10493,18 @@
     "packs": [
       {
         "id": "0367",
-        "mrp": 0,
+        "mrp": 110,
         "price": 84,
         "wholesale": null,
         "image": "/products-import/0367.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?84 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -10055,13 +10525,18 @@
     "packs": [
       {
         "id": "0368",
-        "mrp": 0,
+        "mrp": 45,
         "price": 36,
         "wholesale": null,
         "image": "/products-import/0368.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?36 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -10082,13 +10557,18 @@
     "packs": [
       {
         "id": "0369",
-        "mrp": 0,
+        "mrp": 85,
         "price": 70,
         "wholesale": null,
         "image": "/products-import/0369.jpg",
         "packingText": "60BOC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?70 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -10299,13 +10779,18 @@
     "packs": [
       {
         "id": "0377",
-        "mrp": 0,
+        "mrp": 110,
         "price": 84,
         "wholesale": null,
         "image": "/products-import/0377.webp",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?84 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -10905,13 +11390,18 @@
       {
         "id": "0399",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 240,
         "price": 120,
         "wholesale": null,
         "image": "/products-import/0399.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://tradekingindia.com/laxman-rekha-insect-chalk-188",
+          "label": "TradeKing exact 12-piece pack listing",
+          "note": "Exact 12-piece Laxman Rekha pack is listed at MRP ₹20 per piece; pack MRP is 12 x ₹20 = ₹240."
+        }
       }
     ]
   },
@@ -10933,13 +11423,18 @@
       {
         "id": "0400",
         "sizeLabel": "72PC",
-        "mrp": 0,
+        "mrp": 75,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0400.jpg",
         "packingText": "72PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?60 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -11373,13 +11868,18 @@
       {
         "id": "0416",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 250,
         "price": 204,
         "wholesale": null,
         "image": "/products-import/0416.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?204 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -11400,13 +11900,18 @@
     "packs": [
       {
         "id": "0417",
-        "mrp": 0,
+        "mrp": 75,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0417.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?60 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -11589,13 +12094,18 @@
     "packs": [
       {
         "id": "0424",
-        "mrp": 0,
+        "mrp": 120,
         "price": 96,
         "wholesale": null,
         "image": "/products-import/0424.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?96 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -11833,13 +12343,18 @@
       {
         "id": "0433",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 75,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0433.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?60 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -11860,13 +12375,18 @@
     "packs": [
       {
         "id": "0434",
-        "mrp": 0,
+        "mrp": 55,
         "price": 45,
         "wholesale": null,
         "image": "/products-import/0434.webp",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?45 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -11887,14 +12407,20 @@
     "packs": [
       {
         "id": "0435",
-        "sizeLabel": "60PC",
-        "mrp": 0,
+        "sizeLabel": "10 coils",
+        "mrp": 37,
         "price": 16.5,
         "wholesale": null,
         "image": "/products-import/0435.jpg",
-        "packingText": "60PC",
+        "packingText": "60PC outer carton",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.jyothylabs.com/products/maxo/coil/",
+          "label": "Jyothy Labs official Maxo Coil product range",
+          "note": "Supplied image is Maxo A-Grade 12-hour coil. Jyothy Labs lists the matching Red 12 Hrs Regular 10-coil retail pack at MRP ₹37. This record's rate is per retail pack; its 60PC field is outer-carton packing."
+        },
+        "piecesPerCarton": 60
       }
     ]
   },
@@ -11944,13 +12470,18 @@
       {
         "id": "0437",
         "sizeLabel": "100PC",
-        "mrp": 0,
+        "mrp": 60,
         "price": 48,
         "wholesale": null,
         "image": "/products-import/0437.jpg",
         "packingText": "100PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?48 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12079,14 +12610,20 @@
     "packs": [
       {
         "id": "0442",
-        "sizeLabel": "10PC",
-        "mrp": 0,
+        "sizeLabel": "1PC",
+        "mrp": 50,
         "price": 32,
         "wholesale": null,
         "image": "/products-import/0442.jpg",
-        "packingText": "10PC",
+        "packingText": "10PC carton",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.kiranamart.org/product/milton-gas-lighter-mrp-50",
+          "label": "Kiranamart Milton gas lighter single and 10 piece carton listing",
+          "note": "Exact listing gives MRP ₹50 per lighter; its 10 piece carton is MRP ₹500. This product's rate ₹32 matches the per-lighter unit, so MRP is stored per lighter. Carton quantity is 10."
+        },
+        "piecesPerCarton": 10
       }
     ]
   },
@@ -12162,13 +12699,18 @@
       {
         "id": "0445",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 110,
         "price": 84,
         "wholesale": null,
         "image": "/products-import/0445.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?84 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12189,13 +12731,18 @@
     "packs": [
       {
         "id": "0446",
-        "mrp": 0,
+        "mrp": 35,
         "price": 28,
         "wholesale": null,
         "image": "/products-import/0446.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?28 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12216,13 +12763,18 @@
     "packs": [
       {
         "id": "0447",
-        "mrp": 0,
+        "mrp": 90,
         "price": 72,
         "wholesale": null,
         "image": "/products-import/0447.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?72 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12243,13 +12795,18 @@
     "packs": [
       {
         "id": "0448",
-        "mrp": 0,
+        "mrp": 350,
         "price": 288,
         "wholesale": null,
         "image": "/products-import/0448.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?288 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12270,13 +12827,18 @@
     "packs": [
       {
         "id": "0449",
-        "mrp": 0,
+        "mrp": 120,
         "price": 96,
         "wholesale": null,
         "image": "/products-import/0449.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?96 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12488,13 +13050,18 @@
     "packs": [
       {
         "id": "0457",
-        "mrp": 0,
+        "mrp": 200,
         "price": 165,
         "wholesale": null,
         "image": "/products-import/0457.jpg",
         "packingText": "15PKT",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?165 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12600,13 +13167,18 @@
       {
         "id": "0461",
         "sizeLabel": "384PC",
-        "mrp": 0,
+        "mrp": 390,
         "price": 325,
         "wholesale": null,
         "image": "/products-import/0461.webp",
         "packingText": "384PC 10PKT",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?325 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12684,13 +13256,18 @@
       {
         "id": "0464",
         "sizeLabel": "250 g",
-        "mrp": 0,
+        "mrp": 100,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0464.webp",
         "packingText": "80PKT",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://aapkabazar.co/2949/pd/neha-rachni-mehandi-250-gm",
+          "label": "Aap Ka Bazar Neha Rachni Mehandi 250 gm; crossed list/MRP ?100.",
+          "note": "Exact 250 g product match; the listing shows ?100 as MRP and ?90 as selling price. Photo itself is labeled 250 gm."
+        }
       }
     ]
   },
@@ -12712,13 +13289,18 @@
       {
         "id": "0465",
         "sizeLabel": "500 g",
-        "mrp": 0,
+        "mrp": 195,
         "price": 120,
         "wholesale": null,
         "image": "/products-import/0465.jpg",
         "packingText": "40PKT",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://aapkabazar.co/2948/pd/neha-rachni-mehandi-500-gm",
+          "label": "Aap Ka Bazar Neha Rachni Mehandi 500 gm; crossed list/MRP ?195.",
+          "note": "Exact 500 g product match; listing shows ?195 as MRP and ?150 as selling price. Photo itself is labeled 500 gm."
+        }
       }
     ]
   },
@@ -12739,13 +13321,18 @@
     "packs": [
       {
         "id": "0466",
-        "mrp": 0,
+        "mrp": 170,
         "price": 135,
         "wholesale": null,
         "image": "/products-import/0466.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?135 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12766,13 +13353,18 @@
     "packs": [
       {
         "id": "0467",
-        "mrp": 0,
+        "mrp": 40,
         "price": 32,
         "wholesale": null,
         "image": "/products-import/0467.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?32 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12848,13 +13440,18 @@
       {
         "id": "0470",
         "sizeLabel": "60PC",
-        "mrp": 0,
+        "mrp": 55,
         "price": 42,
         "wholesale": null,
         "image": "/products-import/0470.png",
         "packingText": "60PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?42 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12929,13 +13526,18 @@
     "packs": [
       {
         "id": "0473",
-        "mrp": 0,
+        "mrp": 110,
         "price": 85,
         "wholesale": null,
         "image": "/products-import/0473.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?85 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -12983,13 +13585,18 @@
     "packs": [
       {
         "id": "0475",
-        "mrp": 0,
+        "mrp": 10,
         "price": 8,
         "wholesale": null,
         "image": "/products-import/0475.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?8 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -13010,13 +13617,18 @@
     "packs": [
       {
         "id": "0476",
-        "mrp": 0,
+        "mrp": 40,
         "price": 32,
         "wholesale": null,
         "image": "/products-import/0476.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?32 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -13038,13 +13650,18 @@
       {
         "id": "0477",
         "sizeLabel": "10PC",
-        "mrp": 0,
+        "mrp": 200,
         "price": 6.8,
         "wholesale": null,
         "image": "/products-import/0477.jpg",
         "packingText": "10PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.bigbasket.com/pd/40104459/nippo-battery-aa-gold-15v-3dg-10-pcs/",
+          "label": "BigBasket Nippo Gold AA 3DG 10 pcs",
+          "note": "Exact Nippo Gold AA, 3DG, 10-piece pack listing gives MRP ₹200. The supplied photo is the matching 10-cell blister. The catalogue selling rate remains flagged for unit review."
+        }
       }
     ]
   },
@@ -13093,13 +13710,18 @@
     "packs": [
       {
         "id": "0479",
-        "mrp": 0,
+        "mrp": 10,
         "price": 8.6,
         "wholesale": null,
         "image": "/products-import/0479.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://paytmmall.com/nirma-beauty-soap-75g-IN-NIRMA-BEAUTYVAIB1010255733DD495-pdp?discoverability=offline&src=consumer_list_5&svc=-1&visibility_origin=offline",
+          "label": "Paytm Mall Nirma Beauty Soap listing",
+          "note": "Matching Nirma Beauty Soap listing states MRP ₹10; supplied image matches the product name."
+        }
       }
     ]
   },
@@ -13666,13 +14288,18 @@
     "packs": [
       {
         "id": "0500",
-        "mrp": 0,
+        "mrp": 40,
         "price": 32,
         "wholesale": null,
         "image": "/products-import/0500.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?32 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -14024,13 +14651,18 @@
     "packs": [
       {
         "id": "0513",
-        "mrp": 0,
+        "mrp": 200,
         "price": 7.2,
         "wholesale": null,
         "image": "/products-import/0513.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.bigbasket.com/pb/panasonic/batteries/",
+          "label": "BigBasket Panasonic Carbon Zinc AA Gold Plus 10 pcs",
+          "note": "Panasonic brand catalogue lists the matching Gold Plus AA 10-piece pack at MRP ₹200; the supplied photo shows the 10-cell AA pack. The catalogue selling rate remains flagged for unit review."
+        }
       }
     ]
   },
@@ -14051,13 +14683,18 @@
     "packs": [
       {
         "id": "0514",
-        "mrp": 0,
+        "mrp": 200,
         "price": 5.8,
         "wholesale": null,
         "image": "/products-import/0514.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.bigbasket.com/pd/40217157/panasonic-carbon-zinc-aaa-battery-gold-plus-10-pcs/",
+          "label": "BigBasket Panasonic Gold Plus AAA 10 pcs",
+          "note": "Exact Panasonic Gold Plus AAA 10-piece blister listing gives MRP ₹200; the supplied photo shows a 10-cell AAA pack. The catalogue selling rate remains flagged for unit review."
+        }
       }
     ]
   },
@@ -14430,13 +15067,18 @@
     "packs": [
       {
         "id": "0528",
-        "mrp": 0,
+        "mrp": 200,
         "price": 165,
         "wholesale": null,
         "image": "/products-import/0528.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?165 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -14811,13 +15453,18 @@
     "packs": [
       {
         "id": "0542",
-        "mrp": 0,
+        "mrp": 60,
         "price": 13,
         "wholesale": null,
         "image": "/products-import/0542.png",
         "packingText": "60LADI",
         "labelRs": 1,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://budgetbazaar.online/product-tag/patanjali/",
+          "label": "Budget Bazaar Patanjali Shampoo 5ml ?1 pouch listing and supplied 60-ladi source description",
+          "note": "Source item explicitly identifies the ₹1 shampoo pouch and 60LADI strip; retailer listing confirms Patanjali Shampoo 5ml at ₹1 per pouch. Strip MRP = 60 x ₹1 = ₹60."
+        }
       }
     ]
   },
@@ -15221,13 +15868,18 @@
     "packs": [
       {
         "id": "0557",
-        "mrp": 0,
+        "mrp": 90,
         "price": 72,
         "wholesale": null,
         "image": "/products-import/0557.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?72 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -15819,13 +16471,18 @@
       {
         "id": "0579",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 340,
         "price": 280,
         "wholesale": null,
         "image": "/products-import/0579.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?280 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -15847,13 +16504,18 @@
       {
         "id": "0580",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 280,
         "price": 228,
         "wholesale": null,
         "image": "/products-import/0580.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?228 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -15875,13 +16537,18 @@
       {
         "id": "0581",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 220,
         "price": 180,
         "wholesale": null,
         "image": "/products-import/0581.png",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?180 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16483,13 +17150,18 @@
       {
         "id": "0603",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 45,
         "price": 36,
         "wholesale": null,
         "image": "/products-import/0603.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?36 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16510,13 +17182,18 @@
     "packs": [
       {
         "id": "0604",
-        "mrp": 0,
+        "mrp": 80,
         "price": 65,
         "wholesale": null,
         "image": "/products-import/0604.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?65 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16537,13 +17214,18 @@
     "packs": [
       {
         "id": "0605",
-        "mrp": 0,
+        "mrp": 130,
         "price": 105,
         "wholesale": null,
         "image": "/products-import/0605.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?105 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16564,13 +17246,18 @@
     "packs": [
       {
         "id": "0606",
-        "mrp": 0,
+        "mrp": 100,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0606.png",
         "packingText": "",
         "labelRs": 100,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on source label (?60 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16591,13 +17278,18 @@
     "packs": [
       {
         "id": "0607",
-        "mrp": 0,
+        "mrp": 150,
         "price": 85,
         "wholesale": null,
         "image": "/products-import/0607.png",
         "packingText": "",
         "labelRs": 150,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on source label (?85 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16618,13 +17310,18 @@
     "packs": [
       {
         "id": "0608",
-        "mrp": 0,
+        "mrp": 30,
         "price": 19,
         "wholesale": null,
         "image": "/products-import/0608.png",
         "packingText": "",
         "labelRs": 30,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on source label (?19 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16645,13 +17342,18 @@
     "packs": [
       {
         "id": "0609",
-        "mrp": 0,
+        "mrp": 40,
         "price": 25,
         "wholesale": null,
         "image": "/products-import/0609.png",
         "packingText": "",
         "labelRs": 40,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on source label (?25 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16672,13 +17374,18 @@
     "packs": [
       {
         "id": "0610",
-        "mrp": 0,
+        "mrp": 50,
         "price": 31,
         "wholesale": null,
         "image": "/products-import/0610.jpg",
         "packingText": "",
         "labelRs": 50,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on source label (?31 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16699,13 +17406,18 @@
     "packs": [
       {
         "id": "0611",
-        "mrp": 0,
+        "mrp": 90,
         "price": 73,
         "wholesale": null,
         "image": "/products-import/0611.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?73 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16726,13 +17438,18 @@
     "packs": [
       {
         "id": "0612",
-        "mrp": 0,
+        "mrp": 110,
         "price": 85,
         "wholesale": null,
         "image": "/products-import/0612.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?85 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16753,13 +17470,18 @@
     "packs": [
       {
         "id": "0613",
-        "mrp": 0,
+        "mrp": 130,
         "price": 105,
         "wholesale": null,
         "image": "/products-import/0613.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?105 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16837,13 +17559,18 @@
       {
         "id": "0616",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 120,
         "price": 96,
         "wholesale": null,
         "image": "/products-import/0616.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?96 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -16865,13 +17592,18 @@
       {
         "id": "0617",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 90,
         "price": 72,
         "wholesale": null,
         "image": "/products-import/0617.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?72 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -17713,13 +18445,18 @@
       {
         "id": "0648",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 75,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0648.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?60 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -17741,13 +18478,18 @@
       {
         "id": "0649",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 60,
         "price": 48,
         "wholesale": null,
         "image": "/products-import/0649.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?48 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -18123,13 +18865,18 @@
     "packs": [
       {
         "id": "0663",
-        "mrp": 0,
+        "mrp": 60,
         "price": 50,
         "wholesale": null,
         "image": "/products-import/0663.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?50 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -18397,13 +19144,18 @@
     "packs": [
       {
         "id": "0673",
-        "mrp": 0,
+        "mrp": 35,
         "price": 26,
         "wholesale": null,
         "image": "/products-import/0673.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?26 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -18451,13 +19203,18 @@
     "packs": [
       {
         "id": "0675",
-        "mrp": 0,
+        "mrp": 80,
         "price": 65,
         "wholesale": null,
         "image": "/products-import/0675.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?65 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -18479,13 +19236,18 @@
       {
         "id": "0676",
         "sizeLabel": "10PC",
-        "mrp": 0,
+        "mrp": 55,
         "price": 42,
         "wholesale": null,
         "image": "/products-import/0676.jpg",
         "packingText": "10PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?42 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -18672,13 +19434,19 @@
     "packs": [
       {
         "id": "0683",
-        "mrp": 0,
+        "mrp": 60,
         "price": 12.5,
         "wholesale": null,
         "image": "/products-import/0683.jpg",
-        "packingText": "60LADI",
+        "packingText": "60 sachets (ladi)",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://bbsaathi.bigbasket.com/pd/204668/sunsilk-shampoo-stunning-black-shine-6-ml-pouch/",
+          "label": "BigBasket Sunsilk Black Shine 6 ml sachet",
+          "note": "The exact pictured Black Shine single sachet is listed at MRP ₹1. BUSY item specifies a 60-ladi, so aggregate pack MRP is 60 x ₹1 = ₹60. The catalogue selling rate remains flagged for unit review."
+        },
+        "sizeLabel": "60 sachets"
       }
     ]
   },
@@ -18810,13 +19578,19 @@
     "packs": [
       {
         "id": "0688",
-        "mrp": 0,
+        "mrp": 60,
         "price": 12.5,
         "wholesale": null,
         "image": "/products-import/0688.jpg",
-        "packingText": "60LADI",
+        "packingText": "60 sachets (ladi)",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://meenacollection.in/product/sunsilk-pink-shampo-sachet/",
+          "label": "Meena Collection Sunsilk Pink sachet",
+          "note": "Exact Sunsilk Pink single sachet listing is ₹1 and BUSY item specifies a 60-ladi, giving aggregate pack MRP 60 x ₹1 = ₹60. The catalogue selling rate remains flagged for unit review."
+        },
+        "sizeLabel": "60 sachets"
       }
     ]
   },
@@ -18838,13 +19612,18 @@
       {
         "id": "0689",
         "sizeLabel": "20PC",
-        "mrp": 0,
+        "mrp": 180,
         "price": 150,
         "wholesale": null,
         "image": "/products-import/0689.png",
         "packingText": "20PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?150 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -19057,13 +19836,18 @@
       {
         "id": "0697",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 75,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0697.jpg",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?60 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -19609,13 +20393,18 @@
     "packs": [
       {
         "id": "0717",
-        "mrp": 0,
+        "mrp": 150,
         "price": 122,
         "wholesale": null,
         "image": "/products-import/0717.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?122 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -19747,13 +20536,18 @@
     "packs": [
       {
         "id": "0722",
-        "mrp": 0,
+        "mrp": 30,
         "price": 23,
         "wholesale": null,
         "image": "/products-import/0722.webp",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?23 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -19774,13 +20568,18 @@
     "packs": [
       {
         "id": "0723",
-        "mrp": 0,
+        "mrp": 220,
         "price": 180,
         "wholesale": null,
         "image": "/products-import/0723.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?180 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -19801,13 +20600,18 @@
     "packs": [
       {
         "id": "0724",
-        "mrp": 0,
+        "mrp": 130,
         "price": 108,
         "wholesale": null,
         "image": "/products-import/0724.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?108 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -19828,13 +20632,18 @@
     "packs": [
       {
         "id": "0725",
-        "mrp": 0,
+        "mrp": 650,
         "price": 530,
         "wholesale": null,
         "image": "/products-import/0725.jpg",
         "packingText": "6BOX",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?530 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -20354,13 +21163,18 @@
     "packs": [
       {
         "id": "0744",
-        "mrp": 0,
+        "mrp": 40,
         "price": 32,
         "wholesale": null,
         "image": "/products-import/0744.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?32 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -20381,13 +21195,18 @@
     "packs": [
       {
         "id": "0745",
-        "mrp": 0,
+        "mrp": 30,
         "price": 25,
         "wholesale": null,
         "image": "/products-import/0745.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?25 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -20408,13 +21227,18 @@
     "packs": [
       {
         "id": "0746",
-        "mrp": 0,
+        "mrp": 75,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0746.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?60 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -20435,13 +21259,18 @@
     "packs": [
       {
         "id": "0747",
-        "mrp": 0,
+        "mrp": 90,
         "price": 72,
         "wholesale": null,
         "image": "/products-import/0747.jpg",
         "packingText": "12LADI",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?72 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -20462,13 +21291,18 @@
     "packs": [
       {
         "id": "0748",
-        "mrp": 0,
+        "mrp": 65,
         "price": 51,
         "wholesale": null,
         "image": "/products-import/0748.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?51 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -20490,13 +21324,18 @@
       {
         "id": "0749",
         "sizeLabel": "24PC",
-        "mrp": 0,
+        "mrp": 80,
         "price": 65,
         "wholesale": null,
         "image": "/products-import/0749.png",
         "packingText": "24PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?65 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -20709,13 +21548,18 @@
     "packs": [
       {
         "id": "0757",
-        "mrp": 0,
+        "mrp": 30,
         "price": 24,
         "wholesale": null,
         "image": "/products-import/0757.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?24 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -20817,13 +21661,18 @@
     "packs": [
       {
         "id": "0761",
-        "mrp": 0,
+        "mrp": 55,
         "price": 42,
         "wholesale": null,
         "image": "/products-import/0761.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?42 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -20900,13 +21749,18 @@
     "packs": [
       {
         "id": "0764",
-        "mrp": 0,
+        "mrp": 35,
         "price": 27,
         "wholesale": null,
         "image": "/products-import/0764.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?27 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -21285,13 +22139,18 @@
     "packs": [
       {
         "id": "0778",
-        "mrp": 0,
+        "mrp": 15,
         "price": 12.5,
         "wholesale": null,
         "image": "/products-import/0778.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?12.5 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -21340,13 +22199,18 @@
     "packs": [
       {
         "id": "0780",
-        "mrp": 0,
+        "mrp": 45,
         "price": 35,
         "wholesale": null,
         "image": "/products-import/0780.png",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?35 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -21746,13 +22610,18 @@
       {
         "id": "0795",
         "sizeLabel": "12PC",
-        "mrp": 0,
+        "mrp": 20,
         "price": 15,
         "wholesale": null,
         "image": "/products-import/0795.png",
         "packingText": "12PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?15 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -21854,13 +22723,18 @@
     "packs": [
       {
         "id": "0799",
-        "mrp": 0,
+        "mrp": 20,
         "price": 14,
         "wholesale": null,
         "image": "/products-import/0799.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?14 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -22019,13 +22893,18 @@
     "packs": [
       {
         "id": "0805",
-        "mrp": 0,
+        "mrp": 60,
         "price": 49.5,
         "wholesale": null,
         "image": "/products-import/0805.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "url": "https://www.starquik.com/products/vim-dishwash-bar-tub-lemon-500-gm-sc-st18",
+          "label": "StarQuik Vim Lemon Tub Dishwash Bar",
+          "note": "Matching Vim Lemon tub listing gives 500 g pack MRP ₹60; the imported image shows the Vim lemon tub with free scrubber. This source is used for the pictured tub format."
+        }
       }
     ]
   },
@@ -22184,13 +23063,18 @@
     "packs": [
       {
         "id": "0811",
-        "mrp": 0,
+        "mrp": 140,
         "price": 110,
         "wholesale": null,
         "image": "/products-import/0811.jpg",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?110 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -22347,13 +23231,18 @@
       {
         "id": "0817",
         "sizeLabel": "160PC",
-        "mrp": 0,
+        "mrp": 120,
         "price": 100,
         "wholesale": null,
         "image": "/products-import/0817.png",
         "packingText": "160PC",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?100 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -22374,13 +23263,18 @@
     "packs": [
       {
         "id": "0818",
-        "mrp": 0,
+        "mrp": 100,
         "price": 82,
         "wholesale": null,
         "image": "/products-import/0818.webp",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?82 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
@@ -22401,13 +23295,18 @@
     "packs": [
       {
         "id": "0819",
-        "mrp": 0,
+        "mrp": 75,
         "price": 60,
         "wholesale": null,
         "image": "/products-import/0819.webp",
         "packingText": "",
         "labelRs": 0,
-        "unit": "PCS"
+        "unit": "PCS",
+        "mrpSource": {
+          "kind": "estimated",
+          "label": "Estimated MRP",
+          "note": "Unverified estimate based on selling rate plus 20%, rounded up (?60 selling rate). Confirm against package before treating as actual MRP."
+        }
       }
     ]
   },
