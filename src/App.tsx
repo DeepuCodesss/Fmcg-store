@@ -167,11 +167,11 @@ function ProductPhoto({ product, pack, className = '', compact = false, brandThu
 }
 
 type Page = 'home' | 'catalogue' | 'quick' | 'product' | 'admin'
-type Rate = 'retail' | 'wholesale'
+type Rate = 'wholesale'
 type Choice = { product: Product; pack: Pack; rate: Rate; quantity: number }
 type CartLine = Choice & { key: string }
 const cartKey = ({ product, pack, rate }: Choice) => `${product.id}-${pack.id}-${rate}`
-const selectedPrice = (pack: Pack, rate: Rate) => rate === 'wholesale' ? pack.wholesale : pack.price
+const selectedPrice = (pack: Pack, _rate: Rate) => pack.wholesale ?? pack.price
 const unitPrice = ({ pack, rate }: Choice) => selectedPrice(pack, rate) ?? 0
 const navItems = [{ page: 'home', label: 'Home', icon: 'home' }, { page: 'catalogue', label: 'Catalogue', icon: 'grid' }, { page: 'quick', label: 'Quick Order', icon: 'bolt' }] as const
 
@@ -293,10 +293,6 @@ function BrandBrowser({ onBrowse }: { onBrowse: (company: Company, option?: Bran
   </section>
 }
 
-function DemoBadge() {
-  return <span className="inline-flex shrink-0 items-center border border-[#cda695] px-2 py-1 text-[12px] leading-none font-semibold tracking-wide text-stamp">Demo prices</span>
-}
-
 function FilterSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (value: string) => void; options: { id: string; name: string }[] }) {
   return <label className="flex min-w-0 flex-col gap-1.5 text-sm font-bold text-brand"><span>{label}</span><select value={value} onChange={event => onChange(event.target.value)} className="min-h-11 w-full rounded-md border border-[#c5d2c7] bg-white px-2.5 font-semibold text-ink">{options.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}</select></label>
 }
@@ -322,10 +318,10 @@ function CatalogueProductRow({ item, pack, onOpen, change, quantity }: { item: P
     <div className="border-l-2 border-rule bg-paper px-2.5 py-2 text-sm md:border-l-0 md:bg-transparent md:p-0 lg:border-l lg:bg-paper lg:px-4 lg:py-3 xl:grid xl:grid-cols-[minmax(0,0.65fr)_minmax(0,1fr)] xl:items-center xl:gap-4">
       <p className="mb-1 font-semibold text-brand xl:mb-0">{packLabel(pack)}{item.source === 'drive' && <span className="font-normal text-muted xl:block"><span className="xl:hidden"> · </span>SKU {pack.id}</span>}</p>
       <dl className="grid grid-cols-3 gap-1 lg:gap-2">
-        {[{ name: 'MRP', value: pack.mrp }, { name: 'Retail', value: pack.price }, { name: 'Wholesale', value: pack.wholesale }].map(({ name, value }) => <div key={name} className="min-w-0"><dt className="text-muted">{name}</dt><dd className={`tabular-nums ${value === null ? 'text-muted' : 'font-bold text-brand'}`}>{value === null ? 'Not set' : money(value)}</dd></div>)}
+        {[{ name: 'MRP', value: pack.mrp }, { name: 'Rate', value: pack.wholesale ?? pack.price }].map(({ name, value }) => <div key={name} className="min-w-0"><dt className="text-muted">{name}</dt><dd className={`tabular-nums ${value === null ? 'text-muted' : 'font-bold text-brand'}`}>{value === null ? 'Not set' : money(value)}</dd></div>)}
       </dl>
     </div>
-    {pack.price !== null && <div className="flex items-center justify-between gap-2 md:col-span-2 md:justify-end"><div><span className="block text-sm font-semibold text-muted">{quantity ? 'Retail in cart' : 'Add at retail price'} · {packLabel(pack)}</span>{!item.source && <DemoBadge/>}</div><Stepper label={`${item.brand} ${item.name}, ${packLabel(pack)}`} value={quantity} min={0} change={change}/></div>}
+    {(pack.wholesale ?? pack.price) !== null && <div className="flex items-center justify-between gap-2 md:col-span-2 md:justify-end"><span className="block text-sm font-semibold text-muted">{quantity ? 'In cart' : 'Add to cart'} · {packLabel(pack)}</span><Stepper label={`${item.brand} ${item.name}, ${packLabel(pack)}`} value={quantity} min={0} change={change}/></div>}
   </article>
 }
 
@@ -340,7 +336,7 @@ export default function App() {
   const [visibleLimit, setVisibleLimit] = useState(pageSize)
   const [product, setProduct] = useState(products[0])
   const [pack, setPack] = useState(defaultPack(products[0]))
-  const [rate, setRate] = useState<Rate>('retail')
+  const [rate, setRate] = useState<Rate>('wholesale')
   const [quantity, setQuantity] = useState(1)
   const [draft, setDraft] = useState<Record<string, Choice>>({})
   const [quickPacks, setQuickPacks] = useState<Record<string, Pack>>({})
@@ -439,7 +435,7 @@ export default function App() {
     setBackPage(page)
     setProduct(item)
     setPack(selected)
-    setRate('retail')
+    setRate('wholesale')
     setQuantity(1)
     navigate('product')
   }
@@ -484,8 +480,8 @@ export default function App() {
   }
 
   function retailQuantity(item: Product, pack: Pack, quantity: number) {
-    if (pack.price === null) return
-    const choice = { product: item, pack, rate: 'retail', quantity } as const
+    if (pack.wholesale === null && pack.price === null) return
+    const choice = { product: item, pack, rate: 'wholesale', quantity } as const
     const key = cartKey(choice)
     setCart(previous => {
       const existing = previous.find(line => line.key === key)
@@ -564,7 +560,7 @@ export default function App() {
           {filterCount > 0 && <button onClick={() => changeFilters(emptyFilters)} className={lineButton}>Clear filters ({filterCount})</button>}
         </div>
         {filtered.length ? <div className="divide-y divide-rule border-y border-rule">{filtered.slice(0, visibleLimit).map(({ item, pack }) => {
-          const key = cartKey({ product: item, pack, rate: 'retail', quantity: 0 })
+          const key = cartKey({ product: item, pack, rate: 'wholesale', quantity: 0 })
           return <CatalogueProductRow key={item.id} item={item} pack={pack} onOpen={() => openProduct(item, pack)} quantity={cart.find(line => line.key === key)?.quantity ?? 0} change={quantity => retailQuantity(item, pack, quantity)}/>
         })}</div> : <div className="rounded-lg border border-rule bg-paper p-5"><p className="font-bold">No products match your search and filters.</p><button className={lineButton} onClick={() => catalogue()}>Clear search and filters</button></div>}
         {filtered.length > visibleLimit && <div className="mt-4 text-center"><button className={secondary} onClick={() => setVisibleLimit(previous => previous + pageSize)}>Show more products</button></div>}
@@ -577,8 +573,8 @@ export default function App() {
       </>}
 
       {page === 'quick' && <>
-        <div className="flex flex-wrap items-center justify-between gap-2"><h1 className={`${heading} text-brand sm:text-4xl`}>Quick wholesale order</h1><DemoBadge/></div>
-        <p className="mt-1 text-sm text-muted">Demo items only until store wholesale prices are confirmed.</p>
+        <h1 className={`${heading} text-brand sm:text-4xl`}>Quick wholesale order</h1>
+        <p className="mt-1 text-sm text-muted">Choose products and quantities to prepare your order.</p>
         <div className="mt-4 divide-y divide-rule border-y border-rule">
           {quickProducts.map(item => {
             const selected = quickPacks[item.id] ?? defaultPack(item)
@@ -603,7 +599,7 @@ export default function App() {
       </>}
 
       {page === 'product' && <>
-        <div className="mb-2 flex items-center justify-between gap-2"><button onClick={() => navigate(backPage)} className={lineButton}><Icon name="back" size={18}/>Back to {backPage === 'home' ? 'home' : 'catalogue'}</button>{!product.source && <DemoBadge/>}</div>
+        <div className="mb-2 flex items-center justify-between gap-2"><button onClick={() => navigate(backPage)} className={lineButton}><Icon name="back" size={18}/>Back to {backPage === 'home' ? 'home' : 'catalogue'}</button></div>
         <div className="grid gap-4 md:grid-cols-[0.88fr_1.12fr] md:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-12 xl:gap-16">
           <ProductPhoto product={product} pack={pack} className="h-44 border-y border-rule bg-white! sm:h-60 md:h-96 md:border lg:h-[420px] xl:h-[480px]"/>
           <section aria-labelledby="pack-title" className="lg:min-w-0 lg:max-w-[580px]">
@@ -618,13 +614,8 @@ export default function App() {
             {currentShades.some(Boolean) && <fieldset className="mt-4"><legend className="mb-2 font-display text-base font-extrabold">Choose shade</legend><div className="flex flex-wrap gap-2">{currentShades.map(shade => <button key={shade ?? 'unspecified'} aria-pressed={shade === pack.shade} onClick={() => { const option = sizePacks.find(option => option.shade === shade); if (option) setPack(option); setNotice('') }} className={`${secondary} ${shade === pack.shade ? 'border-brand! bg-sage ring-1 ring-inset ring-brand' : ''}`}>{shade ?? 'Shade not specified'}</button>)}</div></fieldset>}
             {samePackListings.length > 1 && <fieldset className="mt-4"><legend className="mb-2 font-display text-base font-extrabold">Choose SKU</legend><div className="flex flex-wrap gap-2">{samePackListings.map(option => <button key={option.id} aria-pressed={pack.id === option.id} onClick={() => { setPack(option); setNotice('') }} className={`${secondary} ${pack.id === option.id ? 'border-brand! bg-sage ring-1 ring-inset ring-brand' : ''}`}>{option.id}</button>)}</div></fieldset>}
             <fieldset className="mt-4">
-              <legend className="mb-2 text-base font-semibold">{pack.price === null && pack.wholesale === null ? 'Prices' : 'Choose price'}</legend>
-              <div className="grid grid-cols-2 gap-2">
-                {([{ id: 'retail', name: 'Retail selling price', value: pack.price }, { id: 'wholesale', name: 'Wholesale price', value: pack.wholesale }] as const).map(option => <label key={option.id} className={`flex items-start gap-2 rounded-md border p-2.5 text-sm sm:p-3 ${option.value !== null && rate === option.id ? 'cursor-pointer border-brand bg-sage ring-1 ring-inset ring-brand' : 'border-rule'}`}>
-                  {option.value !== null && <input type="radio" name="price" checked={rate === option.id} onChange={() => { setRate(option.id); setNotice('') }} className="mt-0.5 size-4 shrink-0 accent-brand"/>}
-                  <span><span className="block leading-tight font-bold">{option.name}</span><strong className={option.value === null ? 'mt-1 block text-sm text-muted' : 'mt-1 block text-xl tracking-tight text-brand'}>{priceLabel(option.value)}{option.value !== null && <span className="text-sm font-normal text-muted"> / pack</span>}</strong></span>
-                </label>)}
-              </div>
+              <legend className="mb-2 text-base font-semibold">Price</legend>
+              <p className="text-xl font-bold text-brand">Rate: {priceLabel(pack.wholesale ?? pack.price)}{(pack.wholesale ?? pack.price) !== null && <span className="text-sm font-normal text-muted"> / pack</span>}</p>
               <p className="mt-2 text-sm text-muted">MRP: {priceLabel(pack.mrp)}{pack.mrp !== null && ' per pack'}</p>
               {pack.referencePrice && <p className="mt-1 text-sm text-muted">{pack.referencePrice.label}: {money(pack.referencePrice.amount)} (from the supplied filename)</p>}
             </fieldset>
