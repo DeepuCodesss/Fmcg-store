@@ -189,8 +189,27 @@ app.post('/api/admin/products', auth, async (req, res) => {
 app.put('/api/admin/products/:id', auth, async (req, res) => { const result = await pool.query('UPDATE products SET packs = $1, updated_at = now() WHERE id = $2 RETURNING *', [JSON.stringify(req.body.packs), req.params.id]); res.json(result.rows[0] ?? null) })
 app.put('/api/admin/products', auth, async (req, res) => {
   const items = Array.isArray(req.body) ? req.body : []
+  if (!items.length || items.length > 5000 || items.some(item => !item || typeof item.id !== 'string' || !item.id || typeof item.name !== 'string' || !Array.isArray(item.packs) || !['published', 'draft'].includes(item.status ?? 'published'))) {
+    return res.status(400).json({ error: 'The catalogue update is empty or contains an invalid product.' })
+  }
   const client = await pool.connect()
-  try { await client.query('BEGIN'); for (const item of items) await client.query('INSERT INTO products (id,name,brand,category,packs,status,metadata) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,brand=EXCLUDED.brand,category=EXCLUDED.category,packs=EXCLUDED.packs,status=EXCLUDED.status,metadata=EXCLUDED.metadata,updated_at=now()', [item.id,item.name,item.brand,item.category,JSON.stringify(item.packs),item.status ?? 'draft',JSON.stringify({serial:item.serial,excelRow:item.excelRow,photoStatus:item.photoStatus,photoNote:item.photoNote,originalItem:item.originalItem,priceCheck:item.priceCheck,featured:item.featured,description:item.description,manual:String(item.id).startsWith('manual-')})]); await client.query('COMMIT'); res.json({ saved: items.length }) } catch (error) { await client.query('ROLLBACK'); res.status(500).json({ error: 'Could not save products' }) } finally { client.release() }
+  try {
+    await client.query('BEGIN')
+    for (const item of items) {
+      await client.query(
+        'INSERT INTO products (id,name,brand,category,packs,status,metadata) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,brand=EXCLUDED.brand,category=EXCLUDED.category,packs=EXCLUDED.packs,status=EXCLUDED.status,metadata=EXCLUDED.metadata,updated_at=now()',
+        [item.id, item.name.trim(), item.brand, item.category, JSON.stringify(item.packs), item.status ?? 'published', JSON.stringify({ serial: item.serial, excelRow: item.excelRow, photoStatus: item.photoStatus, photoNote: item.photoNote, originalItem: item.originalItem, priceCheck: item.priceCheck, featured: item.featured, description: item.description, manual: String(item.id).startsWith('manual-') })]
+      )
+    }
+    await client.query('COMMIT')
+    res.json({ saved: items.length })
+  } catch (error) {
+    await client.query('ROLLBACK')
+    console.error('Catalogue save failed:', error)
+    res.status(500).json({ error: 'Could not save products. No catalogue changes were committed.' })
+  } finally {
+    client.release()
+  }
 })
 
 ensureSchema().then(() => app.listen(port, () => console.log(`API listening on ${port}`))).catch(error => { console.error(error); process.exit(1) })
