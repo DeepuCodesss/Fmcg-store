@@ -74,7 +74,7 @@ type BrandOption = { id: string; name: string; item: Product; pack: Pack }
 const units: { id: Unit; name: string }[] = [{ id: 'g', name: 'Grams (g)' }, { id: 'kg', name: 'Kilograms (kg)' }, { id: 'ml', name: 'Millilitres (ml)' }, { id: 'L', name: 'Litres (L)' }, { id: 'pieces', name: 'Pieces' }]
 type Filters = { category: Category | 'all'; company: Company | 'all'; brand: string; range: PitaaraRange | 'all'; unit: Unit | 'all' }
 const emptyFilters: Filters = { category: 'all', company: 'all', brand: 'all', range: 'all', unit: 'all' }
-const money = (value: number) => `â‚¹${value.toLocaleString('en-IN')}`
+const money = (value: number) => `₹${value.toLocaleString('en-IN')}`
 const priceLabel = (value: number | null) => value === null || value <= 0 ? 'Unconfirmed' : money(value)
 const defaultPack = (product: Product) => product.packs.find(pack => pack.id === product.featured) ?? product.packs[0]
 const packSize = ({ amount, unit, sizeLabel }: Pack) => sizeLabel ?? (amount && unit && unit !== 'pieces' ? `${amount} ${unit}` : '')
