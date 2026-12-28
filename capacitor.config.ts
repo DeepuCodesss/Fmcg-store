@@ -1,8 +1,8 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+﻿import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.fmcg.store',
-  appName: 'NrWholesale',
+  appName: 'NR Wholesale',
   webDir: 'dist',
   server: {
     url: 'https://nrwholesale.onrender.com',
@@ -11,3 +11,4 @@ const config: CapacitorConfig = {
 };
 
 export default config;
+

@@ -6,13 +6,13 @@
   --font-display: 'Source Serif 4', Georgia, serif;
   --color-ink: #252820;
   --color-muted: #55584a;
-  --color-brand: #233e31;
+  --color-brand: #111111;
   --color-rule: #dedbcf;
   --color-paper: #f6f2e8;
-  --color-sage: #eeefe6;
+  --color-sage: #f4ecdf;
   --color-stock: #fffdf8;
-  --color-stamp: #873d2e;
-  --color-brass: #edc78d;
+  --color-stamp: #c45500;
+  --color-brass: #ff8500;
 }
 
 @layer base {
