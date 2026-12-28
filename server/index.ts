@@ -194,19 +194,27 @@ app.put('/api/admin/products', auth, async (req, res) => {
   }
   const client = await pool.connect()
   try {
-    await client.query('BEGIN')
-    for (const item of items) {
-      await client.query(
-        'INSERT INTO products (id,name,brand,category,packs,status,metadata) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,brand=EXCLUDED.brand,category=EXCLUDED.category,packs=EXCLUDED.packs,status=EXCLUDED.status,metadata=EXCLUDED.metadata,updated_at=now()',
-        [item.id, item.name.trim(), item.brand, item.category, JSON.stringify(item.packs), item.status ?? 'published', JSON.stringify({ serial: item.serial, excelRow: item.excelRow, photoStatus: item.photoStatus, photoNote: item.photoNote, originalItem: item.originalItem, priceCheck: item.priceCheck, featured: item.featured, description: item.description, manual: String(item.id).startsWith('manual-') })]
-      )
-    }
-    await client.query('COMMIT')
-    res.json({ saved: items.length })
+    const rows = items.map(item => ({
+      id: item.id,
+      name: item.name.trim(),
+      brand: item.brand,
+      category: item.category,
+      packs: item.packs,
+      status: item.status ?? 'published',
+      metadata: { serial: item.serial, excelRow: item.excelRow, photoStatus: item.photoStatus, photoNote: item.photoNote, originalItem: item.originalItem, priceCheck: item.priceCheck, featured: item.featured, description: item.description, manual: String(item.id).startsWith('manual-') }
+    }))
+    const result = await client.query(
+      `INSERT INTO products (id, name, brand, category, packs, status, metadata)
+       SELECT id, name, brand, category, packs, status, metadata
+       FROM jsonb_to_recordset($1::jsonb) AS row_data(id text, name text, brand text, category text, packs jsonb, status text, metadata jsonb)
+       ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, brand=EXCLUDED.brand, category=EXCLUDED.category, packs=EXCLUDED.packs, status=EXCLUDED.status, metadata=EXCLUDED.metadata, updated_at=now()
+       RETURNING id, name, brand, category, packs, status, metadata`,
+      [JSON.stringify(rows)]
+    )
+    res.json({ saved: result.rowCount, products: result.rows.map(item => ({ ...item, featured: item.metadata?.featured ?? item.packs?.[0]?.id, description: item.metadata?.description ?? '', source: item.metadata?.source, excelRow: item.metadata?.excelRow, photoStatus: item.metadata?.photoStatus, photoNote: item.metadata?.photoNote, originalItem: item.metadata?.originalItem, priceCheck: item.metadata?.priceCheck })) })
   } catch (error) {
-    await client.query('ROLLBACK')
     console.error('Catalogue save failed:', error)
-    res.status(500).json({ error: 'Could not save products. No catalogue changes were committed.' })
+    res.status(500).json({ error: 'Could not save products.' })
   } finally {
     client.release()
   }

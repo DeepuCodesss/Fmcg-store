@@ -279,9 +279,8 @@ function AdminPanel({ token }: { token: string }) {
       const body = await response.json().catch(() => null)
       if (!response.ok) throw new Error(body?.error ?? `Save failed (${response.status})`)
       if (body?.saved !== changedProducts.length) throw new Error(`Only ${body?.saved ?? 0} of ${changedProducts.length} changed products were saved.`)
-      const verifyResponse = await fetch(`${API_URL}/api/admin/products`, { headers: { Authorization: `Bearer ${token}` } })
-      const verified = await verifyResponse.json().catch(() => null)
-      if (!verifyResponse.ok || !Array.isArray(verified)) throw new Error('Save was sent, but the server could not return the saved products for verification. Refresh and check the database before retrying.')
+      const verified = body.products
+      if (!Array.isArray(verified) || verified.length !== changedProducts.length) throw new Error('The server saved the request but did not confirm every changed product.')
       const verifiedById = new Map<string, Product>(verified.map((item: Product) => [item.id, item]))
       const mismatch = changedProducts.find(item => {
         const persisted = verifiedById.get(item.id)
