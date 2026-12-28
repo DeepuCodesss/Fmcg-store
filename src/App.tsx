@@ -79,7 +79,8 @@ const packSize = ({ amount, unit, sizeLabel }: Pack) => sizeLabel ?? (amount && 
 const packLabel = (pack: Pack) => pack.shade ? `${packSize(pack)} · ${pack.shade}` : packSize(pack)
 const fold = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const normalisePackSearch = (value: string) => fold(value).replace(/(\d)\s*(kg|ml|g|l)\b/g, '$1 $2')
-const companyOf = (item: Product): Company => item.brand.toLowerCase() === 'pitaara' ? 'pitaara' : /^(hul|hindustan unilever)/i.test(item.brand) || item.source === 'drive' ? 'hul' : 'other'
+const hulBrands = new Set(['Active','BRU','Brooke','Cinthol','Clear','Closeup','Comfort','Dove','Fair','Glow','Hamam','Harpic','Lakme','Lifebuoy','Liril','Lizol','Lux','Pepsodent','Pond\'s','Ponds','Rin','Sunsilk','Surf','TRESemme','Vaseline','Vim','Wheel','Clinic','Indulekha','Love Beauty & Planet','Simple','Pears','Domex','Knorr','Kissan','Lipton'])
+const companyOf = (item: Product): Company => item.brand.toLowerCase() === 'pitaara' ? 'pitaara' : (item.source === 'drive' || hulBrands.has(item.brand)) ? 'hul' : 'other'
 
 function packSizes(item: Product) {
   const order = { g: 0, kg: 0, ml: 1, L: 1, pieces: 2 }
