@@ -1,4 +1,4 @@
-name: Build Android APK
+﻿name: Build NR Wholesale Android APKs
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 jobs:
-  build-apk:
+  build-apks:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -19,16 +19,25 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
-      - name: Build web assets
+      - name: Install and build web assets
         run: npm ci && npm run build
-      - name: Sync Capacitor Android project
+      - name: Sync customer app
         run: npx cap sync android
-      - name: Build debug APK
+      - name: Build customer APK
         working-directory: android
-        run: |
-          gradle assembleDebug --no-daemon
-      - name: Upload APK
+        run: gradle assembleCustomerDebug --no-daemon
+      - name: Upload customer APK
         uses: actions/upload-artifact@v4
         with:
-          name: nanu-ram-anu-kumar-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: nr-wholesale-customer-apk
+          path: android/app/build/outputs/apk/customer/debug/app-customer-debug.apk
+      - name: Sync admin app
+        run: cp capacitor.admin.config.ts capacitor.config.ts && npx cap sync android
+      - name: Build admin APK
+        working-directory: android
+        run: gradle assembleAdminDebug --no-daemon
+      - name: Upload admin APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nr-wholesale-admin-apk
+          path: android/app/build/outputs/apk/admin/debug/app-admin-debug.apk

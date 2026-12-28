@@ -489,6 +489,7 @@ export default function App() {
   const [profileSaving, setProfileSaving] = useState(false)
   const [profileMessage, setProfileMessage] = useState('')
   const [, refreshCatalogue] = useState(0)
+  const [catalogueReady, setCatalogueReady] = useState(false)
   const cartDialog = useRef<HTMLDialogElement>(null)
   const filterDialog = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
@@ -501,12 +502,13 @@ export default function App() {
     const loadCatalogue = async () => {
       try {
         const response = await fetch(`${API_URL}/api/products`, { cache: 'no-store' })
-        if (!response.ok) return
+        if (!response.ok) { setCatalogueReady(true); return }
         const remote = await response.json() as Product[]
         if (!active || !Array.isArray(remote)) return
         syncRemoteCatalogue(remote, true)
         refreshCatalogue(value => value + 1)
-      } catch { /* Keep the bundled catalogue available while the API is offline. */ }
+        setCatalogueReady(true)
+      } catch { setCatalogueReady(true) /* Keep the bundled catalogue available while the API is offline. */ }
     }
     void loadCatalogue()
     const timer = window.setInterval(() => { void loadCatalogue() }, 5000)
@@ -655,6 +657,7 @@ export default function App() {
   const activeNav = page === 'product' ? backPage : page
 
   return <>
+    {!catalogueReady && <div className="fixed inset-0 z-50 grid place-items-center bg-stock px-5 text-center"><div><img src="/branding/nr-wholesale.png" alt="NR Wholesale" className="mx-auto mb-4 w-56 rounded bg-black p-2"/><p className="font-semibold text-brand">Loading current catalogue and prices…</p></div></div>}
     <header className="border-b-2 border-[#ff8000] bg-[#050505] text-white">
       <div className="mx-auto flex min-h-[70px] max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:min-h-[76px] sm:px-8 lg:min-h-[82px] lg:max-w-[1328px] lg:px-10 xl:px-12">
         <button onClick={() => navigate('home')} aria-label="NR Wholesale home" className="flex min-h-11 min-w-0 items-center text-left"><img src="/branding/nr-wholesale.png" alt="NR Wholesale" className="h-auto w-[176px] sm:w-[238px]" /></button>
