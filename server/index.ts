@@ -140,7 +140,7 @@ app.post('/api/orders', async (req, res) => {
     const found = await pool.query("SELECT id, name, brand, packs FROM products WHERE id = $1 AND status = 'published'", [productId])
     const product = found.rows[0]
     const pack = product?.packs?.find((entry: any) => String(entry.id) === packId)
-    const price = Number(pack?.wholesale ?? pack?.price)
+    const price = Number(pack?.price)
     if (!product || !pack || !Number.isFinite(price) || price <= 0) return res.status(409).json({ error: 'A product is no longer available at the listed price. Refresh the catalogue and try again.' })
     const lineTotal = Math.round(price * quantity * 100) / 100
     items.push({ productId, packId, product: `${product.brand} ${product.name}`, pack: String(pack.sizeLabel || pack.packingText || 'Pack'), rate: 'wholesale', quantity, price, lineTotal })

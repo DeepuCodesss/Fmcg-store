@@ -229,7 +229,8 @@ type Rate = 'wholesale'
 type Choice = { product: Product; pack: Pack; rate: Rate; quantity: number }
 type CartLine = Choice & { key: string }
 const cartKey = ({ product, pack, rate }: Choice) => `${product.id}-${pack.id}-${rate}`
-const selectedPrice = (pack: Pack, _rate: Rate) => pack.wholesale ?? pack.price
+// The admin's Rate field is the single customer-facing selling price.
+const selectedPrice = (pack: Pack, _rate: Rate) => pack.price
 const unitPrice = ({ pack, rate }: Choice) => selectedPrice(pack, rate) ?? 0
 const navItems = [{ page: 'home', label: 'Home', icon: 'home' }, { page: 'catalogue', label: 'Catalogue', icon: 'grid' }, { page: 'profile', label: 'Profile', icon: 'user' }] as const
 
@@ -494,10 +495,21 @@ export default function App() {
   const lastPage = useRef<Page>('home')
 
   useEffect(() => {
-    fetch(`${API_URL}/api/products`).then(response => response.ok ? response.json() : []).then((remote: Product[]) => {
-      syncRemoteCatalogue(remote)
-      refreshCatalogue(value => value + 1)
-    }).catch(() => undefined)
+    let active = true
+    const loadCatalogue = async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/products`, { cache: 'no-store' })
+        if (!response.ok) return
+        const remote = await response.json() as Product[]
+        if (!active || !Array.isArray(remote)) return
+        syncRemoteCatalogue(remote)
+        refreshCatalogue(value => value + 1)
+      } catch { /* Keep the bundled catalogue available while the API is offline. */ }
+    }
+    void loadCatalogue()
+    const timer = window.setInterval(() => { void loadCatalogue() }, 30000)
+    window.addEventListener('focus', loadCatalogue)
+    return () => { active = false; window.clearInterval(timer); window.removeEventListener('focus', loadCatalogue) }
   }, [])
 
   useEffect(() => { try { localStorage.setItem('nr-wholesale-customer-profile', JSON.stringify(customer)) } catch { /* The checkout remains usable if browser storage is unavailable. */ } }, [customer])
