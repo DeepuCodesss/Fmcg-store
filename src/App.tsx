@@ -74,11 +74,11 @@ type BrandOption = { id: string; name: string; item: Product; pack: Pack }
 const units: { id: Unit; name: string }[] = [{ id: 'g', name: 'Grams (g)' }, { id: 'kg', name: 'Kilograms (kg)' }, { id: 'ml', name: 'Millilitres (ml)' }, { id: 'L', name: 'Litres (L)' }, { id: 'pieces', name: 'Pieces' }]
 type Filters = { category: Category | 'all'; company: Company | 'all'; brand: string; range: PitaaraRange | 'all'; unit: Unit | 'all' }
 const emptyFilters: Filters = { category: 'all', company: 'all', brand: 'all', range: 'all', unit: 'all' }
-const money = (value: number) => `₹${value.toLocaleString('en-IN')}`
+const money = (value: number) => `â‚¹${value.toLocaleString('en-IN')}`
 const priceLabel = (value: number | null) => value === null || value <= 0 ? 'Unconfirmed' : money(value)
 const defaultPack = (product: Product) => product.packs.find(pack => pack.id === product.featured) ?? product.packs[0]
 const packSize = ({ amount, unit, sizeLabel }: Pack) => sizeLabel ?? (amount && unit && unit !== 'pieces' ? `${amount} ${unit}` : '')
-const packLabel = (pack: Pack) => pack.shade ? `${packSize(pack)} · ${pack.shade}` : packSize(pack)
+const packLabel = (pack: Pack) => pack.shade ? `${packSize(pack)} Â· ${pack.shade}` : packSize(pack)
 const fold = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const normalisePackSearch = (value: string) => fold(value).replace(/(\d)\s*(kg|ml|g|l)\b/g, '$1 $2')
 const hulBrands = new Set(['Active','BRU','Brooke','Cinthol','Clear','Closeup','Comfort','Dove','Fair','Glow','Hamam','Harpic','Lakme','Lifebuoy','Liril','Lizol','Lux','Pepsodent','Pond\'s','Ponds','Rin','Sunsilk','Surf','TRESemme','Vaseline','Vim','Wheel','Clinic','Indulekha','Love Beauty & Planet','Simple','Pears','Domex','Knorr','Kissan','Lipton'])
@@ -91,7 +91,7 @@ function packSizes(item: Product) {
     const aGroup = a.unit ? order[a.unit] : 3
     const bGroup = b.unit ? order[b.unit] : 3
     const total = (size: string, pack: Pack) => {
-      const multiplier = Number(/^(\d+)\s*[×x]\s*/.exec(size)?.[1] ?? 1)
+      const multiplier = Number(/^(\d+)\s*[Ã—x]\s*/.exec(size)?.[1] ?? 1)
       return (pack.amount ?? 0) * (pack.unit === 'kg' || pack.unit === 'L' ? 1000 : 1) * multiplier
     }
     return aGroup - bGroup || total(aSize, a) - total(bSize, b) || aSize.localeCompare(bSize, 'en-IN', { numeric: true })
@@ -103,7 +103,7 @@ const sizesByProduct = new Map(products.map(item => [item.id, packSizes(item)]))
 function pitaaraRangeOf(item: Product, pack: Pack): PitaaraRange {
   if (/^Chipseez\b/i.test(item.name)) return 'chipseez'
   if (/^Masteez\b/i.test(item.name)) return 'masteez'
-  // P0001–P0032 retain the Namkeen, Chipseez and Mithaas folders from the photo import.
+  // P0001â€“P0032 retain the Namkeen, Chipseez and Mithaas folders from the photo import.
   const number = Number(/^P(\d+)$/.exec(pack.id)?.[1])
   if (number <= 23) return 'namkeen'
   if (number <= 26) return 'chipseez'
@@ -148,7 +148,6 @@ const variants = products.flatMap(item => {
   })
 }).sort((a, b) => Number(Boolean(b.item.source)) - Number(Boolean(a.item.source))
   || Number(Boolean(b.item.source && b.pack.image)) - Number(Boolean(a.item.source && a.pack.image)))
-const quickProducts = products.filter(item => item.packs.some(pack => pack.wholesale !== null))
 const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-brand px-4 text-sm font-semibold text-white hover:bg-[#314f40] disabled:cursor-not-allowed disabled:bg-sage disabled:text-muted'
 const secondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[#c6c8b9] bg-stock px-4 text-sm font-semibold text-brand hover:bg-sage'
 const lineButton = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline underline-offset-4'
@@ -168,14 +167,16 @@ function ProductPhoto({ product, pack, className = '', compact = false, brandThu
   </div>
 }
 
-type Page = 'home' | 'catalogue' | 'quick' | 'product' | 'admin'
+type Page = 'home' | 'catalogue' | 'product' | 'admin'
 type Rate = 'wholesale'
 type Choice = { product: Product; pack: Pack; rate: Rate; quantity: number }
 type CartLine = Choice & { key: string }
 const cartKey = ({ product, pack, rate }: Choice) => `${product.id}-${pack.id}-${rate}`
 const selectedPrice = (pack: Pack, _rate: Rate) => pack.wholesale ?? pack.price
 const unitPrice = ({ pack, rate }: Choice) => selectedPrice(pack, rate) ?? 0
-const navItems = [{ page: 'home', label: 'Home', icon: 'home' }, { page: 'catalogue', label: 'Catalogue', icon: 'grid' }, { page: 'quick', label: 'Quick Order', icon: 'bolt' }] as const
+const navItems = [{ page: 'home', label: 'Home', icon: 'home' }, { page: 'catalogue', label: 'Catalogue', icon: 'grid' }] as const
+
+type AdminOrder = { id: string; customer_name: string; phone: string; address: string; items: { product: string; pack: string; quantity: number; price: number; lineTotal?: number }[]; total: number; status: string; payment_method?: string; created_at: string }
 
 function AdminPanel({ token }: { token: string }) {
   const [tab, setTab] = useState<'products' | 'orders'>('products')
@@ -183,8 +184,10 @@ function AdminPanel({ token }: { token: string }) {
   const [searchTerm, setSearchTerm] = useState('')
   const [saved, setSaved] = useState(false)
   const [saveError, setSaveError] = useState('')
-  const [orders, setOrders] = useState<{ id: string; customer_name: string; total: number; status: string }[]>([])
-  useEffect(() => { fetch(`${API_URL}/api/admin/orders`, { headers: { Authorization: `Bearer ${token}` } }).then(response => response.ok ? response.json() : []).then(setOrders).catch(() => setOrders([])); fetch(`${API_URL}/api/admin/products`, {headers:{Authorization:`Bearer ${token}`}}).then(r=>r.ok?r.json():null).then(data=>{if(data)setCatalogue(data)}).catch(()=>{}) }, [token])
+  const [orders, setOrders] = useState<AdminOrder[]>([])
+  const [orderError, setOrderError] = useState('')
+  async function refreshOrders() { try { const response = await fetch(`${API_URL}/api/admin/orders`, { headers: { Authorization: `Bearer ${token}` } }); if (!response.ok) throw new Error('Could not load orders'); setOrders(await response.json()); setOrderError('') } catch { setOrderError('Orders could not be loaded. Check the backend connection and refresh.') } }
+  useEffect(() => { void refreshOrders(); const timer = window.setInterval(() => { void refreshOrders() }, 15000); fetch(`${API_URL}/api/admin/products`, {headers:{Authorization:`Bearer ${token}`}}).then(r=>r.ok?r.json():null).then(data=>{if(data)setCatalogue(data)}).catch(()=>{}); return () => window.clearInterval(timer) }, [token])
   const [reviewFilter,setReviewFilter]=useState<'all'|'draft'|'published'>('all')
   const visible = catalogue.filter(item => (reviewFilter==='all'||(item.status??'draft')===reviewFilter) && `${item.brand} ${item.name}`.toLowerCase().includes(searchTerm.toLowerCase())).slice(0, 832)
   function updatePack(productId: string, packId: string, field: 'mrp' | 'price' | 'wholesale', value: string) {
@@ -200,7 +203,7 @@ function AdminPanel({ token }: { token: string }) {
   }
   return <section className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 lg:px-10 xl:px-12">
     <div className="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4"><div><p className="text-sm font-semibold uppercase tracking-[0.12em] text-stamp">Admin workspace</p><h1 className={`${heading} text-brand`}>NFwholesale</h1><p className="mt-1 text-sm text-muted">Manage prices and customer orders.</p></div><button className={secondary} onClick={() => setTab(tab === 'products' ? 'orders' : 'products')}>{tab === 'products' ? 'View orders' : 'Manage products'}</button></div>
-    {tab === 'orders' ? <div className="mt-5"><h2 className={sectionHeading}>Customer orders</h2>{orders.length ? <div className="mt-3 divide-y divide-rule border-y border-rule">{orders.map(order => <article key={order.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><strong>{order.id}</strong><p className="text-sm text-muted">{order.customer_name}</p></div><span className="font-bold text-brand">{money(order.total)}</span><span className="rounded bg-sage px-2 py-1 text-sm font-semibold">{order.status}</span></article>)}</div> : <div className="mt-3 rounded-md border border-rule bg-paper p-5 text-sm text-muted">No orders yet. Place a customer order to see it here.</div>}</div> : <><div className="mt-5 flex flex-wrap items-center justify-between gap-3"><h2 className={sectionHeading}>Catalogue · {catalogue.length}</h2><button className={primary} onClick={saveCatalogue}>{saved ? 'Saved to database' : 'Save catalogue changes'}</button></div>{saveError && <p role="alert" className="mt-2 text-sm font-semibold text-red-700">{saveError}</p>}<div className="mt-3 flex flex-wrap gap-2"><input className="min-h-11 min-w-48 flex-1 rounded-md border border-[#c5d2c7] px-3" placeholder="Search products" value={searchTerm} onChange={event => setSearchTerm(event.target.value)}/>{(['all','draft','published'] as const).map(status=><button key={status} className={reviewFilter===status?primary:secondary} onClick={()=>setReviewFilter(status)}>{status==='all'?'All':status==='draft'?'Needs review':'Published'}</button>)}</div><div className="mt-3 divide-y divide-rule border-y border-rule">{visible.map(item => <article key={item.id} className="grid gap-3 py-4 sm:grid-cols-[88px_1fr]"><img src={item.packs[0]?.image} alt="" loading="lazy" className="h-24 w-22 rounded bg-white object-contain"/><div><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-sm font-medium text-stamp">{item.brand} · Serial {item.id}</p><input aria-label="Product name" value={item.name} onChange={e=>setCatalogue(c=>c.map(p=>p.id===item.id?{...p,name:e.target.value}:p))} className="min-h-10 w-full border-b border-rule font-semibold text-brand"/><p className="text-xs text-muted">{item.photoStatus} {item.photoNote}</p>{item.packs[0]?.mrpSource && <p className={`mt-1 text-xs ${item.packs[0].mrpSource.kind === 'estimated' ? 'font-semibold text-amber-800' : 'text-muted'}`}>{item.packs[0].mrpSource.kind === 'estimated' ? 'Estimated MRP | ' : 'MRP source | '}{item.packs[0].mrpSource.url ? <a href={item.packs[0].mrpSource.url} target="_blank" rel="noreferrer" className="underline">{item.packs[0].mrpSource.label}</a> : item.packs[0].mrpSource.label} | {item.packs[0].mrpSource.note}</p>}</div><button className={item.status==='published'?secondary:primary} onClick={()=>setCatalogue(c=>c.map(p=>p.id===item.id?{...p,status:p.status==='published'?'draft':'published'}:p))}>{item.status==='published'?'Unpublish':'Publish'}</button></div><div className="mt-2 grid grid-cols-3 gap-2">{(['mrp','price'] as const).map(f=><label key={f} className="text-xs font-bold uppercase text-muted">{f==='price'?'Selling price':f}<input type="number" min="0" step="0.01" value={item.packs[0]?.[f]??''} onChange={e=>updatePack(item.id,item.packs[0].id,f,e.target.value)} className="mt-1 min-h-10 w-full rounded border border-rule px-2 text-sm text-brand"/></label>)}<span className="self-end text-sm text-muted">{item.packs[0]?.sizeLabel||'Pack unspecified'} {item.packs[0]?.packingText||''}</span></div></div></article>)}</div></>}
+    {tab === 'orders' ? <div className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className={sectionHeading}>Customer orders</h2><button className={secondary} onClick={() => { void refreshOrders() }}>Refresh orders</button></div>{orderError && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{orderError}</p>}{orders.length ? <div className="mt-3 divide-y divide-rule border-y border-rule">{orders.map(order => <article key={order.id} className="grid gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_auto]"><div><div className="flex flex-wrap items-center gap-x-3 gap-y-1"><strong>Order {order.id}</strong><span className="text-sm text-muted">{new Date(order.created_at).toLocaleString()}</span></div><p className="mt-1 font-semibold">{order.customer_name}</p><p className="text-sm text-muted">Phone: <a className="underline" href={`tel:${order.phone}`}>{order.phone}</a></p><p className="text-sm text-muted">Delivery address: {order.address}</p><p className="mt-1 text-xs font-semibold uppercase text-stamp">Payment: {order.payment_method === 'cash_on_delivery' || !order.payment_method ? 'Cash on delivery' : order.payment_method}</p><ul className="mt-2 divide-y divide-rule rounded border border-rule bg-paper px-3">{(order.items ?? []).map((line, index) => <li key={`${order.id}-${index}`} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-2 text-sm"><span>{line.product} - {line.pack} x {line.quantity}</span><span>{money(line.lineTotal ?? line.price * line.quantity)} ({money(line.price)} each)</span></li>)}</ul><p className="mt-2 font-bold">Order total: {money(order.total)}</p></div><label className="text-xs font-bold uppercase text-muted">Status<select value={order.status} onChange={async event => { const status = event.target.value; const response = await fetch(`${API_URL}/api/admin/orders/${order.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ status }) }); if (response.ok) setOrders(current => current.map(item => item.id === order.id ? { ...item, status } : item)); else setOrderError('Could not update order status.') }} className="mt-1 min-h-11 w-full rounded border border-rule bg-white px-2 text-sm font-semibold text-brand"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></label></article>)}</div> : !orderError && <div className="mt-3 rounded-md border border-rule bg-paper p-5 text-sm text-muted">No customer orders yet.</div>}</div> : <><div className="mt-5 flex flex-wrap items-center justify-between gap-3"><h2 className={sectionHeading}>Catalogue Â· {catalogue.length}</h2><button className={primary} onClick={saveCatalogue}>{saved ? 'Saved to database' : 'Save catalogue changes'}</button></div>{saveError && <p role="alert" className="mt-2 text-sm font-semibold text-red-700">{saveError}</p>}<div className="mt-3 flex flex-wrap gap-2"><input className="min-h-11 min-w-48 flex-1 rounded-md border border-[#c5d2c7] px-3" placeholder="Search products" value={searchTerm} onChange={event => setSearchTerm(event.target.value)}/>{(['all','draft','published'] as const).map(status=><button key={status} className={reviewFilter===status?primary:secondary} onClick={()=>setReviewFilter(status)}>{status==='all'?'All':status==='draft'?'Needs review':'Published'}</button>)}</div><div className="mt-3 divide-y divide-rule border-y border-rule">{visible.map(item => <article key={item.id} className="grid gap-3 py-4 sm:grid-cols-[88px_1fr]"><img src={item.packs[0]?.image} alt="" loading="lazy" className="h-24 w-22 rounded bg-white object-contain"/><div><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-sm font-medium text-stamp">{item.brand} Â· Serial {item.id}</p><input aria-label="Product name" value={item.name} onChange={e=>setCatalogue(c=>c.map(p=>p.id===item.id?{...p,name:e.target.value}:p))} className="min-h-10 w-full border-b border-rule font-semibold text-brand"/><p className="text-xs text-muted">{item.photoStatus} {item.photoNote}</p>{item.packs[0]?.mrpSource && <p className={`mt-1 text-xs ${item.packs[0].mrpSource.kind === 'estimated' ? 'font-semibold text-amber-800' : 'text-muted'}`}>{item.packs[0].mrpSource.kind === 'estimated' ? 'Estimated MRP | ' : 'MRP source | '}{item.packs[0].mrpSource.url ? <a href={item.packs[0].mrpSource.url} target="_blank" rel="noreferrer" className="underline">{item.packs[0].mrpSource.label}</a> : item.packs[0].mrpSource.label} | {item.packs[0].mrpSource.note}</p>}</div><button className={item.status==='published'?secondary:primary} onClick={()=>setCatalogue(c=>c.map(p=>p.id===item.id?{...p,status:p.status==='published'?'draft':'published'}:p))}>{item.status==='published'?'Unpublish':'Publish'}</button></div><div className="mt-2 grid grid-cols-3 gap-2">{(['mrp','price'] as const).map(f=><label key={f} className="text-xs font-bold uppercase text-muted">{f==='price'?'Selling price':f}<input type="number" min="0" step="0.01" value={item.packs[0]?.[f]??''} onChange={e=>updatePack(item.id,item.packs[0].id,f,e.target.value)} className="mt-1 min-h-10 w-full rounded border border-rule px-2 text-sm text-brand"/></label>)}<span className="self-end text-sm text-muted">{item.packs[0]?.sizeLabel||'Pack unspecified'} {item.packs[0]?.packingText||''}</span></div></div></article>)}</div></>}
   </section>
 }
 
@@ -236,7 +239,7 @@ function PackSizeSummary({ item }: { item: Product }) {
   if (!knownSizes.length) return null
   if (knownSizes.length === 1) return <span className="block text-sm text-muted">{knownSizes[0].label}</span>
   return <span className="block text-sm leading-snug"><span className="block font-semibold text-brand">{knownSizes.length} pack sizes</span>
-    <span className="flex flex-wrap gap-x-1.5 text-muted">{knownSizes.slice(0, 3).map(({ label }, index) => <span key={label} className="inline-flex items-center gap-1.5 whitespace-nowrap">{index > 0 && <span aria-hidden="true">·</span>}{label}</span>)}{knownSizes.length > 3 && <span>+{knownSizes.length - 3} more</span>}</span>
+    <span className="flex flex-wrap gap-x-1.5 text-muted">{knownSizes.slice(0, 3).map(({ label }, index) => <span key={label} className="inline-flex items-center gap-1.5 whitespace-nowrap">{index > 0 && <span aria-hidden="true">Â·</span>}{label}</span>)}{knownSizes.length > 3 && <span>+{knownSizes.length - 3} more</span>}</span>
   </span>
 }
 
@@ -248,7 +251,7 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void
       <span className="mt-2 block text-sm leading-tight font-medium text-stamp">{product.brand}</span>
       <span className="mt-0.5 block font-display text-[18px] leading-tight font-semibold group-hover:underline">{product.name}</span>
       <span className="mt-auto block w-full pt-2"><PackSizeSummary item={product}/></span>
-      <span className="mt-1 block text-sm font-semibold text-brand tabular-nums">{mrpLabel(pack)} {priceLabel(pack.mrp)}{pack.mrp !== null && (sizesByProduct.get(product.id)?.length ?? 0) > 1 && <span className="font-normal text-muted"> · {packSize(pack)} pack</span>}</span>
+      <span className="mt-1 block text-sm font-semibold text-brand tabular-nums">{mrpLabel(pack)} {priceLabel(pack.mrp)}{pack.mrp !== null && (sizesByProduct.get(product.id)?.length ?? 0) > 1 && <span className="font-normal text-muted"> Â· {packSize(pack)} pack</span>}</span>
     </button>
   </article>
 }
@@ -318,12 +321,12 @@ function CatalogueProductRow({ item, pack, onOpen, change, quantity }: { item: P
       <span className="ml-auto text-brand"><Icon name="chevron" size={16}/></span>
     </button>
     <div className="border-l-2 border-rule bg-paper px-2.5 py-2 text-sm md:border-l-0 md:bg-transparent md:p-0 lg:border-l lg:bg-paper lg:px-4 lg:py-3 xl:grid xl:grid-cols-[minmax(0,0.65fr)_minmax(0,1fr)] xl:items-center xl:gap-4">
-      <p className="mb-1 font-semibold text-brand xl:mb-0">{packLabel(pack)}{item.source === 'drive' && <span className="font-normal text-muted xl:block"><span className="xl:hidden"> · </span>SKU {pack.id}</span>}</p>
+      <p className="mb-1 font-semibold text-brand xl:mb-0">{packLabel(pack)}{item.source === 'drive' && <span className="font-normal text-muted xl:block"><span className="xl:hidden"> Â· </span>SKU {pack.id}</span>}</p>
       <dl className="grid grid-cols-3 gap-1 lg:gap-2">
         {[{ name: mrpLabel(pack), value: pack.mrp }, { name: 'Rate', value: pack.wholesale ?? pack.price }].map(({ name, value }) => <div key={name} className="min-w-0"><dt className="text-muted">{name}</dt><dd className={`tabular-nums ${value === null ? 'text-muted' : 'font-bold text-brand'}`}>{value === null ? 'Not set' : money(value)}</dd></div>)}
       </dl>
     </div>
-    {(pack.wholesale ?? pack.price) !== null && <div className="flex items-center justify-between gap-2 md:col-span-2 md:justify-end"><span className="block text-sm font-semibold text-muted">{quantity ? 'In cart' : 'Add to cart'} · {packLabel(pack)}</span><Stepper label={`${item.brand} ${item.name}, ${packLabel(pack)}`} value={quantity} min={0} change={change}/></div>}
+    {(pack.wholesale ?? pack.price) !== null && <div className="flex items-center justify-between gap-2 md:col-span-2 md:justify-end"><span className="block text-sm font-semibold text-muted">{quantity ? 'In cart' : 'Add to cart'} Â· {packLabel(pack)}</span><Stepper label={`${item.brand} ${item.name}, ${packLabel(pack)}`} value={quantity} min={0} change={change}/></div>}
   </article>
 }
 
@@ -340,8 +343,6 @@ export default function App() {
   const [pack, setPack] = useState(defaultPack(products[0]))
   const [rate, setRate] = useState<Rate>('wholesale')
   const [quantity, setQuantity] = useState(1)
-  const [draft, setDraft] = useState<Record<string, Choice>>({})
-  const [quickPacks, setQuickPacks] = useState<Record<string, Pack>>({})
   const [cart, setCart] = useState<CartLine[]>([])
   const [notice, setNotice] = useState('')
   const [customer, setCustomer] = useState({ name: '', phone: '', address: '' })
@@ -374,9 +375,6 @@ export default function App() {
   const cartCount = cart.reduce((sum, line) => sum + line.quantity, 0)
   const cartPackLabel = `${cartCount} ${cartCount === 1 ? 'pack' : 'packs'}`
   const cartTotal = cart.reduce((sum, line) => sum + line.quantity * unitPrice(line), 0)
-  const draftLines = Object.values(draft).filter(line => line.quantity > 0)
-  const draftCount = draftLines.reduce((sum, line) => sum + line.quantity, 0)
-  const draftTotal = draftLines.reduce((sum, line) => sum + line.quantity * unitPrice(line), 0)
   const filterCount = Object.values(filters).filter(value => value !== 'all').length
   const activeFilters = [
     companies.find(item => item.id === filters.company)?.name,
@@ -458,13 +456,6 @@ export default function App() {
     setNotice(`${count} ${count === 1 ? 'pack' : 'packs'} added to cart.`)
   }
 
-  function setQuick(item: Product, selected: Pack, amount: number) {
-    if (selected.wholesale === null) return
-    const choice: Choice = { product: item, pack: selected, rate: 'wholesale', quantity: amount }
-    setDraft(previous => ({ ...previous, [cartKey(choice)]: choice }))
-    setNotice('')
-  }
-
   function changeCart(key: string, value: number) {
     setCart(previous => value === 0 ? previous.filter(line => line.key !== key) : previous.map(line => line.key === key ? { ...line, quantity: value } : line))
   }
@@ -473,11 +464,9 @@ export default function App() {
     if (!cart.length || !customer.name || !customer.phone || !customer.address) return
     setPlacingOrder(true)
     try {
-      const response = await fetch(`${API_URL}/api/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customerName: customer.name, phone: customer.phone, address: customer.address, total: cartTotal, items: cart.map(line => ({ product: `${line.product.brand} ${line.product.name}`, pack: packLabel(line.pack), rate: line.rate, quantity: line.quantity, price: unitPrice(line) })) }) })
+      const response = await fetch(`${API_URL}/api/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customerName: customer.name, phone: customer.phone, address: customer.address, items: cart.map(line => ({ productId: line.product.id, packId: line.pack.id, quantity: line.quantity })) }) })
       if (!response.ok) throw new Error('Order could not be submitted')
-      const message = `NFwholesale order%0AName: ${encodeURIComponent(customer.name)}%0APhone: ${encodeURIComponent(customer.phone)}%0AAddress: ${encodeURIComponent(customer.address)}%0AItems:%0A${cart.map(line => encodeURIComponent(`${line.product.brand} ${line.product.name} - ${packLabel(line.pack)} x ${line.quantity}`)).join('%0A')}%0ATotal: ${encodeURIComponent(money(cartTotal))}`
-      window.open(`https://wa.me/919416432714?text=${message}`, '_blank', 'noopener,noreferrer')
-      setCart([]); cartDialog.current?.close(); setNotice('Order placed. WhatsApp opened.')
+      setCart([]); cartDialog.current?.close(); setNotice('Your COD order was sent to the store.')
     } catch (error) { setNotice(error instanceof Error ? error.message : 'Order could not be submitted') } finally { setPlacingOrder(false) }
   }
 
@@ -501,7 +490,7 @@ export default function App() {
       <div className="mx-auto flex min-h-[70px] max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:min-h-[76px] sm:px-8 lg:min-h-[82px] lg:max-w-[1328px] lg:px-10 xl:px-12">
         <button onClick={() => navigate('home')} aria-label="NFwholesale home" className="flex min-h-11 min-w-0 items-center gap-2.5 text-left">
           <span className="hidden h-9 shrink-0 items-center border-r border-brass/50 pr-3 text-brass sm:flex"><Icon name="store" size={22}/></span>
-          <span className="font-display text-[clamp(18px,5.7vw,23px)] leading-tight font-semibold tracking-[-0.025em] sm:text-[27px]">NR Wholesale<span className="mt-0.5 block font-sans text-sm leading-snug font-normal tracking-[0.015em] text-brass">Wholesale &amp; retail · Barwala</span></span>
+          <span className="font-display text-[clamp(18px,5.7vw,23px)] leading-tight font-semibold tracking-[-0.025em] sm:text-[27px]">NR Wholesale<span className="mt-0.5 block font-sans text-sm leading-snug font-normal tracking-[0.015em] text-brass">Wholesale &amp; retail Â· Barwala</span></span>
         </button>
         <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex">
           {navItems.map(item => <button key={item.page} aria-current={activeNav === item.page ? 'page' : undefined} onClick={() => item.page === 'catalogue' ? catalogue() : navigate(item.page)} className={`inline-flex min-h-11 items-center border-b px-2.5 text-sm font-semibold whitespace-nowrap lg:px-4 ${activeNav === item.page ? 'border-brass text-brass' : 'border-transparent text-stock hover:border-white/50'}`}>{item.label}</button>)}
@@ -513,20 +502,18 @@ export default function App() {
       </div>
     </header>
 
-    <main ref={main} tabIndex={-1} className={`mx-auto max-w-6xl px-4 pt-5 outline-none sm:px-8 sm:pt-8 lg:max-w-[1328px] lg:px-10 lg:pt-10 xl:px-12 ${page === 'catalogue' || page === 'quick' ? 'pb-40 md:pb-24' : 'pb-24 md:pb-12'}`}>
+    <main ref={main} tabIndex={-1} className={`mx-auto max-w-6xl px-4 pt-5 outline-none sm:px-8 sm:pt-8 lg:max-w-[1328px] lg:px-10 lg:pt-10 xl:px-12 ${page === 'catalogue' ? 'pb-40 md:pb-24' : 'pb-24 md:pb-12'}`}>
       {page === 'home' && <>
         <section aria-labelledby="home-title" className="border-b border-rule pb-4 sm:pb-6 lg:grid lg:grid-cols-[minmax(250px,0.75fr)_minmax(0,1.65fr)] lg:items-center lg:gap-x-8 lg:pb-8">
           <h1 id="home-title" className={`${heading} text-brand sm:text-[42px] lg:col-start-1 lg:row-start-1`}>Store catalogue</h1>
           <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-muted lg:col-start-1 lg:row-start-2"><span className="text-stamp"><Icon name="pin" size={16}/></span>Barwala, Haryana, India</p>
-          <div className="mt-3.5 grid items-center gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:gap-5">
+          <div className="mt-3.5 grid items-center gap-2 sm:grid-cols-1 sm:gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:gap-5">
             <form role="search" onSubmit={event => { event.preventDefault(); catalogue('all', homeQuery.trim()) }} className="flex min-w-0 items-center gap-2 rounded-sm border border-[#c6c8b9] bg-white p-1 pl-3">
               <span className="text-brand"><Icon name="search" size={19}/></span>
               <input type="search" aria-label="Search the store catalogue" placeholder="Product, brand or SKU" value={homeQuery} onChange={event => setHomeQuery(event.target.value)} className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-muted"/>
               <button type="submit" className={`${primary} shrink-0`}>Search</button>
             </form>
-            <button onClick={() => navigate('quick')} className="flex min-h-11 items-center gap-2 px-1 text-left text-sm font-semibold text-brand hover:underline sm:min-h-13 sm:border-l sm:border-rule sm:pl-4">
-              <span className="text-stamp"><Icon name="bolt" size={18}/></span><span>Quick wholesale order</span><Icon name="arrow" size={16}/>
-            </button>
+
           </div>
         </section>
         <BrandBrowser onBrowse={browseCompany}/>
@@ -568,36 +555,10 @@ export default function App() {
         {filtered.length > visibleLimit && <div className="mt-4 text-center"><button className={secondary} onClick={() => setVisibleLimit(previous => previous + pageSize)}>Show more products</button></div>}
         <div className="fixed inset-x-0 bottom-[calc(61px+env(safe-area-inset-bottom))] z-10 border-t border-rule bg-white shadow-[0_-3px_16px_#18282112] md:bottom-0">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8 lg:max-w-[1328px] lg:px-10 xl:px-12">
-            <div aria-live="polite"><span className="block text-sm font-semibold text-muted">Cart subtotal · {cartPackLabel}</span><strong className="block font-display text-lg leading-tight">{money(cartTotal)}</strong></div>
+            <div aria-live="polite"><span className="block text-sm font-semibold text-muted">Cart subtotal Â· {cartPackLabel}</span><strong className="block font-display text-lg leading-tight">{money(cartTotal)}</strong></div>
             <button onClick={openCart} className={primary}><Icon name="bag" size={18}/>View cart</button>
           </div>
         </div>
-      </>}
-
-      {page === 'quick' && <>
-        <h1 className={`${heading} text-brand sm:text-4xl`}>Quick wholesale order</h1>
-        <p className="mt-1 text-sm text-muted">Choose products and quantities to prepare your order.</p>
-        <div className="mt-4 divide-y divide-rule border-y border-rule">
-          {quickProducts.map(item => {
-            const selected = quickPacks[item.id] ?? defaultPack(item)
-            const value = draft[cartKey({ product: item, pack: selected, rate: 'wholesale', quantity: 0 })]?.quantity ?? 0
-            const selectedCount = draftLines.filter(line => line.product.id === item.id).reduce((sum, line) => sum + line.quantity, 0)
-            return <article key={item.id} className="grid gap-2 py-3 md:grid-cols-[1fr_minmax(135px,180px)_100px_auto] md:items-center md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(190px,225px)_132px_132px] lg:gap-x-7 lg:py-4">
-              <div className="flex min-w-0 items-center gap-2.5 lg:gap-4"><ProductPhoto product={item} pack={selected} className="size-14 shrink-0 bg-white! lg:size-18" compact/><div><p className="text-sm text-stamp">{item.brand}</p><h2 className="text-base leading-snug font-semibold">{item.name}</h2>{selectedCount > 0 && <p className="text-sm text-muted">{selectedCount} {selectedCount === 1 ? 'pack' : 'packs'} selected</p>}</div></div>
-              <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 md:contents">
-                <select aria-label={`${item.brand} ${item.name} pack size and shade`} value={selected.id} title={packLabel(selected)} onChange={e => setQuickPacks(previous => ({ ...previous, [item.id]: item.packs.find(p => p.id === e.target.value) ?? defaultPack(item) }))} className="min-h-11 w-full min-w-0 rounded-md border border-[#c5d2c7] bg-white px-1.5 text-sm font-bold text-brand md:px-2.5">{item.packs.filter(option => option.wholesale !== null).map(option => <option key={option.id} value={option.id}>{packLabel(option)}</option>)}</select>
-                <div><strong className="block whitespace-nowrap text-sm text-brand sm:text-base">{priceLabel(selected.wholesale)}<span className="text-sm font-normal text-muted"> / pack</span></strong><span className="block whitespace-nowrap text-sm text-muted">{mrpLabel(selected)} {priceLabel(selected.mrp)}</span></div>
-                <div className="flex justify-end"><Stepper value={value} min={0} label={`${item.brand} ${item.name}, ${packLabel(selected)}`} change={amount => setQuick(item, selected, amount)}/></div>
-              </div>
-              {selected.shade && <p className="text-sm text-muted md:col-start-2">Shade: {selected.shade}</p>}
-            </article>
-          })}
-        </div>
-        <div className="fixed inset-x-0 bottom-[calc(61px+env(safe-area-inset-bottom))] z-10 border-t border-rule bg-white shadow-[0_-3px_16px_#18282112] md:bottom-0">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8 lg:max-w-[1328px] lg:px-10 xl:px-12"><div aria-live="polite"><strong className="block font-display text-lg leading-tight">{money(draftTotal)}</strong><span className="text-sm font-semibold text-muted">{draftCount} {draftCount === 1 ? 'pack' : 'packs'} · order total</span></div>
-          <button className={primary} disabled={!draftCount} onClick={() => { addToCart(draftLines); setDraft({}) }}><Icon name="bag" size={18}/>Add to cart</button></div>
-        </div>
-        {draftCount > 0 && <ul aria-label="Selected wholesale packs" className="mt-3 grid gap-1 text-sm text-muted sm:grid-cols-2">{draftLines.map(line => <li key={cartKey(line)}>{line.product.brand} {line.product.name} · {packLabel(line.pack)} × {line.quantity}</li>)}</ul>}
       </>}
 
       {page === 'product' && <>
@@ -605,7 +566,7 @@ export default function App() {
         <div className="grid gap-4 md:grid-cols-[0.88fr_1.12fr] md:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-12 xl:gap-16">
           <ProductPhoto product={product} pack={pack} className="h-44 border-y border-rule bg-white! sm:h-60 md:h-96 md:border lg:h-[420px] xl:h-[480px]"/>
           <section aria-labelledby="pack-title" className="lg:min-w-0 lg:max-w-[580px]">
-            <p className="text-sm font-medium text-muted"><span className="text-stamp">{product.brand}</span> · {categories.find(c => c.id === product.category)?.name}</p>
+            <p className="text-sm font-medium text-muted"><span className="text-stamp">{product.brand}</span> Â· {categories.find(c => c.id === product.category)?.name}</p>
             <h1 id="pack-title" className={`${heading} mt-1 sm:text-4xl`}>{product.name}</h1>
             {product.description && <p className="mt-2 text-sm text-muted sm:text-base">{product.description}</p>}
             {product.source && <p className="mt-2 text-sm text-muted">SKU {pack.id}</p>}
@@ -621,14 +582,14 @@ export default function App() {
               <p className="mt-2 text-sm text-muted">{mrpLabel(pack)}: {priceLabel(pack.mrp)}{pack.mrp !== null && ' per pack'}</p>
               {pack.referencePrice && <p className="mt-1 text-sm text-muted">{pack.referencePrice.label}: {money(pack.referencePrice.amount)} (from the supplied filename)</p>}
             </fieldset>
-            {activePrice === null ? <p className="mt-4 border-t border-rule pt-3 text-sm text-muted">This pack isn’t available to order until a selling price is confirmed.</p> : <>
+            {activePrice === null ? <p className="mt-4 border-t border-rule pt-3 text-sm text-muted">This pack isnâ€™t available to order until a selling price is confirmed.</p> : <>
               <div className="mt-4 flex items-center justify-between gap-2 border-t border-rule pt-3"><span className="font-display text-base font-extrabold">Quantity</span><Stepper value={quantity} label={product.name} change={setQuantity}/></div>
               <button className={`${primary} mt-3 w-full justify-between`} onClick={() => addToCart([{ product, pack, rate, quantity }])}><span className="inline-flex items-center gap-2"><Icon name="bag" size={18}/>Add to cart</span><span>{money(activePrice * quantity)}</span></button>
             </>}
           </section>
         </div>
       </>}
-      <div role="status" aria-atomic="true">{notice && <div className={`fixed right-4 left-4 z-30 mx-auto flex max-w-sm items-center justify-between gap-2 rounded-md border border-[#b7cdb9] bg-sage px-3 text-sm font-bold text-brand shadow-lg md:right-6 md:left-auto ${page === 'quick' ? 'bottom-[calc(141px+env(safe-area-inset-bottom))] md:bottom-21' : 'bottom-[calc(72px+env(safe-area-inset-bottom))] md:bottom-6'}`}><span className="flex items-center gap-2"><Icon name="check" size={18}/>{notice}</span><button onClick={() => { openCart() }} className="min-h-11 whitespace-nowrap underline underline-offset-4">View cart</button><button aria-label="Dismiss confirmation" onClick={() => setNotice('')} className="grid size-11 shrink-0 place-items-center"><Icon name="close" size={17}/></button></div>}</div>
+      <div role="status" aria-atomic="true">{notice && <div className={`fixed right-4 left-4 z-30 mx-auto flex max-w-sm items-center justify-between gap-2 rounded-md border border-[#b7cdb9] bg-sage px-3 text-sm font-bold text-brand shadow-lg md:right-6 md:left-auto bottom-[calc(72px+env(safe-area-inset-bottom))] md:bottom-6`}><span className="flex items-center gap-2"><Icon name="check" size={18}/>{notice}</span><button onClick={() => { openCart() }} className="min-h-11 whitespace-nowrap underline underline-offset-4">View cart</button><button aria-label="Dismiss confirmation" onClick={() => setNotice('')} className="grid size-11 shrink-0 place-items-center"><Icon name="close" size={17}/></button></div>}</div>
     </main>
 
     <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-20 border-t border-rule bg-stock px-2 pb-[env(safe-area-inset-bottom)] md:hidden">
@@ -641,19 +602,19 @@ export default function App() {
     <dialog ref={filterDialog} aria-labelledby="filter-title" className="inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-none rounded-t-xl bg-white text-ink shadow-xl backdrop:bg-[#14291f]/45">
       <div className="sticky top-0 flex items-center justify-between border-b border-rule bg-white px-4 py-2"><h2 id="filter-title" className={heading}>Filter catalogue</h2><button autoFocus onClick={() => filterDialog.current?.close()} aria-label="Close filters" className="grid size-11 place-items-center rounded-md text-brand hover:bg-sage"><Icon name="close"/></button></div>
       <div className="grid gap-3 px-4 py-4"><FilterFields value={pendingFilters} onChange={setPendingFilters}/></div>
-      <div className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-rule bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]"><button className={secondary} onClick={() => setPendingFilters(emptyFilters)}>Reset</button><button className={primary} onClick={() => { changeFilters(pendingFilters); filterDialog.current?.close() }}>Apply filters · {page === 'catalogue' ? matchingProducts(pendingFilters).length.toLocaleString('en-IN') : 0}</button></div>
+      <div className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-rule bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]"><button className={secondary} onClick={() => setPendingFilters(emptyFilters)}>Reset</button><button className={primary} onClick={() => { changeFilters(pendingFilters); filterDialog.current?.close() }}>Apply filters Â· {page === 'catalogue' ? matchingProducts(pendingFilters).length.toLocaleString('en-IN') : 0}</button></div>
     </dialog>
 
     <dialog ref={cartDialog} aria-labelledby="cart-title" className="inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none rounded-t-xl bg-white text-ink shadow-xl backdrop:bg-[#14291f]/45 sm:inset-auto sm:top-0 sm:right-0 sm:bottom-0 sm:h-dvh sm:max-h-none sm:w-[420px] sm:rounded-none">
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-rule bg-white px-4 py-2 sm:px-5"><h2 id="cart-title" className={heading}>Your cart</h2><button autoFocus onClick={() => cartDialog.current?.close()} aria-label="Close cart" className="grid size-11 place-items-center rounded-md text-brand hover:bg-sage"><Icon name="close"/></button></div>
       <div className="px-4 py-3 sm:px-5">
         {cart.length === 0 ? <><p className="my-3 text-sm text-muted">Your cart is empty. Choose a product and add a pack to get started.</p><button className={primary} onClick={() => { cartDialog.current?.close(); catalogue() }}>Browse catalogue</button></> : <>
-          <ul className="divide-y divide-rule">{cart.map(line => <li key={line.key} className="py-3"><div className="flex items-center gap-3"><ProductPhoto product={line.product} pack={line.pack} className="size-14 shrink-0" compact/><div className="min-w-0 flex-1"><strong className="block text-sm">{line.product.brand} {line.product.name}</strong><span className="text-sm text-muted">{packLabel(line.pack)} · {line.rate === 'wholesale' ? 'Wholesale' : 'Retail'}</span></div><strong>{money(unitPrice(line) * line.quantity)}</strong></div>
+          <ul className="divide-y divide-rule">{cart.map(line => <li key={line.key} className="py-3"><div className="flex items-center gap-3"><ProductPhoto product={line.product} pack={line.pack} className="size-14 shrink-0" compact/><div className="min-w-0 flex-1"><strong className="block text-sm">{line.product.brand} {line.product.name}</strong><span className="text-sm text-muted">{packLabel(line.pack)} Â· {line.rate === 'wholesale' ? 'Wholesale' : 'Retail'}</span></div><strong>{money(unitPrice(line) * line.quantity)}</strong></div>
           <div className="mt-2 flex items-center justify-between"><Stepper value={line.quantity} change={value => changeCart(line.key, value)} label={`${line.product.name} ${packLabel(line.pack)} ${line.rate}`}/><button onClick={() => changeCart(line.key, 0)} aria-label={`Remove ${line.product.name}, ${packLabel(line.pack)}, ${line.rate}`} className={`${lineButton} px-2`}>Remove</button></div></li>)}</ul>
           <div className="flex justify-between border-t border-rule pt-4 font-display text-lg font-extrabold"><span>Subtotal</span><span>{money(cartTotal)}</span></div>
           <p className="mt-2 text-sm text-muted">Online payment coming soon. Choose Cash on Delivery to place this order.</p>
           <div className="mt-4 grid gap-2"><input placeholder="Customer name" value={customer.name} onChange={event => setCustomer({ ...customer, name: event.target.value })} className="min-h-11 rounded-md border border-[#c5d2c7] px-3"/><input placeholder="Mobile number" type="tel" value={customer.phone} onChange={event => setCustomer({ ...customer, phone: event.target.value })} className="min-h-11 rounded-md border border-[#c5d2c7] px-3"/><textarea placeholder="Delivery address" value={customer.address} onChange={event => setCustomer({ ...customer, address: event.target.value })} className="min-h-20 rounded-md border border-[#c5d2c7] px-3 py-2"/></div>
-          <button disabled={placingOrder || !customer.name || !customer.phone || !customer.address} onClick={placeOrder} className={`${primary} mt-4 w-full`}>{placingOrder ? 'Placing order...' : 'Place order · Cash on Delivery'}</button>
+          <button disabled={placingOrder || !customer.name || !customer.phone || !customer.address} onClick={placeOrder} className={`${primary} mt-4 w-full`}>{placingOrder ? 'Placing order...' : 'Place order Â· Cash on Delivery'}</button>
           <a href="https://wa.me/919416432714?text=Hello%20NrWholesale%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noreferrer" className={`${secondary} mt-2 w-full`}>Contact on WhatsApp</a>
         </>}
       </div>

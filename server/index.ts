@@ -21,7 +21,8 @@ async function ensureSchema() {
   await pool.query(`CREATE EXTENSION IF NOT EXISTS pgcrypto;
     CREATE TABLE IF NOT EXISTS admins (id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
     CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT NOT NULL, category TEXT NOT NULL, packs JSONB NOT NULL, status TEXT NOT NULL DEFAULT 'published', metadata JSONB NOT NULL DEFAULT '{}'::jsonb, updated_at TIMESTAMPTZ DEFAULT now());
-    CREATE TABLE IF NOT EXISTS orders (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), customer_name TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL, items JSONB NOT NULL, total NUMERIC NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at TIMESTAMPTZ DEFAULT now());`)
+    CREATE TABLE IF NOT EXISTS orders (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), customer_name TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL, items JSONB NOT NULL, total NUMERIC NOT NULL, status TEXT NOT NULL DEFAULT 'pending', payment_method TEXT NOT NULL DEFAULT 'cash_on_delivery', created_at TIMESTAMPTZ DEFAULT now());`)
+  await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_method TEXT NOT NULL DEFAULT 'cash_on_delivery'")
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'published', ADD COLUMN IF NOT EXISTS metadata JSONB NOT NULL DEFAULT '{}'::jsonb")
   // A zero MRP is not a real price. Normalize legacy zero values to JSON null
   // so the API and admin UI treat them as unconfirmed instead of ₹0.
@@ -75,14 +76,39 @@ app.post('/api/auth/login', async (req, res) => {
   res.json({ token: jwt.sign({ sub: admin.id, email: admin.email }, jwtSecret, { expiresIn: '8h' }) })
 })
 app.post('/api/orders', async (req, res) => {
-  const { customerName, phone, address, items, total } = req.body ?? {}
-  if (!customerName || !phone || !address || !Array.isArray(items) || !items.length || !Number.isFinite(Number(total))) return res.status(400).json({ error: 'Missing order details' })
-  const result = await pool.query('INSERT INTO orders (customer_name, phone, address, items, total) VALUES ($1, $2, $3, $4, $5) RETURNING id, status, created_at', [customerName, phone, address, JSON.stringify(items), Number(total)])
-  res.status(201).json(result.rows[0])
+  const customerName = String(req.body?.customerName ?? '').trim()
+  const phone = String(req.body?.phone ?? '').trim()
+  const address = String(req.body?.address ?? '').trim()
+  const requestedItems = req.body?.items
+  if (!customerName || customerName.length > 120 || !phone || phone.length > 30 || !address || address.length > 600 || !Array.isArray(requestedItems) || !requestedItems.length || requestedItems.length > 100) {
+    return res.status(400).json({ error: 'Enter valid customer details and at least one item.' })
+  }
+  const items: Array<{ productId: string; packId: string; product: string; pack: string; rate: string; quantity: number; price: number; lineTotal: number }> = []
+  let total = 0
+  for (const requested of requestedItems) {
+    const productId = String(requested?.productId ?? '')
+    const packId = String(requested?.packId ?? '')
+    const quantity = Number(requested?.quantity)
+    if (!productId || !packId || !Number.isInteger(quantity) || quantity < 1 || quantity > 10000) return res.status(400).json({ error: 'An order item is invalid.' })
+    const found = await pool.query("SELECT id, name, brand, packs FROM products WHERE id = $1 AND status = 'published'", [productId])
+    const product = found.rows[0]
+    const pack = product?.packs?.find((entry: any) => String(entry.id) === packId)
+    const price = Number(pack?.wholesale ?? pack?.price)
+    if (!product || !pack || !Number.isFinite(price) || price <= 0) return res.status(409).json({ error: 'A product is no longer available at the listed price. Refresh the catalogue and try again.' })
+    const lineTotal = Math.round(price * quantity * 100) / 100
+    items.push({ productId, packId, product: `${product.brand} ${product.name}`, pack: String(pack.sizeLabel || pack.packingText || 'Pack'), rate: 'wholesale', quantity, price, lineTotal })
+    total += lineTotal
+  }
+  total = Math.round(total * 100) / 100
+  const result = await pool.query(
+    "INSERT INTO orders (customer_name, phone, address, items, total, payment_method) VALUES ($1, $2, $3, $4, $5, 'cash_on_delivery') RETURNING id, status, payment_method, created_at",
+    [customerName, phone, address, JSON.stringify(items), total]
+  )
+  res.status(201).json({ ...result.rows[0], total })
 })
 app.get('/api/products', async (_req, res) => res.json((await pool.query("SELECT id,name,brand,category,packs,status,metadata FROM products WHERE status='published' ORDER BY name")).rows))
 app.get('/api/admin/orders', auth, async (_req, res) => res.json((await pool.query('SELECT * FROM orders ORDER BY created_at DESC')).rows))
-app.patch('/api/admin/orders/:id', auth, async (req, res) => { const result = await pool.query('UPDATE orders SET status = $1 WHERE id = $2 RETURNING *', [req.body.status, req.params.id]); res.json(result.rows[0] ?? null) })
+app.patch('/api/admin/orders/:id', auth, async (req, res) => { const status = String(req.body?.status ?? ''); if (!['pending', 'confirmed', 'delivered', 'cancelled'].includes(status)) return res.status(400).json({ error: 'Invalid order status' }); const result = await pool.query('UPDATE orders SET status = $1 WHERE id = $2 RETURNING *', [status, req.params.id]); res.json(result.rows[0] ?? null) })
 app.get('/api/admin/products', auth, async (_req, res) => res.json((await pool.query('SELECT id,name,brand,category,packs,status,metadata FROM products ORDER BY id')).rows))
 app.put('/api/admin/products/:id', auth, async (req, res) => { const result = await pool.query('UPDATE products SET packs = $1, updated_at = now() WHERE id = $2 RETURNING *', [JSON.stringify(req.body.packs), req.params.id]); res.json(result.rows[0] ?? null) })
 app.put('/api/admin/products', auth, async (req, res) => {
