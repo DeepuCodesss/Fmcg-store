@@ -21,7 +21,8 @@ async function ensureSchema() {
   await pool.query(`CREATE EXTENSION IF NOT EXISTS pgcrypto;
     CREATE TABLE IF NOT EXISTS admins (id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
     CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT NOT NULL, category TEXT NOT NULL, packs JSONB NOT NULL, status TEXT NOT NULL DEFAULT 'published', metadata JSONB NOT NULL DEFAULT '{}'::jsonb, updated_at TIMESTAMPTZ DEFAULT now());
-    CREATE TABLE IF NOT EXISTS orders (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), customer_name TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL, items JSONB NOT NULL, total NUMERIC NOT NULL, status TEXT NOT NULL DEFAULT 'pending', payment_method TEXT NOT NULL DEFAULT 'cash_on_delivery', created_at TIMESTAMPTZ DEFAULT now());`)
+    CREATE TABLE IF NOT EXISTS orders (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), customer_name TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL, items JSONB NOT NULL, total NUMERIC NOT NULL, status TEXT NOT NULL DEFAULT 'pending', payment_method TEXT NOT NULL DEFAULT 'cash_on_delivery', created_at TIMESTAMPTZ DEFAULT now());
+    CREATE TABLE IF NOT EXISTS customer_profiles (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), customer_name TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());`)
   await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_method TEXT NOT NULL DEFAULT 'cash_on_delivery'")
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'published', ADD COLUMN IF NOT EXISTS metadata JSONB NOT NULL DEFAULT '{}'::jsonb")
   // A zero MRP is not a real price. Normalize legacy zero values to JSON null
@@ -74,6 +75,22 @@ app.post('/api/auth/login', async (req, res) => {
   const admin = result.rows[0]
   if (!admin || !(await bcrypt.compare(String(password ?? ''), admin.password_hash)) || !jwtSecret) return res.status(401).json({ error: 'Invalid credentials' })
   res.json({ token: jwt.sign({ sub: admin.id, email: admin.email }, jwtSecret, { expiresIn: '8h' }) })
+})
+app.post('/api/customer-profiles', async (req, res) => {
+  const customerName = String(req.body?.name ?? '').trim()
+  const phone = String(req.body?.phone ?? '').trim()
+  const address = String(req.body?.address ?? '').trim()
+  if (!customerName || customerName.length > 120 || !phone || phone.length > 30 || !address || address.length > 600) {
+    return res.status(400).json({ error: 'Enter a name, mobile number, and delivery address.' })
+  }
+  const result = await pool.query(
+    'INSERT INTO customer_profiles (customer_name, phone, address) VALUES ($1, $2, $3) RETURNING id, customer_name, phone, address, created_at',
+    [customerName, phone, address]
+  )
+  res.status(201).json(result.rows[0])
+})
+app.get('/api/admin/customer-profiles', auth, async (_req, res) => {
+  res.json((await pool.query('SELECT id, customer_name, phone, address, created_at FROM customer_profiles ORDER BY created_at DESC')).rows)
 })
 app.post('/api/orders', async (req, res) => {
   const customerName = String(req.body?.customerName ?? '').trim()
